@@ -125,6 +125,8 @@ def main():
                 estado = "ERROR: no existe el archivo a subir"
             elif existe(destino) and os.stat(larga(destino)).st_size == os.stat(larga(origen)).st_size:
                 estado = "ya hecho"
+            elif existe(destino) and destino.suffix.lower() in (".docx", ".xlsx", ".pptx"):
+                estado = "ya hecho"  # SharePoint reescribe los archivos de Office al subirlos y cambia su tamaño
             elif existe(destino):
                 estado = "ERROR: ya hay otro archivo en el destino"
             else:
