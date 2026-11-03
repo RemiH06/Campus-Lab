@@ -8,7 +8,9 @@ No preclasifica con BioCLIP: se probó (8-oct) y acertó ~5 de 15.
 
 Especie de árbol = nombre científico en una ficha de árbol del sitio (fichas.json) o en
 Lista_Arboles_ITESO.csv, comparado por binomio normalizado, o foto de Luis Ponciano (fotos_originales).
-Solo fotos confirmadas.
+Solo fotos confirmadas, salvo las del recorrido de inventario 2026 (fotos_originales fuente recorrido_2026):
+esas salen aunque sigan sin especie, juntas en la entrada SIN_ESPECIE y agrupadas por la placa a la que las
+liga fotos_placa (alta_recorrido_2026.py).
 
 "Detalle" (micro/macro, 21-oct) va cuando a simple vista no se reconoce de qué parte es
 (textura de corteza, tricomas, insecto sobre la hoja); si se reconoce la flor, es "flor".
@@ -53,8 +55,15 @@ _c_inicial.execute("""CREATE TABLE IF NOT EXISTS partes_arbol_etiquetas (
     fecha TEXT DEFAULT CURRENT_TIMESTAMP)""")
 _c_inicial.execute("""CREATE TABLE IF NOT EXISTS fotos_destacadas (
     foto_id INTEGER PRIMARY KEY, revisor TEXT, fecha TEXT DEFAULT CURRENT_TIMESTAMP)""")
+_c_inicial.execute("""CREATE TABLE IF NOT EXISTS fotos_placa (foto_id INTEGER PRIMARY KEY REFERENCES fotos(id),
+    placa TEXT NOT NULL, zona TEXT, liga TEXT, distancia_m REAL, fuente TEXT, fecha TEXT)""")
 _c_inicial.commit()
 _c_inicial.close()
+
+SIN_ESPECIE = 0  # entrada de la lista para las fotos del recorrido que aún no tienen especie
+NOMBRE_SIN_ESPECIE = "Recorrido 2026 · sin especie todavía"
+RECORRIDO_CONFIRMADAS = -1  # las confirmadas del recorrido, juntas (también salen en su especie)
+NOMBRE_CONFIRMADAS = "Recorrido 2026 · confirmadas"
 
 
 def binomio(nombre):
@@ -83,22 +92,25 @@ NOMBRES_ARBOLES = nombres_de_arboles()
 
 def fotos_de_arboles(c, especie_id=None):
     filas = c.execute("""
-        SELECT f.id AS foto_id, f.ruta_actual, e.id AS especie_id, e.nombre_cientifico,
-               e.nombre_comun, g.grupo_id, p.parte, d.foto_id IS NOT NULL AS destacada,
-               o.foto_id IS NOT NULL AS de_luis
+        SELECT f.id AS foto_id, f.ruta_actual, COALESCE(e.id, ?) AS especie_id,
+               COALESCE(e.nombre_cientifico, ?) AS nombre_cientifico, e.nombre_comun, g.grupo_id, p.parte,
+               d.foto_id IS NOT NULL AS destacada, o.foto_id IS NOT NULL AS de_luis,
+               r.foto_id IS NOT NULL AS de_recorrido, fp.placa, fp.liga
         FROM fotos f
         LEFT JOIN fotos_originales o ON o.foto_id = f.id AND o.fuente = 'onedrive_luis_ponciano'
-        JOIN especies e ON e.id = f.especie_id
+        LEFT JOIN fotos_originales r ON r.foto_id = f.id AND r.fuente = 'recorrido_2026'
+        LEFT JOIN fotos_placa fp ON fp.foto_id = f.id
+        LEFT JOIN especies e ON e.id = f.especie_id
         LEFT JOIN especimen_grupos_confirmados g ON g.foto_id = f.id
         LEFT JOIN partes_arbol_etiquetas p ON p.foto_id = f.id
         LEFT JOIN fotos_destacadas d ON d.foto_id = f.id
-        WHERE f.estado = 'usable'
+        WHERE (f.estado = 'usable' AND e.id IS NOT NULL OR r.foto_id IS NOT NULL)
           AND f.id NOT IN (SELECT foto_id FROM archivos_no_procesables)
-          AND (? IS NULL OR e.id = ?)
+          AND (? IS NULL OR COALESCE(e.id, ?) = ?)
         ORDER BY f.id
-    """, (especie_id, especie_id)).fetchall()
-    # las de Luis Ponciano son todas del Bosque ITESO aunque la lista use otro nombre (Melaleuca/Callistemon)
-    return [f for f in filas if binomio(f["nombre_cientifico"]) in NOMBRES_ARBOLES or f["de_luis"]]
+    """, (SIN_ESPECIE, NOMBRE_SIN_ESPECIE, especie_id, SIN_ESPECIE, especie_id)).fetchall()
+    # las de Luis Ponciano y las del recorrido son del ITESO aunque la lista use otro nombre (Melaleuca/Callistemon)
+    return [f for f in filas if binomio(f["nombre_cientifico"]) in NOMBRES_ARBOLES or f["de_luis"] or f["de_recorrido"]]
 
 
 @app.get("/api/especies")
@@ -107,11 +119,10 @@ def api_especies():
     filas = fotos_de_arboles(c)
     c.close()
     por_especie = {}
-    for f in filas:
-        e = por_especie.setdefault(f["especie_id"], {
-            "especie_id": f["especie_id"],
-            "nombre_cientifico": f["nombre_cientifico"],
-            "nombre_comun": f["nombre_comun"] or NOMBRES_ARBOLES.get(binomio(f["nombre_cientifico"])),
+
+    def sumar(clave, nombre, comun, f):
+        e = por_especie.setdefault(clave, {
+            "especie_id": clave, "nombre_cientifico": nombre, "nombre_comun": comun,
             "total": 0, "etiquetadas": 0, "destacadas": 0, "partes": Counter(),
         })
         e["total"] += 1
@@ -119,31 +130,50 @@ def api_especies():
         if f["parte"]:
             e["etiquetadas"] += 1
             e["partes"][f["parte"]] += 1
-    return sorted(por_especie.values(), key=lambda e: e["nombre_cientifico"].lower())
+
+    for f in filas:
+        sumar(f["especie_id"], f["nombre_cientifico"],
+              f["nombre_comun"] or NOMBRES_ARBOLES.get(binomio(f["nombre_cientifico"])), f)
+        if f["de_recorrido"] and f["especie_id"] != SIN_ESPECIE:
+            sumar(RECORRIDO_CONFIRMADAS, NOMBRE_CONFIRMADAS, None, f)
+    # las entradas del recorrido van primero: son las que hay que trabajar
+    return sorted(por_especie.values(), key=lambda e: (e["especie_id"] > 0, e["nombre_cientifico"].lower()))
 
 
 @app.get("/api/especie/{especie_id}")
 def api_especie(especie_id: int):
     c = con()
-    filas = fotos_de_arboles(c, especie_id)
+    if especie_id == RECORRIDO_CONFIRMADAS:
+        filas = [f for f in fotos_de_arboles(c) if f["de_recorrido"] and f["especie_id"] != SIN_ESPECIE]
+    else:
+        filas = fotos_de_arboles(c, especie_id)
     c.close()
     if not filas:
         raise HTTPException(404, "Especie sin fotos de árbol confirmadas")
-    grupos = defaultdict(list)
+    grupos, titulos = defaultdict(list), {}
     for f in filas:
-        grupos[f["grupo_id"]].append({
+        # sin grupo de espécimen, las del recorrido se agrupan por la placa a la que las liga el GPS
+        clave = f["grupo_id"] if f["grupo_id"] is not None else (f"placa {f['placa']}" if f["placa"] else None)
+        if isinstance(clave, str):
+            liga = {"INEQUIVOCA": "inequívoca", "AMBIGUA": "ambigua"}.get(f["liga"], "")
+            titulos[clave] = f"Placa {f['placa']} · liga {liga} (recorrido 2026)"
+        elif clave is not None:
+            titulos[clave] = f"Grupo {clave}"
+        grupos[clave].append({
             "foto_id": f["foto_id"], "parte": f["parte"], "destacada": bool(f["destacada"]),
             "disponible": resolver_ruta_legible(f["ruta_actual"]) is not None,
         })
     # grupos grandes primero; las fotos sin grupo (None) al final, juntas
-    orden = sorted((g for g in grupos if g is not None), key=lambda g: -len(grupos[g]))
+    orden = sorted((g for g in grupos if g is not None), key=lambda g: (-len(grupos[g]), str(g)))
     if None in grupos:
         orden.append(None)
     return {
         "especie_id": especie_id,
-        "nombre_cientifico": filas[0]["nombre_cientifico"],
-        "nombre_comun": filas[0]["nombre_comun"] or NOMBRES_ARBOLES.get(binomio(filas[0]["nombre_cientifico"])),
-        "grupos": [{"grupo_id": g, "fotos": grupos[g]} for g in orden],
+        "nombre_cientifico": NOMBRE_CONFIRMADAS if especie_id == RECORRIDO_CONFIRMADAS else filas[0]["nombre_cientifico"],
+        "nombre_comun": None if especie_id == RECORRIDO_CONFIRMADAS
+        else filas[0]["nombre_comun"] or NOMBRES_ARBOLES.get(binomio(filas[0]["nombre_cientifico"])),
+        "grupos": [{"grupo_id": g, "fotos": grupos[g], "titulo": titulos.get(g, "Sin placa cercana (recorrido 2026)"
+                    if especie_id == SIN_ESPECIE else "Sin grupo de espécimen")} for g in orden],
     }
 
 

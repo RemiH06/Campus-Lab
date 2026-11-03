@@ -126,7 +126,7 @@ function pintarEspecie() {
     }).join("") + '<span class="chip' + (estrellas ? " si" : "") + '">★ ' + estrellas + "</span></div>";
   actual.grupos.forEach(function (g, gi) {
     var visibles = g.expandido ? g.fotos : g.fotos.slice(0, MOSTRAR_POR_GRUPO);
-    html += '<div class="grupo"><h3>' + (g.grupo_id === null ? "Sin grupo de espécimen" : "Grupo " + g.grupo_id) +
+    html += '<div class="grupo"><h3>' + (g.titulo || (g.grupo_id === null ? "Sin grupo de espécimen" : "Grupo " + g.grupo_id)) +
       " · " + g.fotos.length + " foto" + (g.fotos.length === 1 ? "" : "s") + "</h3>" +
       '<div class="fotos">' + visibles.map(fotoHtml).join("") + "</div>" +
       (g.fotos.length > visibles.length
