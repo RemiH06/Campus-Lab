@@ -1,6 +1,6 @@
 # Fragmento "Galería de tarjetas"
 
-Fotos grandes con título, de lado a lado. Es la fila de arriba de la portada y sirve en cualquier página.
+Una imagen a todo el ancho con su título, flechas a los lados y puntos para la posición. También se mueve con el dedo y con las flechas del teclado. Con una sola tarjeta no muestra controles. Usa fotos de unos 2200 px: el nombre del archivo en la columna Foto se pide tal cual.
 
 ## Las tarjetas
 

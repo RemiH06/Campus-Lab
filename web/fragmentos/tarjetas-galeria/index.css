@@ -1,11 +1,20 @@
-/* Galería de tarjetas: fotos grandes de lado a lado, como las de la portada del sitio. Se reparten solas según cuántas haya */
+/* Galería de tarjetas: una imagen a todo el ancho, con flechas a los lados y puntos para la posición */
 .cl-tg { background: var(--cl-bg); }
-.cl-tg-fila { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
-.cl-tg-t { position: relative; display: flex; align-items: flex-end; min-height: clamp(260px, 34vw, 520px); padding: clamp(16px, 2.4vw, 32px); overflow: hidden; background: var(--cl-fill); color: #f4f7f6; text-decoration: none; isolation: isolate; }
-.cl-tg-t img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--cl-ease); }
-.cl-tg-t::after { content: ""; position: absolute; inset: 40% 0 0; z-index: -1; background: linear-gradient(transparent, rgba(8, 20, 28, .84)); }
+.cl-tg-v { position: relative; overflow: hidden; touch-action: pan-y; }
+.cl-tg-fila { display: flex; transform: translateX(calc(var(--i, 0) * -100%)); transition: transform 800ms cubic-bezier(.22, .61, .36, 1); }
+.cl-tg-t { position: relative; flex: 0 0 100%; display: flex; align-items: flex-end; height: clamp(320px, 44vw, 680px); padding: clamp(20px, 3vw, 44px) clamp(20px, 7vw, 110px) clamp(44px, 5vw, 64px); overflow: hidden; background: var(--cl-fill); text-decoration: none; isolation: isolate; }
 .cl-f .cl-tg-t { color: #f4f7f6; }
-.cl-f .cl-tg-t h3 { font-size: clamp(1.4rem, 1rem + 1.6vw, 2.3rem); color: #f4f7f6; }
-.cl-f .cl-tg-t p { margin-top: 6px; max-width: 42ch; }
-@media (hover: hover) and (pointer: fine) { .cl-tg-t:hover img { transform: scale(1.03); } }
-@media (max-width: 760px) { .cl-tg-fila { grid-auto-flow: row; } .cl-tg-t { min-height: 230px; } }
+.cl-tg-t img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.cl-tg-t::after { content: ""; position: absolute; inset: 45% 0 0; z-index: -1; background: linear-gradient(transparent, rgba(8, 20, 28, .84)); }
+.cl-f .cl-tg-t h3 { font-size: clamp(1.6rem, 1rem + 2.4vw, 3.2rem); color: #f4f7f6; }
+.cl-f .cl-tg-t p { margin-top: 6px; max-width: 46ch; }
+.cl-f .cl-tg-f { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: rgba(8, 20, 28, .5); color: #f4f7f6; cursor: pointer; transform: translateY(-50%); transition: background 200ms linear; }
+.cl-tg-f[hidden] { display: none; }
+.cl-tg-a { left: clamp(8px, 1.6vw, 24px); }
+.cl-tg-s { right: clamp(8px, 1.6vw, 24px); }
+.cl-tg-puntos { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 2; display: flex; justify-content: center; gap: 4px; }
+.cl-f .cl-tg-puntos button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.cl-tg-puntos button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: rgba(244, 247, 246, .55); box-shadow: 0 0 2px rgba(8, 20, 28, .6); transition: background 200ms linear, transform 200ms linear; }
+.cl-tg-puntos button[aria-current="true"]::before { background: #f4f7f6; transform: scale(1.25); }
+@media (hover: hover) and (pointer: fine) { .cl-f .cl-tg-f:hover { background: rgba(8, 20, 28, .78); } }
+@media (max-width: 760px) { .cl-f .cl-tg-f { width: 40px; height: 40px; } .cl-tg-t { height: 62vw; min-height: 280px; } }

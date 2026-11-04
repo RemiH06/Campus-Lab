@@ -36,6 +36,10 @@
     T.forEach(function (t, i) {
       var d = (i - cur + n) % n; if (d >= n / 2) d -= n;
       var a = Math.abs(d), frente = d === 0;
+      /* la tarjeta que da la vuelta cambia de lado sin cruzar por enfrente */
+      var antes = +t.dataset.d;
+      if (Math.abs(d - antes) > 2) { t.style.transition = "none"; requestAnimationFrame(function () { requestAnimationFrame(function () { t.style.transition = ""; }); }); }
+      t.dataset.d = d;
       t.style.setProperty("--d", d); t.style.setProperty("--a", a);
       t.classList.toggle("cl-tc-fuera", a > 2);
       t.toggleAttribute("data-frente", frente);
