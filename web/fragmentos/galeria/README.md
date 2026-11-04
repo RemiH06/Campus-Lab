@@ -8,7 +8,7 @@ Las fotos premiadas de cada edición del concurso: una pestaña por año, las de
 |---|---|
 | Antetítulo, título, texto | Clic y escribir |
 | Los resultados | En Excel: archivo `galeria-naturalista` de Documentos y Medios (pasos en "Editar una lista en CSV" de `web/fragmentos/README.md`) |
-| Las fotos | Subirlas a Documentos y Medios, carpeta de Campus Lab, y escribir su nombre en la columna Foto |
+| Las fotos | Subirlas a Documentos y Medios, carpeta `Home/naturalista/fotos`, y escribir su nombre en la columna Foto |
 
 ## Columnas del CSV
 

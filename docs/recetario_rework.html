@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recetario del rework</title>
+<style>
+:root {
+  --bg: #f4f6f4; --sf: #fcfdfc; --ink: #16262c; --ink2: #4d5c61; --line: #d5dcd8;
+  --ok: #24693f; --ok-w: #e3f1e8; --mal: #a33a23; --mal-w: #fbe9e4; --nue: #9a4f0c; --nue-w: #fbeedd; --pv: #2f5f8f; --pv-w: #e2ecf6;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10181c; --sf: #172126; --ink: #e8eeeb; --ink2: #a8b5b5; --line: #30403f;
+  --ok: #7fd9a3; --ok-w: #173226; --mal: #f4a491; --mal-w: #3b1f19; --nue: #f2b470; --nue-w: #3a2813; --pv: #9cc4ee; --pv-w: #172a3c;
+} }
+:root[data-theme="dark"] {
+  --bg: #10181c; --sf: #172126; --ink: #e8eeeb; --ink2: #a8b5b5; --line: #30403f;
+  --ok: #7fd9a3; --ok-w: #173226; --mal: #f4a491; --mal-w: #3b1f19; --nue: #f2b470; --nue-w: #3a2813; --pv: #9cc4ee; --pv-w: #172a3c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.5 "Degular", "Figtree", system-ui, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 56px 24px 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; }
+h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.08; }
+h2 { margin: 0 0 12px; font-size: 1.5rem; line-height: 1.15; }
+h3 { margin: 0; font-size: 1.08rem; line-height: 1.2; }
+p { margin: 0; }
+.lead { margin-top: 10px; max-width: 72ch; color: var(--ink2); font-size: 1.08rem; }
+.muted { color: var(--ink2); }
+code { font-size: .88em; background: var(--line); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.card { background: var(--sf); border: 1px solid var(--line); border-radius: 10px; }
+.modo { position: fixed; right: 14px; top: 14px; z-index: 2; font: inherit; font-size: .88rem; min-height: 34px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--sf); color: var(--ink); cursor: pointer; }
+:focus-visible { outline: 2.5px solid var(--nue); outline-offset: 2px; }
+
+.cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.cifras div { padding: 12px 14px; }
+.cifras b { display: block; font-size: 1.3rem; line-height: 1.2; }
+.ley { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 12px; font-size: .92rem; color: var(--ink2); }
+.ley span { display: inline-flex; align-items: center; gap: 6px; }
+.ley i { width: 13px; height: 13px; border-radius: 3px; border-width: 2px; border-style: solid; }
+.lados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.lado { padding: 16px; min-width: 0; }
+.lado > h3 { margin-bottom: 10px; font-size: 1.2rem; }
+.arbol, .arbol ul { list-style: none; margin: 0; padding: 0; }
+.arbol ul { margin-left: 13px; padding-left: 14px; border-left: 1.5px solid var(--line); }
+.arbol li { margin-top: 5px; position: relative; }
+.arbol ul > li::before { content: ""; position: absolute; left: -14px; top: 15px; width: 12px; border-top: 1.5px solid var(--line); }
+.n { display: inline-block; max-width: 100%; padding: 3px 9px; border-radius: 6px; border: 1.5px solid var(--line); background: var(--bg); font-size: .95rem; line-height: 1.25; overflow-wrap: anywhere; }
+.n small { display: block; color: var(--ink2); font-size: .83rem; }
+.n.mal, .i-mal { border-color: var(--mal); background: var(--mal-w); }
+.n.ok, .i-ok { border-color: var(--ok); background: var(--ok-w); }
+.n.nue, .i-nue { border-color: var(--nue); background: var(--nue-w); }
+.n.pv, .i-pv { border-color: var(--pv); background: var(--pv-w); }
+.suelta { margin-top: 12px; padding-top: 10px; border-top: 1.5px dashed var(--line); }
+
+.pasos { margin: 0; padding-left: 22px; display: grid; gap: 7px; max-width: 76ch; }
+.filtros { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.filtros button { font: inherit; min-height: 38px; padding: 0 13px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--sf); color: var(--ink); cursor: pointer; }
+.filtros button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.recetas { display: grid; gap: 8px; }
+details.card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 16px; }
+details.card > summary::-webkit-details-marker { display: none; }
+summary code { justify-self: start; grid-column: 1; }
+.tag { grid-column: 2; grid-row: 1 / span 2; font-size: .85rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; border: 1.5px solid; white-space: nowrap; }
+.tag.ya { color: var(--ok); } .tag.falta { color: var(--nue); } .tag.pub { color: var(--pv); } .tag.no { color: var(--ink2); }
+.cuerpo { padding: 2px 16px 16px; display: grid; gap: 12px; }
+.cuerpo h4 { margin: 0 0 3px; font-size: .95rem; }
+.cuerpo ol { margin: 0; padding-left: 22px; display: grid; gap: 5px; }
+.pz { font-size: .8rem; font-weight: 600; padding: 0 7px; border-radius: 999px; border: 1px solid; margin-right: 6px; white-space: nowrap; }
+.pz.lista { color: var(--ok); } .pz.falta { color: var(--nue); }
+.tabla { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { color: var(--ink2); font-size: .88rem; }
+.aviso { padding: 14px 16px; border-left: 4px solid var(--nue); display: grid; gap: 8px; }
+.aviso ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+@media (max-width: 800px) {
+  main { padding: 62px 16px 48px; gap: 34px; }
+  .modo { position: absolute; }
+  .lados, .cifras { grid-template-columns: minmax(0, 1fr); }
+  details.card > summary { grid-template-columns: minmax(0, 1fr); }
+  .tag { grid-column: 1; grid-row: auto; justify-self: start; white-space: normal; }
+}
+</style>
+</head>
+<body>
+<button class="modo" type="button" id="modo">Modo oscuro</button>
+<main>
+  <header>
+    <h1>Recetario del rework de Campus Lab</h1>
+    <p class="lead">Cómo está el sitio, cómo queda y con qué piezas se arma cada página. Está escrito para que cualquier persona del equipo pueda armar una página sin tocar código.</p>
+  </header>
+
+  <section aria-labelledby="t-diagrama">
+    <h2 id="t-diagrama">Cómo está y cómo queda</h2>
+    <div class="cifras">
+      <div class="card"><b>309 → 1</b><span class="muted">fichas pegadas a mano pasan a una sola plantilla</span></div>
+      <div class="card"><b>3 → 1</b><span class="muted">páginas de Naturalista en una; ya publicada</span></div>
+      <div class="card"><b>3 nuevas</b><span class="muted">Huerto, Palmas e Insectos</span></div>
+    </div>
+    <div class="ley">
+      <span><i class="i-mal"></i>Problema hoy</span>
+      <span><i class="i-ok"></i>Ya publicada</span>
+      <span><i class="i-nue"></i>Página nueva</span>
+      <span><i class="i-pv"></i>Se repite con una plantilla</span>
+    </div>
+    <div class="lados">
+      <div class="card lado">
+        <h3>Hoy</h3>
+        <ul class="arbol">
+          <li><span class="n">Portada <small>/</small></span>
+            <ul>
+              <li><span class="n">Campus Lab <small>ficha 1808902</small></span></li>
+              <li><span class="n">Biodiversidad <small>/biodiversidad-iteso + ficha 1809927</small></span>
+                <ul>
+                  <li><span class="n mal">Árboles, vacía <small>/arboles</small></span></li>
+                  <li><span class="n">Árboles de casa <small>/arboles_casa: título y mapa</small></span>
+                    <ul><li><span class="n mal">261 fichas de árbol pegadas a mano <small>/web/general/detalle?group_id=…</small></span></li></ul></li>
+                  <li><span class="n mal">Aves: artículo de 230 KB, sin fichas <small>/aves-iteso</small></span></li>
+                  <li><span class="n mal">Aves, duplicada <small>/cl_aves_iteso</small></span></li>
+                  <li><span class="n">Orquídeas: artículo de 111 KB <small>/orquideas-de-casa</small></span>
+                    <ul><li><span class="n mal">48 fichas pegadas a mano</span></li></ul></li>
+                  <li><span class="n mal">Suculentas: especies y jardín mezclados <small>/jardinsuculentas + 2 fichas</small></span></li>
+                  <li><span class="n">Flores silvestres <small>ficha 1811074</small></span></li>
+                  <li><span class="n">Agua <small>ficha 1810291</small></span></li>
+                </ul></li>
+              <li><span class="n">Mapas <small>ficha 1799675</small></span></li>
+              <li><span class="n">Experiencias <small>/experiencias-en-el-campus + ficha 1809516</small></span>
+                <ul>
+                  <li><span class="n ok">Naturalista <small>/naturalista</small></span></li>
+                  <li><span class="n mal">3 páginas viejas de Naturalista <small>siguen en línea; falta redirigirlas</small></span></li>
+                  <li><span class="n">Avistamientos <small>ficha 1775611</small></span></li>
+                </ul></li>
+            </ul></li>
+        </ul>
+        <div class="suelta">
+          <p class="muted">Publicadas, pero nadie las enlaza</p>
+          <ul class="arbol">
+            <li><span class="n mal">Arboretum <small>/arboretum + 4 fichas</small></span></li>
+            <li><span class="n mal">Listado de árboles de casa <small>ficha 8514082, 261 enlaces</small></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card lado">
+        <h3>Al final</h3>
+        <ul class="arbol">
+          <li><span class="n">Portada <small>/ · misma distribución; tarjetas editables en formulario</small></span>
+            <ul>
+              <li><span class="n">Qué es Campus Lab <small>/campus-lab</small></span></li>
+              <li><span class="n">Biodiversidad <small>/biodiversidad</small></span>
+                <ul>
+                  <li><span class="n">Árboles <small>/arboles</small></span></li>
+                  <li><span class="n nue">Palmas <small>/palmas</small></span></li>
+                  <li><span class="n">Aves <small>/aves</small></span></li>
+                  <li><span class="n">Orquídeas <small>/orquideas</small></span></li>
+                  <li><span class="n">Suculentas <small>/suculentas</small></span></li>
+                  <li><span class="n">Flores silvestres <small>/flores-silvestres</small></span></li>
+                  <li><span class="n nue">Insectos <small>/insectos</small></span>
+                    <ul><li><span class="n pv">Ficha de especie, de todas las colecciones <small>/w/&lt;especie&gt; · una plantilla</small></span></li></ul></li>
+                  <li><span class="n">Jardines <small>/jardines</small></span>
+                    <ul><li><span class="n pv">Ficha de jardín <small>/w/&lt;jardín&gt; · una plantilla</small></span></li></ul></li>
+                  <li><span class="n">Agua <small>/agua</small></span></li>
+                </ul></li>
+              <li><span class="n">Mapas <small>/mapas · 2D, ArcGIS y 3D</small></span></li>
+              <li><span class="n nue">Huerto Universitario <small>/huerto · página propia, enlazada desde la portada</small></span></li>
+              <li><span class="n">Experiencias <small>/experiencias</small></span>
+                <ul>
+                  <li><span class="n ok">Naturalista <small>/naturalista</small></span>
+                    <ul><li><span class="n pv">Edición del concurso <small>/w/naturalista-&lt;año&gt; · una plantilla</small></span></li></ul></li>
+                  <li><span class="n">Avistamientos y recorridos <small>/avistamientos</small></span></li>
+                </ul></li>
+            </ul></li>
+        </ul>
+        <div class="suelta">
+          <p class="muted">Cuando todo lo demás esté: Explorador de especies en <code>/explorar</code>. Las páginas viejas no se borran: quedan con un aviso y un botón a la nueva, para no romper QR ni enlaces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-general">
+    <h2 id="t-general">Pasos para cualquier página</h2>
+    <ol class="pasos card" style="padding:16px 16px 16px 36px">
+      <li>Junta los textos y fotos que pide la receta. Las fotos van en Documentos y Medios, en la carpeta de su página.</li>
+      <li>En Constructor del sitio &gt; Páginas, crea una <b>Página de contenido</b> con la Master Page que trae el Marco, la misma de <code>/naturalista</code>.</li>
+      <li>Escribe la dirección de la receta en URL amigable.</li>
+      <li>En el panel de fragmentos abre el conjunto <b>Campus Lab</b> y arrastra las piezas en el orden de la receta.</li>
+      <li>Haz clic en cada texto o foto para cambiarlo. Las opciones de cada pieza están en su pestaña Configuración.</li>
+      <li>Publica y revisa la página en computadora y en celular.</li>
+      <li>En la página vieja, cambia su contenido por un aviso con botón a la nueva.</li>
+    </ol>
+    <p class="muted" style="margin-top:10px">Cada pieza tiene su guía en <code>web/fragmentos/&lt;pieza&gt;/README.md</code>. Editar una lista en Excel se explica en <code>web/fragmentos/README.md</code>.</p>
+  </section>
+
+  <section aria-labelledby="t-recetas">
+    <h2 id="t-recetas">Recetas por página</h2>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar recetas"></div>
+    <div class="recetas" id="recetas"></div>
+  </section>
+
+  <section aria-labelledby="t-piezas">
+    <h2 id="t-piezas">Piezas</h2>
+    <div class="card tabla"><table><thead><tr><th>Lista para usar</th><th>Para qué sirve</th></tr></thead><tbody id="listas"></tbody></table></div>
+    <div class="card tabla" style="margin-top:12px"><table><thead><tr><th>Por hacer</th><th>De dónde sale</th><th>La necesitan</th></tr></thead><tbody id="faltan"></tbody></table></div>
+  </section>
+
+  <section class="card aviso" aria-labelledby="t-antes">
+    <h2 id="t-antes" style="margin:0">Antes de arrancar las colecciones</h2>
+    <ul>
+      <li><b>Cómo se guarda cada especie.</b> Hay que decidir entre Objetos y Contenidos Web con un piloto de tres especies. De eso dependen las colecciones y las tres plantillas que se repiten.</li>
+      <li><b>La dirección <code>/aves</code> ya está ocupada:</b> hoy redirige a <code>/cl_aves_iteso</code>. Hay que quitar esa redirección antes de crear la página nueva.</li>
+      <li><b>Créditos:</b> el catálogo no se regenera hasta aplicar autor y título de las fotos del concurso. Nunca se publica la versión con crédito impreso.</li>
+      <li><b>Palmas:</b> primero hay que sacarlas de la lista de árboles, conseguir sus fotos y ubicar el palmetum que menciona el sitio. La Palma del caminante no es palma en sentido botánico.</li>
+      <li><b>Huerto:</b> las formas de apoyar y el contacto se definen con quienes trabajan ahí.</li>
+    </ul>
+  </section>
+</main>
+
+<script type="application/json" id="datos">
+{
+  "listas": {
+    "Marco": "Base de colores, modo y lectura de listas. Ya va en la Master Page: no se arrastra",
+    "Sección": "Título, texto, botón y foto",
+    "Portada de sección": "Foto a todo lo ancho, título y botones (fragmento Portada)",
+    "Cifras iNaturalist": "Texto y cifras en vivo de un proyecto",
+    "Pasos": "Tres pasos numerados",
+    "Concurso": "Bloque que cambia según la etapa del concurso",
+    "Línea de tiempo": "Fechas desde un CSV",
+    "Itesodex": "Especies de la lista oficial, cruzadas con iNaturalist",
+    "Galería": "Fotos con título y autor desde un CSV",
+    "Preguntas": "Preguntas frecuentes",
+    "Mapa 3D": "Maqueta de los territorios",
+    "Árbol QR": "Árbol flotante que se vuelve el QR de la página"
+  },
+  "faltan": {
+    "Galería de tarjetas": "Portada actual (GALERIA_1_CL y GALERIA_2_CL)",
+    "Carrusel de tarjetas": "Portada actual (BC4_CARRUSEL_TARJETAS)",
+    "Agenda": "Portada actual (CL_AGENDA_BC6), lee el servicio de eventos del ITESO",
+    "Destacado con contacto": "Portada actual (CL__DESTACADO y CL_CONTACTO)",
+    "Rejilla de tarjetas": "Nueva, sobre la Estructura Tarjeta",
+    "Mosaico de especies": "Prototipo de plantillas",
+    "Mapa 2D por placa": "Prototipo de plantillas",
+    "Mapa de ArcGIS": "El mapa incrustado de /arboles_casa",
+    "Foto por partes": "Prototipo de plantillas y de componentes",
+    "Anillos del tronco": "Prototipo de plantillas",
+    "Datos de la especie": "Prototipo de plantillas",
+    "Floración por mes": "Prototipo de plantillas",
+    "Mapa chico": "Prototipo de plantillas"
+  },
+  "recetas": [
+    {"t": "Portada", "url": "/", "tipo": "Plantilla de página Portada", "viene": "Las tarjetas actuales pasan a Contenidos Web Tarjeta. Se agrega una tarjeta al Huerto.",
+     "piezas": [["Galería de tarjetas", "las de GALERIA_1_CL"], ["Carrusel de tarjetas", "las de BC4_CARRUSEL_TARJETAS"], ["Galería de tarjetas", "las de GALERIA_2_CL"], ["Agenda", "sigue leyendo los eventos del ITESO"], ["Destacado con contacto", "contacto y destacado actuales"]],
+     "ojo": "Se conservan la distribución y las figuras: es la identidad del sitio."},
+    {"t": "Qué es Campus Lab", "url": "/campus-lab", "tipo": "Página informativa", "viene": "Texto de la ficha 1808902.", "piezas": [["Sección", "una por cada bloque de texto y foto"]]},
+    {"t": "Biodiversidad", "url": "/biodiversidad", "tipo": "Sección", "viene": "/biodiversidad-iteso y ficha 1809927, cuyo texto largo pasa a la introducción.",
+     "piezas": [["Sección", "introducción"], ["Rejilla de tarjetas", "una tarjeta por colección, Jardines y Agua"]]},
+    {"t": "Árboles", "url": "/arboles", "tipo": "Colección de especies", "viene": "/arboles, /arboles_casa y el listado 8514082.", "espera": "pilot",
+     "piezas": [["Sección", "introducción"], ["Mosaico de especies", "filtro Grupo = Árboles"]], "ojo": "El mapa de ArcGIS se pasa a Mapas."},
+    {"t": "Palmas", "url": "/palmas", "tipo": "Colección de especies", "viene": "Nueva. Sus 10 filas salen de la lista de árboles.", "espera": "pilot",
+     "piezas": [["Sección", "qué distingue a una palma de un árbol"], ["Mosaico de especies", "filtro Grupo = Palmas"]], "ojo": "Hoy no hay fotos con esos nombres: necesita recorrido."},
+    {"t": "Aves", "url": "/aves", "tipo": "Colección de especies", "viene": "/aves-iteso, /cl_aves_iteso y la ficha 8456891.", "espera": "pilot",
+     "piezas": [["Sección", "introducción"], ["Mosaico de especies", "filtro Grupo = Aves"], ["Sección", "guía de avistamiento"]], "ojo": "Quitar antes la redirección actual de /aves."},
+    {"t": "Orquídeas", "url": "/orquideas", "tipo": "Colección de especies", "viene": "/orquideas-de-casa.", "espera": "pilot",
+     "piezas": [["Sección", "introducción"], ["Mosaico de especies", "filtro Grupo = Orquídeas"]]},
+    {"t": "Suculentas", "url": "/suculentas", "tipo": "Colección de especies", "viene": "Las tarjetas de especies de /jardinsuculentas.", "espera": "pilot",
+     "piezas": [["Sección", "introducción"], ["Mosaico de especies", "filtro Grupo = Suculentas"]], "ojo": "La historia del jardín va en su Ficha de jardín."},
+    {"t": "Flores silvestres", "url": "/flores-silvestres", "tipo": "Colección de especies", "viene": "Ficha 1811074.", "espera": "pilot",
+     "piezas": [["Sección", "introducción"], ["Mosaico de especies", "filtro Grupo = Flores de La Primavera"]]},
+    {"t": "Insectos", "url": "/insectos", "tipo": "Colección de especies", "viene": "Nueva. Hay 1,065 fotos, 599 confirmadas.", "espera": "pilot",
+     "piezas": [["Sección", "introducción"], ["Mosaico de especies", "filtro Grupo = Insectos"]], "ojo": "Se arma aunque falten especies y crece sola. Su ficha usa fotos sin partes ni anillos."},
+    {"t": "Jardines", "url": "/jardines", "tipo": "Sección", "viene": "/arboretum, que hoy nadie enlaza.",
+     "piezas": [["Sección", "introducción"], ["Rejilla de tarjetas", "una tarjeta por jardín"]], "ojo": "Incluye al Jardín Contemplativo; falta confirmar si es el que el equipo llama meditativo."},
+    {"t": "Agua", "url": "/agua", "tipo": "Página informativa", "viene": "Texto de la ficha 1810291.", "piezas": [["Sección", "una por cada bloque"]]},
+    {"t": "Mapas", "url": "/mapas", "tipo": "Plantilla Mapas", "viene": "Ficha 1799675 y el mapa de /arboles_casa.",
+     "piezas": [["Sección", "introducción"], ["Mapa 2D por placa", "buscar un árbol"], ["Mapa de ArcGIS", "inventario oficial"], ["Mapa 3D", "campus, Clavigero y predios"]]},
+    {"t": "Huerto Universitario", "url": "/huerto", "tipo": "Diseño propio", "viene": "Nueva. Entrevista a la Mtra. Luz en 04/Fichas de espacios del campus/Huerto Universitario y notas de Aranza en Pendientes becarios.",
+     "piezas": [["Portada de sección", "foto del Huerto y botón Quiero apoyar"], ["Sección", "qué es y qué se hace ahí"], ["Rejilla de tarjetas", "quiénes trabajan aquí"], ["Pasos", "cómo apoyar"], ["Línea de tiempo", "talleres y actividades, con su propio CSV"], ["Preguntas", "dudas para sumarse"], ["Sección", "contacto"], ["Árbol QR", "lleva a esta página"]],
+     "ojo": "No es un jardín más: aquí trabajan personas que siempre necesitan apoyo. Sus textos se definen con ellas."},
+    {"t": "Experiencias en el campus", "url": "/experiencias", "tipo": "Sección", "viene": "/experiencias-en-el-campus y ficha 1809516.",
+     "piezas": [["Sección", "introducción"], ["Rejilla de tarjetas", "Naturalista, Avistamientos, Huerto y demás"]]},
+    {"t": "Naturalista ITESO", "url": "/naturalista", "tipo": "Landing", "estado": "pub", "viene": "Ya publicada. Su receta completa está en web/contenidos/naturalista/.",
+     "piezas": [["Portada de sección", ""], ["Cifras iNaturalist", ""], ["Pasos", ""], ["Concurso", ""], ["Línea de tiempo", "fechas-naturalista"], ["Itesodex", "itesodex-naturalista"], ["Galería", "galeria-naturalista, fotos en Home/naturalista/fotos"], ["Preguntas", ""], ["Sección", "contacto"], ["Árbol QR", ""]],
+     "ojo": "Falta redirigir las 3 páginas viejas y cambiar las tarjetas de la portada y de Experiencias."},
+    {"t": "Avistamientos y recorridos", "url": "/avistamientos", "tipo": "Página informativa", "viene": "Texto de la ficha 1775611.", "piezas": [["Sección", "una por cada bloque"]]},
+    {"t": "Ficha de especie", "url": "/w/<especie>", "tipo": "Plantilla de visualización, una sola para todas", "viene": "Reemplaza 309 fichas y da ficha propia a las aves.", "espera": "pilot",
+     "piezas": [["Foto por partes", ""], ["Anillos del tronco", "árboles y palmas"], ["Datos de la especie", ""], ["Mapa chico", "dónde está"], ["Floración por mes", ""]],
+     "ojo": "Agregar una especie será llenar un formulario, sin armar la página."},
+    {"t": "Ficha de jardín", "url": "/w/<jardín>", "tipo": "Plantilla de visualización", "viene": "Arboretum Oriente (22626706, 22626853), Sur (22691141, 22691122) y Suculentas (2945336, 2945262).", "espera": "pilot",
+     "piezas": [["Sección", "historia e información"], ["Mosaico de especies", "las del jardín"], ["Mapa chico", ""]]},
+    {"t": "Edición del concurso", "url": "/w/naturalista-<año>", "tipo": "Plantilla de visualización", "viene": "Galerías de 2023 y 2025.", "espera": "pilot",
+     "piezas": [["Sección", "convocatoria"], ["Galería", "ganadores y finalistas"], ["Línea de tiempo", "fechas"]]},
+    {"t": "Explorador de especies", "url": "/explorar", "tipo": "Se construye al final", "estado": "no", "viene": "Nueva, con el árbol taxonómico.", "piezas": []},
+    {"t": "Buscar", "url": "/search", "tipo": "La pone el tema de ITESO", "estado": "no", "viene": "Se queda igual.", "piezas": []}
+  ]
+}
+</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("datos").textContent);
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var ETQ = { ya: "Se puede armar ya", falta: "Faltan piezas", pub: "Ya publicada", no: "No se arma por ahora" };
+  D.recetas.forEach(function (r) {
+    r.faltan = r.piezas.filter(function (p) { return !D.listas[p[0]]; }).map(function (p) { return p[0]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+    r.e = r.estado || (r.faltan.length || r.espera ? "falta" : "ya");
+  });
+  var tarjeta = function (r) {
+    var nota = r.e === "falta" ? (r.faltan.length === 1 ? "Falta 1 pieza" : r.faltan.length ? "Faltan " + r.faltan.length + " piezas" : "Falta el piloto") : ETQ[r.e];
+    return '<details class="card" data-e="' + r.e + '"><summary><h3>' + esc(r.t) + "</h3><code>" + esc(r.url) + '</code><span class="tag ' + r.e + '">' + esc(nota) + "</span></summary>" +
+      '<div class="cuerpo"><div><h4>Se arma con</h4><p>' + esc(r.tipo) + "</p></div><div><h4>De dónde sale</h4><p>" + esc(r.viene) + "</p></div>" +
+      (r.piezas.length ? "<div><h4>Piezas, en orden</h4><ol>" + r.piezas.map(function (p) {
+        var ok = !!D.listas[p[0]];
+        return '<li><span class="pz ' + (ok ? "lista" : "falta") + '">' + (ok ? "Lista" : "Por hacer") + "</span><b>" + esc(p[0]) + "</b>" + (p[1] ? ": " + esc(p[1]) : "") + "</li>";
+      }).join("") + "</ol></div>" : "") +
+      (r.espera ? '<p class="muted">Espera la decisión de cómo se guarda cada especie.</p>' : "") +
+      (r.ojo ? "<div><h4>Ojo</h4><p>" + esc(r.ojo) + "</p></div>" : "") + "</div></details>";
+  };
+  var cont = document.getElementById("recetas"), filtros = document.getElementById("filtros");
+  cont.innerHTML = D.recetas.map(tarjeta).join("");
+  var cuenta = function (k) { return D.recetas.filter(function (r) { return r.e === k; }).length; };
+  filtros.innerHTML = '<button type="button" data-f="" aria-pressed="true">Todas (' + D.recetas.length + ")</button>" +
+    ["ya", "falta", "pub", "no"].map(function (k) { return '<button type="button" data-f="' + k + '" aria-pressed="false">' + ETQ[k] + " (" + cuenta(k) + ")</button>"; }).join("");
+  filtros.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    filtros.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    cont.querySelectorAll("details").forEach(function (d) { d.hidden = !!b.dataset.f && d.dataset.e !== b.dataset.f; });
+  });
+  document.getElementById("listas").innerHTML = Object.keys(D.listas).map(function (k) { return "<tr><td>" + esc(k) + "</td><td>" + esc(D.listas[k]) + "</td></tr>"; }).join("");
+  document.getElementById("faltan").innerHTML = Object.keys(D.faltan).map(function (k) {
+    var usa = D.recetas.filter(function (r) { return r.piezas.some(function (p) { return p[0] === k; }); }).map(function (r) { return r.t; });
+    return "<tr><td>" + esc(k) + "</td><td>" + esc(D.faltan[k]) + "</td><td>" + esc(usa.join(", ")) + "</td></tr>";
+  }).join("");
+  var b = document.getElementById("modo"), de = document.documentElement;
+  var oscuro = function () { return de.dataset.theme ? de.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+  var pinta = function () { b.textContent = oscuro() ? "Modo claro" : "Modo oscuro"; };
+  b.onclick = function () { de.dataset.theme = oscuro() ? "light" : "dark"; pinta(); };
+  pinta();
+})();
+</script>
+</body>
+</html>

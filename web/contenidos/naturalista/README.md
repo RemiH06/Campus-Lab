@@ -28,7 +28,7 @@ El árbol QR cambia solo con el tema del sitio: es el árbol de la floración el
 2. **Fragmentos nuevos** en el conjunto Campus Lab (Nuevo > Fragmento básico, pegar cada archivo en su pestaña): Portada, Cifras iNaturalist, Pasos, Concurso, Línea de tiempo, Itesodex, Galería, Preguntas, Árbol QR (carpetas con el mismo nombre en `web/fragmentos/`).
 3. **Documentos y Medios**, carpeta pública de Campus Lab:
    - `fechas-naturalista.csv`, `galeria-naturalista.csv`, `itesodex-naturalista.csv` (de `catalogo/salida/liferay_subir/naturalista/`). Su URL corta queda como `/documents/d/campuslab/fechas-naturalista`, que es la que traen los fragmentos.
-   - Las fotos de `catalogo/salida/liferay_subir/naturalista/fotos/` (una por resultado, 1600 px), con el mismo nombre de archivo. La página pide sola la versión de 1000 px (Adaptive Media).
+   - Las fotos de `catalogo/salida/liferay_subir/naturalista/fotos/` (una por resultado, 1600 px), en `Home/naturalista/fotos`, con el mismo nombre de archivo. La carpeta no cambia su dirección. La página pide sola la versión de 1000 px (Adaptive Media).
 4. **Página de contenido** nueva, URL amigable `/naturalista`, con la Master Page que tenga el Marco. Arrastrar los fragmentos en el orden de la tabla; en Sección (contacto) escribir los textos de `pagina.json` y quitar la foto en su Configuración.
 5. Antes de publicar: revisar con `launch-checklist` (título, descripción e imagen para redes).
 
@@ -46,7 +46,6 @@ Cada fragmento tiene su guía (qué se edita, columnas del CSV, qué hacer si al
 ## Pendiente
 
 - 11 de los 18 resultados de 2025 aún sin foto ("Foto por subir"): están en `Y:\Galería\...\Concurso Naturalista 2025\Participantes originales` (solo en la red del ITESO); faltan unir por autor y título.
-- Resultados de 2023: por ahora solo el álbum de Facebook. Fuente: `Guion Naturalista ITESO 2023.pdf` y el Excel de evaluación 2023.
 - Confirmar con Maya la respuesta sobre licencias en Preguntas (CC BY-NC y uso en sitios y exposiciones sin fines de lucro).
 - Avisar a quienes aparecen en la galería antes de publicar.
 - Redirigir las tres páginas viejas a esta (ver la propuesta).

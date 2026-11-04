@@ -12,6 +12,10 @@ Todo lo que se publica en campuslab.iteso.mx (Liferay DXP 7.4, tema ITESO-4). En
 
 Los fragmentos son el camino que funciona: se guardan como código, sin el limpiador del editor de Contenido Web. Los Contenidos Web "Contenido HTML" muestran el código como texto y "Basica" daña los `<script>` (ver `CLAUDE.md`).
 
+## Dónde están los archivos para subir
+
+La versión que manda es la de Documentos y Medios. El equipo tiene una copia en SharePoint, en `03. Sitio Web Campus Lab/Archivos para Liferay/`, con su LEEME: CSV y fotos de Naturalista, e inventario y datos del Mapa 3D. Para editar o subir esos archivos no hace falta este repo. Las recetas de cada página están en `docs/recetario_rework.html`.
+
 ## Scripts
 
 Todos se corren desde la raíz del repo. Lo que generan con datos o fotos queda en `catalogo/salida/` (no va a git).
