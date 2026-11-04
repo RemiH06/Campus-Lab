@@ -23,10 +23,21 @@ Todas las especies de la lista oficial del ITESO y cuáles ya tienen foto en el 
 | Enlace a iNaturalist | Opcional: la liga a la especie, como `https://mexico.inaturalist.org/taxa/53344`. Con ella sale "Ver cómo es" (una foto de referencia de iNaturalist con su crédito) |
 | Dónde buscar | Opcional, para árboles: jardines con cuántos hay, como `7 - Arboretum II (2)` |
 
+## Se actualiza con iNaturalist
+
+Cada vez que alguien abre la página, el Itesodex consulta lo observado en el proyecto Naturalista ITESO y en los predios del Bosque (el resultado se guarda 6 horas en ese navegador):
+
+- Una especie `Se busca` que alguien ya registró aparece como `Solo en iNaturalist`, con sus observaciones al día.
+- Las especies registradas que no están en este CSV salen con el filtro "Fuera de la lista", con crédito de iNaturalist y foto solo si tiene licencia Creative Commons. No cuentan en las cifras de la lista oficial.
+- Nunca baja un estado escrito en el CSV. `Fotografiada` solo se escribe a mano, cuando la foto ya está confirmada en el archivo.
+- Si iNaturalist no responde, la página muestra lo que dice el CSV.
+
+La especie se reconoce por el enlace a iNaturalist o, si no lo tiene, por el nombre científico exacto: una errata en el nombre impide el cruce. Lo observado en iNaturalist no cambia el CSV: si una especie registrada debe entrar a la lista oficial, se agrega su fila.
+
 ## Las tareas de siempre
 
 - **Alguien fotografió una especie que se buscaba:** cuando la foto ya está confirmada en el archivo, cambiar su Estado a `Fotografiada`. Si se sabe, poner cuántas fotos hay.
-- **Alguien la registró en iNaturalist pero no hay foto en el archivo:** Estado `Solo en iNaturalist`.
+- **Alguien la registró en iNaturalist pero no hay foto en el archivo:** ya no hace falta tocar nada, sale sola.
 - **Especie nueva en la lista oficial:** agregar una fila al final. El número que aparece en la tarjeta (#001, #002…) es el orden de la fila.
 - **Una especie se quitó de la lista:** borrar su fila.
 

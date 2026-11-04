@@ -34,13 +34,16 @@
 .cl-dex-esp[data-estado="se_busca"] .cl-dex-sil { border: 2px dashed var(--cl-ink2); }
 .cl-dex-esp[data-estado="se_busca"] .cl-dex-sil svg { fill: none; stroke: var(--cl-ink2); stroke-width: 1.6; stroke-dasharray: 3 2.5; }
 .cl-dex-sil.cl-dex-con-ref { border-style: solid; background: var(--cl-line); }
+.cl-dex-letra { font-size: 1.6rem; font-weight: 700; color: var(--cl-ink2); }
+.cl-dex-esp[data-estado="fuera_lista"] .cl-dex-sil { background: var(--cl-wash); }
+.cl-dex-esp[data-estado="fuera_lista"] .cl-dex-sil svg { fill: var(--cl-acc); }
 .cl-dex-sil img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cl-dex-datos { display: grid; gap: 2px; align-content: start; min-width: 0; font-size: .95rem; }
 .cl-dex-datos > b { font-size: 1.08rem; line-height: 1.2; }
 .cl-dex-num { font-family: var(--cl-mono); font-size: .8rem; color: var(--cl-ink2); }
 .cl-dex-estado { justify-self: start; margin-top: 4px; padding: 1px 9px; border-radius: 999px; font-size: .82rem; font-family: var(--cl-font-sb); border: 1.5px solid var(--cl-ink2); }
 .cl-dex-esp[data-estado="con_foto"] .cl-dex-estado { background: var(--cl-fill); border-color: var(--cl-fill); color: var(--cl-on-fill); }
-.cl-dex-esp[data-estado="en_inaturalist"] .cl-dex-estado { border-color: var(--cl-acc); }
+.cl-dex-esp[data-estado="en_inaturalist"] .cl-dex-estado, .cl-dex-esp[data-estado="fuera_lista"] .cl-dex-estado { border-color: var(--cl-acc); }
 .cl-dex-det, .cl-dex-donde, .cl-dex-credito { color: var(--cl-ink2); font-size: .88rem; }
 .cl-dex-donde b { color: var(--cl-ink); }
 .cl-dex-acciones { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; font-size: .9rem; }

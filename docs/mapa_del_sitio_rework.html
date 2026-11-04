@@ -12,17 +12,18 @@
   --pp: #297b49; --pp-w: #e3f1e8;      /* Plantilla de página: página única */
   --pv: #3a6a9a; --pv-w: #e2ecf6;      /* Plantilla de visualización: se repite por cada Contenido Web */
   --te: #6b6f73; --te-w: #ececec;      /* lo pone el tema / sistema */
+  --es: #9a4f0c; --es-w: #fbeedd;      /* página con diseño propio */
   --acc: #b8428c;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   color-scheme: dark;
   --bg: #0c171e; --sf: #13222b; --ink: #e4ecef; --ink2: #9fb1ba; --line: #2a3b45;
-  --pp: #6fd296; --pp-w: #173226; --pv: #8fbbe8; --pv-w: #172a3c; --te: #a9adb1; --te-w: #22292e; --acc: #f08cc8;
+  --pp: #6fd296; --pp-w: #173226; --pv: #8fbbe8; --pv-w: #172a3c; --te: #a9adb1; --te-w: #22292e; --es: #f2b470; --es-w: #3a2813; --acc: #f08cc8;
 } }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0c171e; --sf: #13222b; --ink: #e4ecef; --ink2: #9fb1ba; --line: #2a3b45;
-  --pp: #6fd296; --pp-w: #173226; --pv: #8fbbe8; --pv-w: #172a3c; --te: #a9adb1; --te-w: #22292e; --acc: #f08cc8;
+  --pp: #6fd296; --pp-w: #173226; --pv: #8fbbe8; --pv-w: #172a3c; --te: #a9adb1; --te-w: #22292e; --es: #f2b470; --es-w: #3a2813; --acc: #f08cc8;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Figtree", system-ui, sans-serif; }
@@ -43,6 +44,7 @@ code { font-size: .88em; background: var(--te-w); padding: 1px 5px; border-radiu
 .i-pp { background: var(--pp-w); border-color: var(--pp) !important; }
 .i-pv { background: var(--pv-w); border-color: var(--pv) !important; }
 .i-te { background: var(--te-w); border-color: var(--te) !important; }
+.i-es { background: var(--es-w); border-color: var(--es) !important; }
 .i-fu { background: none; border-style: dashed !important; border-color: var(--ink2) !important; }
 
 /* diagrama */
@@ -54,11 +56,12 @@ code { font-size: .88em; background: var(--te-w); padding: 1px 5px; border-radiu
 .nodo.pp rect { fill: var(--pp-w); stroke: var(--pp); }
 .nodo.pv rect { fill: var(--pv-w); stroke: var(--pv); stroke-width: 2.4; }
 .nodo.te rect { fill: var(--te-w); stroke: var(--te); }
+.nodo.es rect { fill: var(--es-w); stroke: var(--es); stroke-width: 2.4; }
 .nodo.fu rect { fill: var(--sf); stroke: var(--ink2); stroke-dasharray: 5 4; }
 .nodo text { fill: var(--ink); font-size: 14px; font-weight: 600; }
 .nodo text.url { fill: var(--ink2); font-size: 11.5px; font-weight: 400; }
 .nodo text.tag { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; }
-.nodo.pp text.tag { fill: var(--pp); } .nodo.pv text.tag { fill: var(--pv); } .nodo.te text.tag, .nodo.fu text.tag { fill: var(--ink2); }
+.nodo.pp text.tag { fill: var(--pp); } .nodo.pv text.tag { fill: var(--pv); } .nodo.es text.tag { fill: var(--es); } .nodo.te text.tag, .nodo.fu text.tag { fill: var(--ink2); }
 .nodo:hover rect, .nodo:focus-visible rect { stroke-width: 3; }
 .nodo:focus { outline: none; }
 .nodo.sel rect { stroke: var(--acc); stroke-width: 3.2; }
@@ -77,7 +80,7 @@ code { font-size: .88em; background: var(--te-w); padding: 1px 5px; border-radiu
 .panel dd { margin: 2px 0 0; }
 .panel ul { margin: 2px 0 0; padding-left: 18px; }
 .chip { display: inline-block; font-size: .8rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 1.5px solid; }
-.chip.pp { color: var(--pp); } .chip.pv { color: var(--pv); } .chip.te, .chip.fu { color: var(--ink2); }
+.chip.pp { color: var(--pp); } .chip.pv { color: var(--pv); } .chip.es { color: var(--es); } .chip.te, .chip.fu { color: var(--ink2); }
 
 /* juego */
 .juego { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
@@ -107,6 +110,7 @@ td.acc { white-space: nowrap; font-weight: 600; }
     <div class="leyenda">
       <span><i class="i-pp"></i>Plantilla de página: página única, sus textos vienen de un Contenido Web</span>
       <span><i class="i-pv"></i>Plantilla de página de visualización: una página por cada Contenido Web de su Estructura</span>
+      <span><i class="i-es"></i>Página con diseño propio</span>
       <span><i class="i-te"></i>La pone el tema de ITESO</span>
       <span><i class="i-fu"></i>Después (punto 0d)</span>
     </div>
@@ -128,10 +132,27 @@ td.acc { white-space: nowrap; font-weight: 600; }
     <p class="muted" style="margin-top:10px">Las páginas viejas no se borran: su Contenido Web cambia a un aviso corto con un botón a la página nueva, así los enlaces que ya circulan (QR, redes, correos) siguen sirviendo. Las versiones <code>/en/…</code> son las mismas páginas en el idioma inglés y se resuelven solas. Los enlaces del pie de página (Rector, Modelo educativo, etc.) son de iteso.mx y no se tocan.</p>
   </section>
 
+  <section>
+    <h2>Qué pasa con los pendientes de becarios</h2>
+    <p class="muted" style="margin-bottom:10px">Revisión de las 16 tareas de la hoja "Pendientes Remi" (3-nov), si el equipo aprueba el rework: se eliminan 4, se facilitan 4 y 8 siguen igual.</p>
+    <div class="card tabla"><table><thead><tr><th>Tarea</th><th>Qué pasa</th><th>Resultado</th></tr></thead><tbody>
+      <tr><td>Terminar de subir las páginas de especies de árboles</td><td>Las fichas salen de una sola plantilla, con carga en bloque.</td><td class="acc">Se elimina</td></tr>
+      <tr><td>Colocar fotos en las páginas de árboles</td><td>Cada ficha toma sus fotos de las ya clasificadas por parte del árbol.</td><td class="acc">Se elimina</td></tr>
+      <tr><td>Migrar páginas de árboles a Campus Lab</td><td>Ya casi está: 262 enlaces del listado apuntan a Campus Lab. Las pocas que faltan se reemplazan con la plantilla.</td><td class="acc">Se elimina</td></tr>
+      <tr><td>Subir fotos que faltan de orquídeas</td><td>Desaparece la subida a mano. Conseguir o confirmar las fotos sigue dependiendo de especialistas.</td><td class="acc">Se elimina</td></tr>
+      <tr><td>Pasar a la web insectos/flores</td><td>Flores e Insectos quedan como colecciones; falta cargar sus especies.</td><td class="acc">Se facilita</td></tr>
+      <tr><td>Hacer página del Huerto</td><td>Tendrá página propia con la base del rework. Falta definir el contenido con quienes trabajan ahí.</td><td class="acc">Se facilita</td></tr>
+      <tr><td>Incorporar el Jardín meditativo</td><td>Es una ficha más de jardín. Falta confirmar si es el Jardín Contemplativo.</td><td class="acc">Se facilita</td></tr>
+      <tr><td>Actualizar el mapa con los dos espacios nuevos</td><td>El Mapa 3D se actualiza desde un archivo editable. ArcGIS y el mapa en PDF van aparte. Faltan los nombres.</td><td class="acc">Se facilita</td></tr>
+      <tr><td>Café Scientifique: información de octubre y sesiones pasadas (2 tareas)</td><td>Se queda en el sitio del CPC y se trabaja como hasta ahora. Un cambio visual se vería después.</td><td class="acc">Sigue igual</td></tr>
+      <tr><td>Ordenar fotos en el volumen, ordenar SharePoint, corregir nombres, inventario de árboles, mapeo de jardines y plática con Mayra (6 tareas)</td><td>No dependen del rework.</td><td class="acc">Sigue igual</td></tr>
+    </tbody></table></div>
+  </section>
+
   <section class="card decidir">
     <h2 style="margin:0">Para decidir antes de construir</h2>
     <ol>
-      <li><b>Especies como Contenidos Web.</b> Para que una persona sin formación técnica agregue o corrija una especie, cada especie tiene que ser un Contenido Web con la Estructura "Especie" (son ~400: 255 árboles, 48 orquídeas, aves, suculentas y flores). A mano no es viable: la propuesta es cargarlos una vez por la API de Liferay con tu sesión, desde un script con plan en seco. Hay que confirmar que tu usuario puede crear Contenidos Web por la API. Si no se puede, la Colección seguiría leyendo el JSON de Documentos y Medios (lo que ya hace el prototipo), pero entonces agregar una especie dependería de regenerar ese archivo.</li>
+      <li><b>Especies como Contenidos Web.</b> Para que una persona sin formación técnica agregue o corrija una especie, cada especie tiene que ser un Contenido Web con la Estructura "Especie" (son más de 400: 255 árboles, 48 orquídeas, aves, suculentas, flores, palmas e insectos). A mano no es viable: la propuesta es cargarlos una vez por la API de Liferay con tu sesión, desde un script con plan en seco. Hay que confirmar que tu usuario puede crear Contenidos Web por la API. Si no se puede, la Colección seguiría leyendo el JSON de Documentos y Medios (lo que ya hace el prototipo), pero entonces agregar una especie dependería de regenerar ese archivo.</li>
       <li><b>URLs nuevas.</b> Las fichas quedarían en <code>campuslab.iteso.mx/w/&lt;especie&gt;</code> (Liferay 7.4 pone ahí las páginas de visualización; hay que confirmarlo en el sitio) y las páginas sin el sufijo "-iteso" o "-de-casa" (<code>/aves</code>, <code>/orquideas</code>). ¿Te parecen bien o prefieres conservar las de hoy?</li>
       <li><b>Las aves ganan ficha propia.</b> Hoy no tienen ficha: viven como texto dentro del artículo de 230 KB. Con la Plantilla "Especie" tendrían la misma ficha que árboles y orquídeas (foto, estatus, canto en xeno-canto). ¿Va?</li>
     </ol>
@@ -142,76 +163,87 @@ td.acc { white-space: nowrap; font-weight: 600; }
 {
   "columnas": ["Entrada", "Secciones", "Páginas", "Se repiten"],
   "nodos": [
-    {"id": "portada", "t": "Portada", "url": "/", "col": 0, "fila": 4, "tipo": "pp", "plantilla": "Portada",
+    {"id": "portada", "t": "Portada", "url": "/", "col": 0, "fila": 5, "tipo": "pp", "plantilla": "Portada",
      "estructura": "Tarjeta (una por tarjeta de las galerías y el carrusel)",
      "fragmentos": ["Marco", "Galería de tarjetas", "Carrusel de tarjetas", "Agenda (sigue leyendo el servicio de eventos de ITESO)", "Destacado con contacto"],
      "reemplaza": ["/ (se conserva la distribución y las figuras: es la identidad del sitio)"],
      "nota": "Las tarjetas se vuelven Contenidos Web \"Tarjeta\" en una Colección manual: cambiar una tarjeta es editar un formulario."},
     {"id": "campuslab", "t": "Qué es Campus Lab", "url": "/campus-lab", "col": 1, "fila": 0, "tipo": "pp", "plantilla": "Página informativa",
      "estructura": "Página informativa", "fragmentos": ["Marco", "Sección (texto con foto)"], "reemplaza": ["Ficha 1808902 \"Campus Lab ITESO\""]},
-    {"id": "biodiversidad", "t": "Biodiversidad", "url": "/biodiversidad", "col": 1, "fila": 2.6, "tipo": "pp", "plantilla": "Sección",
+    {"id": "biodiversidad", "t": "Biodiversidad", "url": "/biodiversidad", "col": 1, "fila": 3.5, "tipo": "pp", "plantilla": "Sección",
      "estructura": "Página informativa (la introducción) + Tarjeta (las de abajo)", "fragmentos": ["Marco", "Sección", "Rejilla de tarjetas"],
      "reemplaza": ["/biodiversidad-iteso", "Ficha 1809927 \"Biodiversidad ITESO\" (su texto largo pasa a la introducción)"]},
-    {"id": "mapas", "t": "Mapas", "url": "/mapas", "col": 1, "fila": 5.1, "tipo": "pp", "plantilla": "Mapas",
+    {"id": "mapas", "t": "Mapas", "url": "/mapas", "col": 1, "fila": 5.9, "tipo": "pp", "plantilla": "Mapas",
      "estructura": "Página informativa (textos)", "fragmentos": ["Marco", "Mapa 2D por placa", "Mapa de ArcGIS (el iframe de hoy)", "Mapa 3D de los territorios"],
      "reemplaza": ["Ficha 1799675 \"Mapas ITESO\"", "El iframe de ArcGIS de /arboles_casa"],
      "nota": "Los tres mapas se complementan: el 2D busca un árbol por placa, ArcGIS es el inventario oficial y el 3D muestra campus, Casa Clavigero y predios del Bosque."},
-    {"id": "experiencias", "t": "Experiencias en el campus", "url": "/experiencias", "col": 1, "fila": 7.6, "tipo": "pp", "plantilla": "Sección",
+    {"id": "huerto", "t": "Huerto Universitario", "url": "/huerto", "col": 1, "fila": 7.5, "tipo": "es", "plantilla": "Huerto (diseño propio)",
+     "estructura": "Página informativa + Tarjeta (personas y actividades)",
+     "fragmentos": ["Marco", "Sección", "Quiénes trabajan aquí", "Cómo apoyar", "Actividades y talleres", "Galería", "Destacado con contacto", "Mapa chico"],
+     "reemplaza": [],
+     "nota": "No es un jardín más: aquí trabajan personas que siempre necesitan apoyo. Por eso tiene página propia, enlace directo desde la portada y un llamado claro a sumarse. Los textos, las formas de apoyar y el contacto se definen con quienes trabajan en el Huerto."},
+    {"id": "experiencias", "t": "Experiencias en el campus", "url": "/experiencias", "col": 1, "fila": 9.5, "tipo": "pp", "plantilla": "Sección",
      "estructura": "Página informativa + Tarjeta", "fragmentos": ["Marco", "Sección", "Rejilla de tarjetas"],
      "reemplaza": ["/experiencias-en-el-campus", "Ficha 1809516 \"Experiencias en el campus\""]},
-    {"id": "explorador", "t": "Explorador de especies", "url": "/explorar", "col": 1, "fila": 9.2, "tipo": "fu", "plantilla": "Explorador (después)",
+    {"id": "explorador", "t": "Explorador de especies", "url": "/explorar", "col": 1, "fila": 10.7, "tipo": "fu", "plantilla": "Explorador (después)",
      "estructura": "Usa las Especies", "fragmentos": ["Árbol taxonómico navegable (GBIF)"], "reemplaza": [], "nota": "Punto 0d: se construye al final."},
 
     {"id": "arboles", "t": "Árboles", "url": "/arboles", "col": 2, "fila": 0, "tipo": "pp", "plantilla": "Colección de especies",
      "estructura": "Especie (filtrada por la categoría Grupo = Árboles)", "fragmentos": ["Marco", "Sección", "Mosaico de especies con buscador"],
      "reemplaza": ["/arboles (hoy vacía)", "/arboles_casa (título + mapa)", "Listado 8514082 \"Listado de Árboles de Casa\" (sin enlazar)"]},
-    {"id": "aves", "t": "Aves", "url": "/aves", "col": 2, "fila": 1, "tipo": "pp", "plantilla": "Colección de especies",
+    {"id": "palmas", "t": "Palmas", "url": "/palmas", "col": 2, "fila": 1, "tipo": "pp", "plantilla": "Colección de especies",
+     "estructura": "Especie (Grupo = Palmas)", "fragmentos": ["Marco", "Sección", "Mosaico de especies con buscador"], "reemplaza": [],
+     "nota": "Colección separada de Árboles. Hoy son 10 filas de la lista de árboles, sin ficha ni fotos con esos nombres; la Palma del caminante (Ravenala) no es palma en sentido botánico. El sitio menciona un palmetum: falta ubicarlo."},
+    {"id": "aves", "t": "Aves", "url": "/aves", "col": 2, "fila": 2, "tipo": "pp", "plantilla": "Colección de especies",
      "estructura": "Especie (Grupo = Aves)", "fragmentos": ["Marco", "Sección", "Mosaico de especies con buscador", "Sección (guía de avistamiento)"],
      "reemplaza": ["/aves-iteso", "/cl_aves_iteso (duplicado)", "Ficha 8456891 \"Guía de avistamiento: Aves de Casa\""]},
-    {"id": "orquideas", "t": "Orquídeas", "url": "/orquideas", "col": 2, "fila": 2, "tipo": "pp", "plantilla": "Colección de especies",
+    {"id": "orquideas", "t": "Orquídeas", "url": "/orquideas", "col": 2, "fila": 3, "tipo": "pp", "plantilla": "Colección de especies",
      "estructura": "Especie (Grupo = Orquídeas)", "fragmentos": ["Marco", "Sección", "Mosaico de especies con buscador"], "reemplaza": ["/orquideas-de-casa"]},
-    {"id": "suculentas", "t": "Suculentas", "url": "/suculentas", "col": 2, "fila": 3, "tipo": "pp", "plantilla": "Colección de especies",
+    {"id": "suculentas", "t": "Suculentas", "url": "/suculentas", "col": 2, "fila": 4, "tipo": "pp", "plantilla": "Colección de especies",
      "estructura": "Especie (Grupo = Suculentas)", "fragmentos": ["Marco", "Sección", "Mosaico de especies con buscador"],
      "reemplaza": ["Las tarjetas de especies de /jardinsuculentas"]},
-    {"id": "flores", "t": "Flores silvestres", "url": "/flores-silvestres", "col": 2, "fila": 4, "tipo": "pp", "plantilla": "Colección de especies",
+    {"id": "flores", "t": "Flores silvestres", "url": "/flores-silvestres", "col": 2, "fila": 5, "tipo": "pp", "plantilla": "Colección de especies",
      "estructura": "Especie (Grupo = Flores de La Primavera)", "fragmentos": ["Marco", "Sección", "Mosaico de especies con buscador"],
      "reemplaza": ["Ficha 1811074 \"Flores silvestres de La Primavera\""]},
-    {"id": "jardines", "t": "Jardines", "url": "/jardines", "col": 2, "fila": 5, "tipo": "pp", "plantilla": "Sección",
+    {"id": "insectos", "t": "Insectos", "url": "/insectos", "col": 2, "fila": 6, "tipo": "pp", "plantilla": "Colección de especies",
+     "estructura": "Especie (Grupo = Insectos)", "fragmentos": ["Marco", "Sección", "Mosaico de especies con buscador"], "reemplaza": [],
+     "nota": "La infraestructura se arma desde ya y crece conforme se confirmen especies. Hoy: 1,065 fotos, 599 confirmadas en 79 especies. La ficha de insecto usa una galería simple, sin partes ni anillos."},
+    {"id": "jardines", "t": "Jardines", "url": "/jardines", "col": 2, "fila": 7, "tipo": "pp", "plantilla": "Sección",
      "estructura": "Página informativa + lista de Jardines", "fragmentos": ["Marco", "Sección", "Rejilla de tarjetas"],
      "reemplaza": ["/arboretum (hoy nadie la enlaza)"]},
-    {"id": "agua", "t": "Agua", "url": "/agua", "col": 2, "fila": 6, "tipo": "pp", "plantilla": "Página informativa",
+    {"id": "agua", "t": "Agua", "url": "/agua", "col": 2, "fila": 8, "tipo": "pp", "plantilla": "Página informativa",
      "estructura": "Página informativa", "fragmentos": ["Marco", "Sección"], "reemplaza": ["Ficha 1810291 \"Agua\""]},
-    {"id": "naturalista", "t": "Naturalista ITESO", "url": "/naturalista", "col": 2, "fila": 7.3, "tipo": "pp", "plantilla": "Landing Naturalista",
+    {"id": "naturalista", "t": "Naturalista ITESO", "url": "/naturalista", "col": 2, "fila": 9, "tipo": "pp", "plantilla": "Landing Naturalista",
      "estructura": "Página informativa (textos) + Edición del concurso (galerías y ganadores)",
      "fragmentos": ["Marco", "Sección", "Tres pasos", "Fechas", "Preguntas frecuentes", "Galería", "Destacado con contacto"],
      "reemplaza": ["Ficha 1777149 \"Naturalistas\"", "Ficha 8457292 \"Convocatoria Naturalista ITESO 2025\"", "Enlaza a la página del CPC en iteso.mx (22128620), que no es nuestra"],
      "nota": "La propuesta para Mayra (punto 0b) y el piloto de edición sin código."},
-    {"id": "avistamientos", "t": "Avistamientos y recorridos", "url": "/avistamientos", "col": 2, "fila": 8.4, "tipo": "pp", "plantilla": "Página informativa",
+    {"id": "avistamientos", "t": "Avistamientos y recorridos", "url": "/avistamientos", "col": 2, "fila": 10, "tipo": "pp", "plantilla": "Página informativa",
      "estructura": "Página informativa", "fragmentos": ["Marco", "Sección"], "reemplaza": ["Ficha 1775611 \"Avistamientos y recorridos\""]},
 
-    {"id": "especie", "t": "Ficha de especie", "url": "/w/<especie>", "col": 3, "fila": 2, "tipo": "pv", "plantilla": "Especie (visualización)",
+    {"id": "especie", "t": "Ficha de especie", "url": "/w/<especie>", "col": 3, "fila": 3, "tipo": "pv", "plantilla": "Especie (visualización)",
      "estructura": "Especie", "fragmentos": ["Marco", "Foto por partes", "Anillos del tronco", "Datos de la especie", "Mapa chico (dónde está)", "Floración por mes"],
      "reemplaza": ["255 fichas de árbol, 48 de orquídea y 6 de otro formato en /web/general/detalle?group_id=…", "Las aves, que hoy no tienen ficha"],
      "nota": "Una sola plantilla para ~400 páginas. Agregar una especie = crear un Contenido Web \"Especie\"."},
-    {"id": "jardin", "t": "Ficha de jardín", "url": "/w/<jardín>", "col": 3, "fila": 5, "tipo": "pv", "plantilla": "Jardín (visualización)",
+    {"id": "jardin", "t": "Ficha de jardín", "url": "/w/<jardín>", "col": 3, "fila": 7, "tipo": "pv", "plantilla": "Jardín (visualización)",
      "estructura": "Jardín", "fragmentos": ["Marco", "Sección", "Mosaico de especies del jardín", "Mapa chico"],
      "reemplaza": ["Arboretum Oriente: \"Historia\" 22626706 e \"Información importante\" 22626853", "Arboretum Sur: 22691141 y 22691122", "Jardín de Suculentas (o de Xerófilo): 2945336 y 2945262"]},
-    {"id": "edicion", "t": "Edición del concurso", "url": "/w/naturalista-<año>", "col": 3, "fila": 7.3, "tipo": "pv", "plantilla": "Edición del concurso (visualización)",
+    {"id": "edicion", "t": "Edición del concurso", "url": "/w/naturalista-<año>", "col": 3, "fila": 9, "tipo": "pv", "plantilla": "Edición del concurso (visualización)",
      "estructura": "Edición del concurso", "fragmentos": ["Marco", "Sección", "Ganadores", "Galería", "Fechas"],
      "reemplaza": ["Las galerías 2023 y 2025 que hoy solo están en Facebook"], "nota": "Cada edición nueva (2027…) es un Contenido Web más."},
-    {"id": "buscar", "t": "Buscar", "url": "/search", "col": 3, "fila": 9.2, "tipo": "te", "plantilla": "La del tema", "estructura": "—", "fragmentos": ["Buscador de ITESO"], "reemplaza": ["/search (se queda igual)"]}
+    {"id": "buscar", "t": "Buscar", "url": "/search", "col": 3, "fila": 10.2, "tipo": "te", "plantilla": "La del tema", "estructura": "—", "fragmentos": ["Buscador de ITESO"], "reemplaza": ["/search (se queda igual)"]}
   ],
   "aristas": [
-    ["portada", "campuslab"], ["portada", "biodiversidad"], ["portada", "mapas"], ["portada", "experiencias"], ["portada", "explorador"],
-    ["biodiversidad", "arboles"], ["biodiversidad", "aves"], ["biodiversidad", "orquideas"], ["biodiversidad", "suculentas"], ["biodiversidad", "flores"], ["biodiversidad", "jardines"], ["biodiversidad", "agua"],
+    ["portada", "campuslab"], ["portada", "biodiversidad"], ["portada", "mapas"], ["portada", "huerto"], ["portada", "experiencias"], ["portada", "explorador"],
+    ["biodiversidad", "arboles"], ["biodiversidad", "aves"], ["biodiversidad", "orquideas"], ["biodiversidad", "suculentas"], ["biodiversidad", "flores"], ["biodiversidad", "palmas"], ["biodiversidad", "insectos"], ["biodiversidad", "jardines"], ["biodiversidad", "agua"],
     ["experiencias", "naturalista"], ["experiencias", "avistamientos"],
-    ["arboles", "especie"], ["aves", "especie"], ["orquideas", "especie"], ["suculentas", "especie"], ["flores", "especie"],
+    ["arboles", "especie"], ["aves", "especie"], ["orquideas", "especie"], ["suculentas", "especie"], ["flores", "especie"], ["palmas", "especie"], ["insectos", "especie"],
     ["jardines", "jardin"], ["naturalista", "edicion"]
   ],
   "extras": [
     ["portada", "aves"], ["portada", "naturalista"], ["portada", "flores"],
     ["especie", "mapas"], ["especie", "jardin"], ["jardin", "especie"], ["jardin", "mapas"], ["mapas", "especie"], ["arboles", "mapas"],
-    ["aves", "avistamientos"], ["explorador", "especie"], ["edicion", "naturalista"]
+    ["aves", "avistamientos"], ["jardines", "huerto"], ["experiencias", "huerto"], ["huerto", "mapas"], ["explorador", "especie"], ["edicion", "naturalista"]
   ],
   "juego": [
     {"t": "Master Page", "items": [["Campus Lab", "tema ITESO-4 + Marco hasta arriba + zona de contenido. Todas las páginas la usan."]]},
@@ -222,9 +254,9 @@ td.acc { white-space: nowrap; font-weight: 600; }
       ["Jardín", "nombre, historia, información importante, foto, zona del mapa"],
       ["Edición del concurso", "año, fechas, convocatoria, ganadores, galería"]]},
     {"t": "Plantillas de página de visualización", "items": [["Especie", "una página por especie"], ["Jardín", "Arboretum Oriente y Sur, Suculentas"], ["Edición del concurso", "2023, 2025, 2027…"]]},
-    {"t": "Plantillas de página", "items": [["Portada", ""], ["Sección", "Biodiversidad, Experiencias, Jardines"], ["Colección de especies", "Árboles, Aves, Orquídeas, Suculentas, Flores (cambia el filtro)"], ["Página informativa", "Qué es Campus Lab, Agua, Avistamientos"], ["Mapas", ""], ["Landing Naturalista", ""]]},
-    {"t": "Categorías y Colecciones", "items": [["Vocabulario Grupo", "Árboles, Aves, Orquídeas, Suculentas, Flores de La Primavera"], ["Vocabulario Jardín", "para ligar especies con su jardín"], ["Colecciones", "especies por grupo y por jardín (dinámicas), tarjetas de la portada (manual)"]]},
-    {"t": "Fragmentos atómicos", "items": [["Ya hechos", "Marco, Sección, Mapa 3D"], ["Por hacer", "Tarjeta y rejilla, Galería, Carrusel, Agenda, Destacado, Mosaico de especies, Foto por partes, Anillos, Datos de especie, Mapa chico, Mapa 2D, Mapa de ArcGIS, Floración, Tres pasos, Fechas, Preguntas frecuentes, Ganadores, Aviso de página mudada"]]}
+    {"t": "Plantillas de página", "items": [["Portada", ""], ["Sección", "Biodiversidad, Experiencias, Jardines"], ["Colección de especies", "Árboles, Palmas, Aves, Orquídeas, Suculentas, Flores, Insectos (cambia el filtro)"], ["Página informativa", "Qué es Campus Lab, Agua, Avistamientos"], ["Mapas", ""], ["Landing Naturalista", ""], ["Huerto", "diseño propio"]]},
+    {"t": "Categorías y Colecciones", "items": [["Vocabulario Grupo", "Árboles, Palmas, Aves, Orquídeas, Suculentas, Flores de La Primavera, Insectos"], ["Vocabulario Jardín", "para ligar especies con su jardín"], ["Colecciones", "especies por grupo y por jardín (dinámicas), tarjetas de la portada (manual)"]]},
+    {"t": "Fragmentos atómicos", "items": [["Ya hechos", "Marco, Sección, Mapa 3D"], ["Por hacer", "Tarjeta y rejilla, Galería, Carrusel, Agenda, Destacado, Mosaico de especies, Foto por partes, Anillos, Datos de especie, Mapa chico, Mapa 2D, Mapa de ArcGIS, Floración, Tres pasos, Fechas, Preguntas frecuentes, Ganadores, Quiénes trabajan aquí, Cómo apoyar, Aviso de página mudada"]]}
   ],
   "tabla": [
     ["/", "Portada", "Se queda"],
@@ -252,12 +284,12 @@ td.acc { white-space: nowrap; font-weight: 600; }
   var D = JSON.parse(document.getElementById("datos").textContent);
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var by = {}; D.nodos.forEach(function (n) { by[n.id] = n; });
-  var TAG = { pp: "PLANTILLA DE PÁGINA", pv: "VISUALIZACIÓN", te: "TEMA", fu: "DESPUÉS" };
+  var TAG = { pp: "PLANTILLA DE PÁGINA", pv: "VISUALIZACIÓN", te: "TEMA", fu: "DESPUÉS", es: "PÁGINA PROPIA" };
 
   /* ── diagrama: columnas de izquierda a derecha, filas fijas en los datos ── */
   var W = 210, H = 54, X0 = 16, DX = 262, Y0 = 44, DY = 64;
   var pos = function (n) { return { x: X0 + n.col * DX, y: Y0 + n.fila * DY }; };
-  var alto = Y0 + 10 * DY + 6, ancho = X0 + 3 * DX + W + 16;
+  var alto = Y0 + 11.7 * DY + 6, ancho = X0 + 3 * DX + W + 16;
   var curva = function (a, b) {
     var p = pos(a), q = pos(b), x1, y1, x2, y2;
     if (a.col === b.col) { x1 = p.x + W / 2; y1 = p.y + (q.y > p.y ? H : 0); x2 = q.x + W / 2; y2 = q.y + (q.y > p.y ? 0 : H); return "M" + x1 + "," + y1 + " L" + x2 + "," + y2; }

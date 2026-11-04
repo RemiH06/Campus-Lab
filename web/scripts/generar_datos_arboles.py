@@ -58,6 +58,7 @@ def fotos_elegidas(llave_de):
         FROM partes_arbol_etiquetas p JOIN fotos f ON f.id = p.foto_id JOIN especies e ON e.id = f.especie_id
         LEFT JOIN autores a ON a.id = f.autor_id
         WHERE f.estado = 'usable' AND f.id NOT IN (SELECT foto_id FROM archivos_no_procesables)
+          AND f.ruta_original NOT LIKE '%Participantes con credito%'  -- llevan el crédito impreso; se publica la original
     """).fetchall()
     mejor = {}
     for fid, ruta, peso, nombre, parte, autor in filas:
