@@ -29,16 +29,47 @@
     if (window.clCSV) va(); else document.addEventListener("cl-base", va, { once: true });
   };
 
-  var pista = sec.querySelector(".cl-tc-pista"), botones = sec.querySelector(".cl-tc-botones");
-  var quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var escena = sec.querySelector(".cl-tc-escena"), botones = sec.querySelector(".cl-tc-botones"), pos = sec.querySelector(".cl-tc-pos"), T = [], cur = 0;
+  /* distancia de cada tarjeta a la del frente, por el lado más corto: el carrusel da la vuelta */
+  var coloca = function () {
+    var n = T.length;
+    T.forEach(function (t, i) {
+      var d = (i - cur + n) % n; if (d >= n / 2) d -= n;
+      var a = Math.abs(d), frente = d === 0;
+      t.style.setProperty("--d", d); t.style.setProperty("--a", a);
+      t.classList.toggle("cl-tc-fuera", a > 2);
+      t.toggleAttribute("data-frente", frente);
+      t.tabIndex = frente ? 0 : -1;
+      t.setAttribute("aria-hidden", String(!frente));
+    });
+    pos.textContent = (cur + 1) + " de " + n;
+  };
+  var mueve = function (delta) { cur = (cur + delta + T.length) % T.length; coloca(); };
   leer(function (L) {
-    pista.innerHTML = L.map(function (r) {
-      return '<a class="cl-tc-t" ' + ligaAttr(r.enlace) + '><div class="cl-tc-f">' + (r.foto ? '<img src="' + esc(foto(r.foto)) + '" alt="" loading="lazy">' : "") + '</div><div class="cl-tc-d"><h3>' + esc(r.titulo) + "</h3>" + (r.texto ? "<p>" + esc(r.texto) + "</p>" : "") + "</div></a>";
+    escena.innerHTML = L.map(function (r) {
+      return '<a class="cl-tc-t" ' + ligaAttr(r.enlace) + ">" + (r.foto ? '<img src="' + esc(foto(r.foto)) + '" alt="" loading="lazy">' : "") + "<h3>" + esc(r.titulo) + "</h3>" + (r.texto ? "<p>" + esc(r.texto) + "</p>" : "") + '<span class="cl-tc-mas">Ver más</span></a>';
     }).join("");
-    botones.hidden = pista.scrollWidth <= pista.clientWidth + 8;
+    T = [].slice.call(escena.children);
+    botones.hidden = T.length < 2;
+    if (T.length) coloca();
   });
-  botones.addEventListener("click", function (ev) {
-    var b = ev.target.closest("[data-d]"); if (!b) return;
-    pista.scrollBy({ left: +b.dataset.d * pista.clientWidth * .8, behavior: quieto.matches ? "auto" : "smooth" });
+  botones.addEventListener("click", function (ev) { var b = ev.target.closest("[data-d]"); if (b) mueve(+b.dataset.d); });
+  /* tocar una tarjeta de lado la trae al frente; solo la del frente abre su enlace */
+  var deslizo = false;
+  escena.addEventListener("click", function (ev) {
+    var t = ev.target.closest(".cl-tc-t"); if (!t) return;
+    if (deslizo) { ev.preventDefault(); deslizo = false; return; }
+    if (!t.hasAttribute("data-frente")) { ev.preventDefault(); cur = T.indexOf(t); coloca(); }
   });
+  escena.addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") { ev.preventDefault(); mueve(ev.key === "ArrowRight" ? 1 : -1); }
+  });
+  var x0 = null;
+  escena.addEventListener("pointerdown", function (ev) { x0 = ev.clientX; });
+  escena.addEventListener("pointerup", function (ev) {
+    if (x0 === null) return;
+    var dx = ev.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 36) { deslizo = true; mueve(dx < 0 ? 1 : -1); setTimeout(function () { deslizo = false; }, 300); }
+  });
+  escena.addEventListener("dragstart", function (ev) { ev.preventDefault(); });
 })();

@@ -1,6 +1,6 @@
 # Fragmento "Carrusel de tarjetas"
 
-Tarjetas con foto que se deslizan de lado. Antetítulo y título se editan con clic.
+Tarjetas altas encimadas, como las de la portada actual: la del frente abre su enlace y las de los lados pasan al frente al tocarlas. Se mueve con los botones, deslizando el dedo o con las flechas del teclado. Antetítulo y título se editan con clic.
 
 ## Las tarjetas
 

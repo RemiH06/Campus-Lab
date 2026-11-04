@@ -3,7 +3,7 @@
 .cl-de-g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
 .cl-de-f { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--cl-r); display: block; }
 .cl-de-f[src=""], .cl-de-f:not([src]) { display: none; }
-.cl-de-g:has(.cl-de-f[src=""]) { grid-template-columns: minmax(0, 1fr); }
+.cl-de-g.cl-de-sola { grid-template-columns: minmax(0, 1fr); }
 .cl-de-t { display: grid; gap: 14px; justify-items: start; }
 .cl-de-t .cl-lead { margin-top: 0; }
 @media (max-width: 760px) { .cl-de-g { grid-template-columns: minmax(0, 1fr); } }

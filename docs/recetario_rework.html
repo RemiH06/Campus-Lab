@@ -28,7 +28,7 @@ p { margin: 0; }
 .muted { color: var(--ink2); }
 code { font-size: .88em; background: var(--line); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
 .card { background: var(--sf); border: 1px solid var(--line); border-radius: 10px; }
-.modo { position: fixed; right: 14px; top: 14px; z-index: 2; font: inherit; font-size: .88rem; min-height: 34px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--sf); color: var(--ink); cursor: pointer; }
+.modo { position: absolute; right: 14px; top: 14px; z-index: 2; font: inherit; font-size: .88rem; min-height: 34px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--sf); color: var(--ink); cursor: pointer; }
 :focus-visible { outline: 2.5px solid var(--nue); outline-offset: 2px; }
 
 .cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
@@ -66,6 +66,14 @@ summary code { justify-self: start; grid-column: 1; }
 .cuerpo h4 { margin: 0 0 3px; font-size: .95rem; }
 .cuerpo ol { margin: 0; padding-left: 22px; display: grid; gap: 5px; }
 .pz { font-size: .8rem; font-weight: 600; padding: 0 7px; border-radius: 999px; border: 1px solid; margin-right: 6px; white-space: nowrap; }
+.zona { padding: 10px 0; border-top: 1px solid var(--line); }
+.zona dl { margin: 6px 0 0; display: grid; grid-template-columns: minmax(90px, 150px) minmax(0, 1fr); gap: 8px 12px; }
+.zona dt { color: var(--ink2); }
+.zona dd { margin: 0; display: grid; gap: 4px; justify-items: start; }
+.tx { white-space: pre-line; }
+.copia { font: inherit; font-size: .85rem; min-height: 30px; padding: 0 10px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+@media (max-width: 800px) { .zona dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .zona dd { margin-bottom: 8px; } }
+.conf { font-size: .92rem; color: var(--ink2); }
 .pz.lista { color: var(--ok); } .pz.falta { color: var(--nue); }
 .tabla { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: .95rem; }
@@ -184,7 +192,8 @@ th { color: var(--ink2); font-size: .88rem; }
       <li>En Constructor del sitio &gt; Páginas, crea una <b>Página de contenido</b> con la Master Page que trae el Marco, la misma de <code>/naturalista</code>.</li>
       <li>Escribe la dirección de la receta en URL amigable.</li>
       <li>En el panel de fragmentos abre el conjunto <b>Campus Lab</b> y arrastra las piezas en el orden de la receta.</li>
-      <li>Haz clic en cada texto o foto para cambiarlo. Las opciones de cada pieza están en su pestaña Configuración.</li>
+      <li>Abre "Qué va en cada zona" en la receta. Por cada zona, haz clic en el texto de la pieza y pega lo que copiaste con el botón Copiar. Los puntos (•) se vuelven lista con el botón de lista del editor. Una zona marcada "Por escribir" no se inventa.</li>
+      <li>Selecciona cada pieza y abre <b>Configuración</b> en el panel lateral. Escribe ahí lo que marque la receta en "Configuración": así se elige qué grupo de tarjetas, qué colección o qué archivo muestra cada pieza.</li>
       <li>Publica y revisa la página en computadora y en celular.</li>
       <li>En la página vieja, cambia su contenido por un aviso con botón a la nueva.</li>
     </ol>
@@ -205,7 +214,7 @@ th { color: var(--ink2); font-size: .88rem; }
   <section class="card aviso" aria-labelledby="t-antes">
     <h2 id="t-antes" style="margin:0">Antes de arrancar las colecciones</h2>
     <ul>
-      <li><b>Archivos nuevos:</b> sube a Documentos y Medios <code>tarjetas-campuslab</code> y <code>mapa-campus</code>, y agrega a <code>tarjetas-campuslab</code> las tarjetas de cada página.</li>
+      <li><b>Tarjetas nuevas:</b> <code>tarjetas-campuslab</code> ya trae Portada, Biodiversidad, Experiencias y Jardines. Falta Huerto. Cuando existan las páginas nuevas, cambia sus enlaces.</li>
       <li><b>Cómo se guarda cada especie.</b> Hay que decidir entre Objetos y Contenidos Web con un piloto de tres especies. De eso dependen las colecciones y las tres plantillas que se repiten.</li>
       <li><b>La dirección <code>/aves</code> ya está ocupada:</b> hoy redirige a <code>/cl_aves_iteso</code>. Hay que quitar esa redirección antes de crear la página nueva.</li>
       <li><b>Créditos:</b> el catálogo no se regenera hasta aplicar autor y título de las fotos del concurso. Nunca se publica la versión con crédito impreso.</li>
@@ -217,80 +226,1401 @@ th { color: var(--ink2); font-size: .88rem; }
 
 <script type="application/json" id="datos">
 {
-  "listas": {
-    "Marco": "Base de colores, modo y lectura de listas. Ya va en la Master Page: no se arrastra",
-    "Sección": "Título, texto, botón y foto",
-    "Portada de sección": "Foto a todo lo ancho, título y botones (fragmento Portada)",
-    "Cifras iNaturalist": "Texto y cifras en vivo de un proyecto",
-    "Pasos": "Tres pasos numerados",
-    "Concurso": "Bloque que cambia según la etapa del concurso",
-    "Línea de tiempo": "Fechas desde un CSV",
-    "Itesodex": "Especies de la lista oficial, cruzadas con iNaturalist",
-    "Galería": "Fotos con título y autor desde un CSV",
-    "Preguntas": "Preguntas frecuentes",
-    "Mapa 3D": "Maqueta de los territorios",
-    "Árbol QR": "Árbol flotante que se vuelve el QR de la página",
-    "Galería de tarjetas": "Fotos grandes de lado a lado, desde un CSV",
-    "Carrusel de tarjetas": "Tarjetas que se deslizan, desde un CSV",
-    "Agenda": "Actividades del servicio de eventos del ITESO",
-    "Destacado con contacto": "Llamado corto con foto",
-    "Rejilla de tarjetas": "Tarjetas en columnas, desde un CSV",
-    "Mosaico de especies": "Colección con buscador y paspartú",
-    "Mapa 2D por placa": "Buscar un árbol por su placa",
-    "Mapa de ArcGIS": "Mapa oficial del inventario",
-    "Foto por partes": "Foto grande de la especie",
-    "Anillos del tronco": "Partes fotografiadas de la especie",
-    "Datos de la especie": "Nombre, origen y rasgos",
-    "Floración por mes": "Meses con flor, en vivo desde iNaturalist",
-    "Mapa chico": "Dónde está la especie",
-    "Aviso de página mudada": "Avisa y lleva a la página nueva"
+ "listas": {
+  "Marco": "Base de colores, modo y lectura de listas. Ya va en la Master Page: no se arrastra",
+  "Sección": "Título, texto, botón y foto",
+  "Portada de sección": "Foto a todo lo ancho, título y botones (fragmento Portada)",
+  "Cifras iNaturalist": "Texto y cifras en vivo de un proyecto",
+  "Pasos": "Tres pasos numerados",
+  "Concurso": "Bloque que cambia según la etapa del concurso",
+  "Línea de tiempo": "Fechas desde un CSV",
+  "Itesodex": "Especies de la lista oficial, cruzadas con iNaturalist",
+  "Galería": "Fotos con título y autor desde un CSV",
+  "Preguntas": "Preguntas frecuentes",
+  "Mapa 3D": "Maqueta de los territorios",
+  "Árbol QR": "Árbol flotante que se vuelve el QR de la página",
+  "Galería de tarjetas": "Fotos grandes de lado a lado, desde un CSV",
+  "Carrusel de tarjetas": "Tarjetas que se deslizan, desde un CSV",
+  "Agenda": "Actividades del servicio de eventos del ITESO",
+  "Destacado con contacto": "Llamado corto con foto",
+  "Rejilla de tarjetas": "Tarjetas en columnas, desde un CSV",
+  "Mosaico de especies": "Colección con buscador y paspartú",
+  "Mapa 2D por placa": "Buscar un árbol por su placa",
+  "Mapa de ArcGIS": "Mapa oficial del inventario",
+  "Foto por partes": "Foto grande de la especie",
+  "Anillos del tronco": "Partes fotografiadas de la especie",
+  "Datos de la especie": "Nombre, origen y rasgos",
+  "Floración por mes": "Meses con flor, en vivo desde iNaturalist",
+  "Mapa chico": "Dónde está la especie",
+  "Aviso de página mudada": "Avisa y lleva a la página nueva"
+ },
+ "faltan": {},
+ "recetas": [
+  {
+   "t": "Portada",
+   "url": "/",
+   "tipo": "Plantilla de página Portada",
+   "viene": "Las tarjetas actuales pasan a Contenidos Web Tarjeta. Se agrega una tarjeta al Huerto.",
+   "piezas": [
+    [
+     "Galería de tarjetas",
+     "las tres de arriba",
+     "Grupo de tarjetas: Portada arriba"
+    ],
+    [
+     "Carrusel de tarjetas",
+     "Campus Lab",
+     "Grupo de tarjetas: Portada carrusel"
+    ],
+    [
+     "Galería de tarjetas",
+     "flores y aves",
+     "Grupo de tarjetas: Portada abajo"
+    ],
+    [
+     "Agenda",
+     "eventos del ITESO",
+     "Categorías: 806,892,906,1901"
+    ],
+    [
+     "Destacado con contacto",
+     "haz clic en la foto para elegirla; si no quieres foto, déjala vacía"
+    ]
+   ],
+   "ojo": "Se conservan la distribución y las figuras: es la identidad del sitio. Lo que cada galería muestra no se elige en la página: se escribe su Grupo en Configuración y debe ser igual al de la columna Grupo de tarjetas-campuslab.",
+   "zonas": [
+    [
+     "Galería de tarjetas (las dos)",
+     [
+      [
+       "Tarjetas",
+       "No se escriben en la página. Salen de tarjetas-campuslab, según el Grupo de Configuración",
+       "n"
+      ]
+     ]
+    ],
+    [
+     "Carrusel de tarjetas",
+     [
+      [
+       "Antetítulo",
+       "Campus Lab",
+       "t"
+      ],
+      [
+       "Título",
+       "Conoce el campus",
+       "t"
+      ]
+     ]
+    ],
+    [
+     "Agenda",
+     [
+      [
+       "Título",
+       "Actividades",
+       "t"
+      ],
+      [
+       "Eventos",
+       "No se escriben aquí: salen de la agenda del ITESO",
+       "n"
+      ]
+     ]
+    ],
+    [
+     "Destacado con contacto",
+     [
+      [
+       "Título",
+       "¿Tienes propuestas o sugerencias?",
+       "t"
+      ],
+      [
+       "Texto",
+       "Escríbenos: nos gusta saber qué ves en el campus.",
+       "t"
+      ],
+      [
+       "Botón, texto",
+       "campus.lab@iteso.mx",
+       "t"
+      ],
+      [
+       "Botón, enlace",
+       "mailto:campus.lab@iteso.mx",
+       "t"
+      ],
+      [
+       "Foto",
+       "Opcional. Sin elegir foto, en la página publicada no se ve",
+       "n"
+      ]
+     ]
+    ]
+   ]
   },
-  "faltan": {},
-  "recetas": [
-    {"t": "Portada", "url": "/", "tipo": "Plantilla de página Portada", "viene": "Las tarjetas actuales pasan a Contenidos Web Tarjeta. Se agrega una tarjeta al Huerto.",
-     "piezas": [["Galería de tarjetas", "las de GALERIA_1_CL"], ["Carrusel de tarjetas", "las de BC4_CARRUSEL_TARJETAS"], ["Galería de tarjetas", "las de GALERIA_2_CL"], ["Agenda", "sigue leyendo los eventos del ITESO"], ["Destacado con contacto", "contacto y destacado actuales"]],
-     "ojo": "Se conservan la distribución y las figuras: es la identidad del sitio."},
-    {"t": "Qué es Campus Lab", "url": "/campus-lab", "tipo": "Página informativa", "viene": "Texto de la ficha 1808902.", "piezas": [["Sección", "una por cada bloque de texto y foto"]]},
-    {"t": "Biodiversidad", "url": "/biodiversidad", "tipo": "Sección", "viene": "/biodiversidad-iteso y ficha 1809927, cuyo texto largo pasa a la introducción.",
-     "piezas": [["Sección", "introducción"], ["Rejilla de tarjetas", "una tarjeta por colección, Jardines y Agua"]]},
-    {"t": "Árboles", "url": "/arboles", "tipo": "Colección de especies", "viene": "/arboles, /arboles_casa y el listado 8514082.", "espera": "pilot",
-     "piezas": [["Sección", "introducción"], ["Mosaico de especies", "filtro Grupo = Árboles"]], "ojo": "El mapa de ArcGIS se pasa a Mapas."},
-    {"t": "Palmas", "url": "/palmas", "tipo": "Colección de especies", "viene": "Nueva. Sus 10 filas salen de la lista de árboles.", "espera": "pilot",
-     "piezas": [["Sección", "qué distingue a una palma de un árbol"], ["Mosaico de especies", "filtro Grupo = Palmas"]], "ojo": "Hoy no hay fotos con esos nombres: necesita recorrido."},
-    {"t": "Aves", "url": "/aves", "tipo": "Colección de especies", "viene": "/aves-iteso, /cl_aves_iteso y la ficha 8456891.", "espera": "pilot",
-     "piezas": [["Sección", "introducción"], ["Mosaico de especies", "filtro Grupo = Aves"], ["Sección", "guía de avistamiento"]], "ojo": "Quitar antes la redirección actual de /aves."},
-    {"t": "Orquídeas", "url": "/orquideas", "tipo": "Colección de especies", "viene": "/orquideas-de-casa.", "espera": "pilot",
-     "piezas": [["Sección", "introducción"], ["Mosaico de especies", "filtro Grupo = Orquídeas"]]},
-    {"t": "Suculentas", "url": "/suculentas", "tipo": "Colección de especies", "viene": "Las tarjetas de especies de /jardinsuculentas.", "espera": "pilot",
-     "piezas": [["Sección", "introducción"], ["Mosaico de especies", "filtro Grupo = Suculentas"]], "ojo": "La historia del jardín va en su Ficha de jardín."},
-    {"t": "Flores silvestres", "url": "/flores-silvestres", "tipo": "Colección de especies", "viene": "Ficha 1811074.", "espera": "pilot",
-     "piezas": [["Sección", "introducción"], ["Mosaico de especies", "filtro Grupo = Flores de La Primavera"]]},
-    {"t": "Insectos", "url": "/insectos", "tipo": "Colección de especies", "viene": "Nueva. Hay 1,065 fotos, 599 confirmadas.", "espera": "pilot",
-     "piezas": [["Sección", "introducción"], ["Mosaico de especies", "filtro Grupo = Insectos"]], "ojo": "Se arma aunque falten especies y crece sola. Su ficha usa fotos sin partes ni anillos."},
-    {"t": "Jardines", "url": "/jardines", "tipo": "Sección", "viene": "/arboretum, que hoy nadie enlaza.",
-     "piezas": [["Sección", "introducción"], ["Rejilla de tarjetas", "una tarjeta por jardín"]], "ojo": "Incluye al Jardín Contemplativo; falta confirmar si es el que el equipo llama meditativo."},
-    {"t": "Agua", "url": "/agua", "tipo": "Página informativa", "viene": "Texto de la ficha 1810291.", "piezas": [["Sección", "una por cada bloque"]]},
-    {"t": "Mapas", "url": "/mapas", "tipo": "Plantilla Mapas", "viene": "Ficha 1799675 y el mapa de /arboles_casa.",
-     "piezas": [["Sección", "introducción"], ["Mapa 2D por placa", "buscar un árbol"], ["Mapa de ArcGIS", "inventario oficial"], ["Mapa 3D", "campus, Clavigero y predios"]]},
-    {"t": "Huerto Universitario", "url": "/huerto", "tipo": "Diseño propio", "viene": "Nueva. Entrevista a la Mtra. Luz en 04/Fichas de espacios del campus/Huerto Universitario y notas de Aranza en Pendientes becarios.",
-     "piezas": [["Portada de sección", "foto del Huerto y botón Quiero apoyar"], ["Sección", "qué es y qué se hace ahí"], ["Rejilla de tarjetas", "quiénes trabajan aquí"], ["Pasos", "cómo apoyar"], ["Línea de tiempo", "talleres y actividades, con su propio CSV"], ["Preguntas", "dudas para sumarse"], ["Sección", "contacto"], ["Árbol QR", "lleva a esta página"]],
-     "ojo": "No es un jardín más: aquí trabajan personas que siempre necesitan apoyo. Sus textos se definen con ellas."},
-    {"t": "Experiencias en el campus", "url": "/experiencias", "tipo": "Sección", "viene": "/experiencias-en-el-campus y ficha 1809516.",
-     "piezas": [["Sección", "introducción"], ["Rejilla de tarjetas", "Naturalista, Avistamientos, Huerto y demás"]]},
-    {"t": "Naturalista ITESO", "url": "/naturalista", "tipo": "Landing", "estado": "pub", "viene": "Ya publicada. Su receta completa está en web/contenidos/naturalista/.",
-     "piezas": [["Portada de sección", ""], ["Cifras iNaturalist", ""], ["Pasos", ""], ["Concurso", ""], ["Línea de tiempo", "fechas-naturalista"], ["Itesodex", "itesodex-naturalista"], ["Galería", "galeria-naturalista, fotos en Home/naturalista/fotos"], ["Preguntas", ""], ["Sección", "contacto"], ["Árbol QR", ""]],
-     "ojo": "Falta redirigir las 3 páginas viejas y cambiar las tarjetas de la portada y de Experiencias."},
-    {"t": "Avistamientos y recorridos", "url": "/avistamientos", "tipo": "Página informativa", "viene": "Texto de la ficha 1775611.", "piezas": [["Sección", "una por cada bloque"]]},
-    {"t": "Ficha de especie", "url": "/w/<especie>", "tipo": "Plantilla de visualización, una sola para todas", "viene": "Reemplaza 309 fichas y da ficha propia a las aves.", "espera": "pilot",
-     "piezas": [["Foto por partes", ""], ["Anillos del tronco", "árboles y palmas"], ["Datos de la especie", ""], ["Mapa chico", "dónde está"], ["Floración por mes", ""]],
-     "ojo": "Foto por partes y Anillos pueden ir juntos en una Cuadrícula de dos columnas. Agregar una especie será llenar un formulario, sin armar la página."},
-    {"t": "Ficha de jardín", "url": "/w/<jardín>", "tipo": "Plantilla de visualización", "viene": "Arboretum Oriente (22626706, 22626853), Sur (22691141, 22691122) y Suculentas (2945336, 2945262).", "espera": "pilot",
-     "piezas": [["Sección", "historia e información"], ["Mosaico de especies", "las del jardín"], ["Mapa chico", ""]]},
-    {"t": "Edición del concurso", "url": "/w/naturalista-<año>", "tipo": "Plantilla de visualización", "viene": "Galerías de 2023 y 2025.", "espera": "pilot",
-     "piezas": [["Sección", "convocatoria"], ["Galería", "ganadores y finalistas"], ["Línea de tiempo", "fechas"]]},
-    {"t": "Explorador de especies", "url": "/explorar", "tipo": "Se construye al final", "estado": "no", "viene": "Nueva, con el árbol taxonómico.", "piezas": []},
-    {"t": "Buscar", "url": "/search", "tipo": "La pone el tema de ITESO", "estado": "no", "viene": "Se queda igual.", "piezas": []}
-  ]
+  {
+   "t": "Qué es Campus Lab",
+   "url": "/campus-lab",
+   "tipo": "Página informativa",
+   "viene": "Texto de la ficha 1808902.",
+   "piezas": [
+    [
+     "Sección",
+     "una por cada bloque de texto y foto"
+    ]
+   ],
+   "zonas": [
+    [
+     "Sección",
+     [
+      [
+       "Título",
+       "Campus Lab ITESO",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "Con sus más de 250 especies diferentes de árboles, que se cuentan en varios miles de ejemplares, casi 90 especies diferentes de aves, entre otras especies de mamíferos, insectos, flores, etcétera, el campus puede considerarse un excepcional espacio de naturaleza urbana con todo lo que ello implica: diversidad de especies, un microclima singular, y una responsabilidad compartida en su cuidado.\n\nEl campus ITESO es un lugar de encuentro del conocimiento y el disfrute. Es un espacio donde cotidianamente convivimos con la naturaleza, por ello, desde Campus Lab ITESO te invitamos a detenerte un poco, a observar, a escuchar, a sentir el espacio que nos rodea y la biodiversidad con la que lo compartimos.\n\nEl aprendizaje no solo se obtiene en las aulas, nuestro campus tiene muchos espacios sin paredes en los que podemos abrir todos nuestros sentidos para vivir y compartir experiencias de aprendizaje en contacto con la naturaleza. En las casi 49 hectáreas, que comprenden tanto el campus ITESO, como la Casa ITESO Clavigero, más los predios en resguardo en el Bosque La Primavera, tienen lugar infinidad de situaciones en las que podemos acercarnos como comunidad universitaria a la ciencia.\n\nNuestro objetivo: estimular en la comunidad universitaria el disfrute y el conocimiento de la naturaleza a partir de ampliar las experiencias de contacto con la biodiversidad de nuestro campus, y que esta experiencia se transfiera al ejercicio de habitar nuestro planeta.\n\n¿Quiénes conforman el equipo?\n\nCampus Lab lo conformamos colaboradores de todas las direcciones del ITESO que compartimos el interés por promover el conocimiento del patrimonio natural y científico al interior de las instalaciones universitarias y los predios del Bosque de la Primavera que se tienen bajo resguardo.\n\nNuestro objetivo es hacer una puesta en común de los esfuerzos que se realizan y pueden realizarse a favor de la biodiversidad del campus para fomentar la colaboración. Por ello, se hace extensiva la invitación a pertenecer o a contribuir a Campus Lab.\n\nEscríbenos a campus.lab@iteso.mx .\n\nMiembros actuales de Campus Lab ITESO: Hugo de Alba, Marinés de la Peña, Mariana Carrillo, Daniel Medina, Diego Guillen, Juan Gabriel Morales, Catalina González Cossío y Maya Viesca.",
+       "t"
+      ],
+      [
+       "Foto",
+       "ITESO_CARRUSEL_1.jpeg",
+       "i"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar botón",
+       "c"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Biodiversidad",
+   "url": "/biodiversidad",
+   "tipo": "Sección",
+   "viene": "/biodiversidad-iteso y ficha 1809927, cuyo texto largo pasa a la introducción.",
+   "piezas": [
+    [
+     "Sección",
+     "introducción"
+    ],
+    [
+     "Rejilla de tarjetas",
+     "una tarjeta por colección, Jardines y Agua",
+     "Grupo de tarjetas: Biodiversidad"
+    ]
+   ],
+   "zonas": [
+    [
+     "Sección",
+     [
+      [
+       "Título",
+       "Biodiversidad ITESO",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "Explora la extraordinaria biodiversidad de los espacios del ITESO. Aquí encontrarás distintos recursos y herramientas que te permitirán explorar la riqueza natural de nuestro campus.\n\nEl ITESO cuenta con una amplia gama de recursos y herramientas disponibles para enriquecer la experiencia de la Comunidad ITESO en sus espacios, entre ellos bases de datos, guías y mapas digitales.\n\nAlgunos de estos recursos incluyen descripciones de nuestras Vivotecas: Árboles de casa, Aves de casa y la Colección de Orquídeas.\n\nAdemás, te proporcionamos información de los espacios e infraestructuras del ITESO, tales como el Arboretum, el Jardín de Xerófilo, Huerto Universitario ITESO, la planta de tratamiento de agua, el biorreactor, pozo de abastecimiento, predios en el Bosque La Primavera y la Casa ITESO Clavigero.\n\nTe invitamos a explorar y disfrutar de estos recursos que, esperamos te sirvan para que te adentres en la compleja relación entre el ser humano y la naturaleza. ¡Conviértete en un naturalista ITESO y descubre la asombrosa grandeza de contemplar y comprender las maravillas de la vida que nos rodea!\n\nLa noción de jardín planetario coloca a la humanidad, a cada uno de nosotros, en el papel de jardinero. Plantea nuestra responsabilidad, en tanto seres dotados de conciencia, como garantes de la biodiversidad planetaria, que existe independientemente de la acción humana pero que por la acción humana puede desaparecer. Se puede ser un buen o un mal jardinero, pero todos lo somos. Y todo lo que hacemos, incluso a nivel individual, tiene un impacto. Nos volvemos \"buenos\" jardineros cuando tomamos conciencia de lo que esto implica; por ejemplo, cuando comprendemos que el agua que bebemos ya fue bebida y digerida por muchísimas plantas, muchísimos animales y por generaciones de seres humanos; es la misma agua. Si tomamos conciencia de la finitud espacial, de la interdependencia y la fragilidad de la materia viviente, y si tomamos medidas en consecuencia, nos convertimos en buenos jardineros. No es necesario saber de jardinería para ser un buen jardinero planetario, basta con tener la preocupación de preservar la diversidad en todas sus formas, nuestro bien común. Gilles Clément, Un jardín en movimiento.",
+       "t"
+      ],
+      [
+       "Foto",
+       "ITESO_BIODIVERSIDAD",
+       "i"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar botón",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "Rejilla de tarjetas",
+     [
+      [
+       "Antetítulo",
+       "Explora",
+       "t"
+      ],
+      [
+       "Título",
+       "Vivotecas y espacios",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Árboles",
+   "url": "/arboles",
+   "tipo": "Colección de especies",
+   "viene": "/arboles, /arboles_casa y el listado 8514082.",
+   "espera": "pilot",
+   "piezas": [
+    [
+     "Sección",
+     "introducción"
+    ],
+    [
+     "Mosaico de especies",
+     "buscador y fotos",
+     "Colección que se muestra: Árboles"
+    ]
+   ],
+   "ojo": "El mapa de ArcGIS se pasa a Mapas.",
+   "zonas": [
+    [
+     "Sección",
+     [
+      [
+       "Título",
+       "Árboles",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
+       "n"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar foto y Mostrar botón",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "Mosaico de especies",
+     [
+      [
+       "Antetítulo",
+       "Itesodex",
+       "t"
+      ],
+      [
+       "Título",
+       "Árboles del campus",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Palmas",
+   "url": "/palmas",
+   "tipo": "Colección de especies",
+   "viene": "Nueva. Sus 10 filas salen de la lista de árboles.",
+   "espera": "pilot",
+   "piezas": [
+    [
+     "Sección",
+     "qué distingue a una palma de un árbol"
+    ],
+    [
+     "Mosaico de especies",
+     "buscador y fotos",
+     "Colección que se muestra: Palmas"
+    ]
+   ],
+   "ojo": "Hoy no hay fotos con esos nombres: necesita recorrido.",
+   "zonas": [
+    [
+     "Sección",
+     [
+      [
+       "Título",
+       "Palmas",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página. Debe explicar qué distingue a una palma de un árbol.",
+       "n"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar foto y Mostrar botón",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "Mosaico de especies",
+     [
+      [
+       "Antetítulo",
+       "Itesodex",
+       "t"
+      ],
+      [
+       "Título",
+       "Palmas del campus",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Aves",
+   "url": "/aves",
+   "tipo": "Colección de especies",
+   "viene": "/aves-iteso, /cl_aves_iteso y la ficha 8456891.",
+   "espera": "pilot",
+   "piezas": [
+    [
+     "Sección",
+     "introducción"
+    ],
+    [
+     "Mosaico de especies",
+     "buscador y fotos",
+     "Colección que se muestra: Aves"
+    ],
+    [
+     "Sección",
+     "guía de avistamiento"
+    ]
+   ],
+   "ojo": "Quitar antes la redirección actual de /aves.",
+   "zonas": [
+    [
+     "Sección 1",
+     [
+      [
+       "Título",
+       "Aves",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
+       "n"
+      ],
+      [
+       "Foto",
+       "ITESO_PORTADA_AVES.jpg",
+       "i"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar botón",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "Mosaico de especies",
+     [
+      [
+       "Antetítulo",
+       "Itesodex",
+       "t"
+      ],
+      [
+       "Título",
+       "Aves del campus",
+       "t"
+      ]
+     ]
+    ],
+    [
+     "Guía de avistamiento 1",
+     [
+      [
+       "Título",
+       "Guía de avistamiento: Aves de Casa",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "Descubre la diversidad de aves que nos rodea\n\nEn México, la riqueza de especies de aves es tan vasta que cada región, ciudad, barrio o parque tiene su propio conjunto único para explorar. Las guías de campo son herramientas esenciales para identificar y conocer a estas fascinantes criaturas, organizando especies por su comportamiento, hábitat y características. Desde las aves no canoras, como patos, palomas, águilas y halcones, hasta las melodiosas aves canoras agrupadas por familias, como canarios, primaveras y calandrias, esta guía te ayudará a reconocerlas y disfrutar aún más de tu experiencia al aire libre.\n\nHaz clic en la imagen y descarga la guía de aves del ITESO para comenzar tu aventura de avistamiento.",
+       "t"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar foto",
+       "c"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar botón",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "Guía de avistamiento 2",
+     [
+      [
+       "Antetítulo",
+       "Déjalo vacío",
+       "n"
+      ],
+      [
+       "Título",
+       "Déjalo vacío o escribe un subtítulo corto",
+       "n"
+      ],
+      [
+       "Cuerpo",
+       "Déjalo vacío",
+       "n"
+      ],
+      [
+       "Foto",
+       "ITESO_IMAGEN_PEQUENA_GUIA_AVES.jpg",
+       "i"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar botón",
+       "c"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Orquídeas",
+   "url": "/orquideas",
+   "tipo": "Colección de especies",
+   "viene": "/orquideas-de-casa.",
+   "espera": "pilot",
+   "piezas": [
+    [
+     "Sección",
+     "introducción"
+    ],
+    [
+     "Mosaico de especies",
+     "buscador y fotos",
+     "Colección que se muestra: Orquídeas"
+    ]
+   ],
+   "zonas": [
+    [
+     "Sección",
+     [
+      [
+       "Título",
+       "Orquídeas",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
+       "n"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar foto y Mostrar botón",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "Mosaico de especies",
+     [
+      [
+       "Antetítulo",
+       "Itesodex",
+       "t"
+      ],
+      [
+       "Título",
+       "Orquídeas del campus",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Suculentas",
+   "url": "/suculentas",
+   "tipo": "Colección de especies",
+   "viene": "Las tarjetas de especies de /jardinsuculentas.",
+   "espera": "pilot",
+   "piezas": [
+    [
+     "Sección",
+     "introducción"
+    ],
+    [
+     "Mosaico de especies",
+     "buscador y fotos",
+     "Colección que se muestra: Suculentas"
+    ]
+   ],
+   "ojo": "La historia del jardín va en su Ficha de jardín.",
+   "zonas": [
+    [
+     "Sección",
+     [
+      [
+       "Título",
+       "Suculentas",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
+       "n"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar foto y Mostrar botón",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "Mosaico de especies",
+     [
+      [
+       "Antetítulo",
+       "Itesodex",
+       "t"
+      ],
+      [
+       "Título",
+       "Suculentas del campus",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Flores silvestres",
+   "url": "/flores-silvestres",
+   "tipo": "Colección de especies",
+   "viene": "Ficha 1811074.",
+   "espera": "pilot",
+   "piezas": [
+    [
+     "Sección",
+     "introducción"
+    ],
+    [
+     "Mosaico de especies",
+     "buscador y fotos",
+     "Colección que se muestra: Flores de La Primavera"
+    ]
+   ],
+   "zonas": [
+    [
+     "Sección",
+     [
+      [
+       "Título",
+       "Flores silvestres de La Primavera",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "El bosque La Primavera proporciona numerosos beneficios a los habitantes de la Zona Metropolitana de Guadalajara y de la región, como la regulación del clima, la disminución del riesgo de inundaciones, la posibilidad de recreación al aire libre y la provisión de agua y aire limpios.\n\nEntender la historia natural del bosque, así como las relaciones entre sus seres vivos y el entorno, puede ser una gran fuente de asombro y maravilla.\n\nEsta guía de Flores silvestres es un producto de los alumnos del proyecto de aplicación profesional Bosque Escuela que busca compartir conocimiento científico sobre la biodiversidad del Bosque La Primavera.\n\nEsta guía es una herramienta para identifica y conocer las 25 flores con más número de observaciones en la plataforma de ciencia ciudadana naturalista.mx\n\nDescarga la guía y explora con ella",
+       "t"
+      ],
+      [
+       "Foto",
+       "Imagen guia aves silvestres (1).jpg",
+       "i"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar botón",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "Mosaico de especies",
+     [
+      [
+       "Antetítulo",
+       "Bosque La Primavera",
+       "t"
+      ],
+      [
+       "Título",
+       "Flores silvestres",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Insectos",
+   "url": "/insectos",
+   "tipo": "Colección de especies",
+   "viene": "Nueva. Hay 1,065 fotos, 599 confirmadas.",
+   "espera": "pilot",
+   "piezas": [
+    [
+     "Sección",
+     "introducción"
+    ],
+    [
+     "Mosaico de especies",
+     "buscador y fotos",
+     "Colección que se muestra: Insectos"
+    ]
+   ],
+   "ojo": "Se arma aunque falten especies y crece sola. Su ficha usa fotos sin partes ni anillos.",
+   "zonas": [
+    [
+     "Sección",
+     [
+      [
+       "Título",
+       "Insectos",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
+       "n"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar foto y Mostrar botón",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "Mosaico de especies",
+     [
+      [
+       "Antetítulo",
+       "Itesodex",
+       "t"
+      ],
+      [
+       "Título",
+       "Insectos del campus",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Jardines",
+   "url": "/jardines",
+   "tipo": "Sección",
+   "viene": "/arboretum, que hoy nadie enlaza.",
+   "piezas": [
+    [
+     "Sección",
+     "introducción"
+    ],
+    [
+     "Rejilla de tarjetas",
+     "una tarjeta por jardín",
+     "Grupo de tarjetas: Jardines"
+    ]
+   ],
+   "ojo": "Incluye al Jardín Contemplativo; falta confirmar si es el que el equipo llama meditativo.",
+   "zonas": [
+    [
+     "Sección",
+     [
+      [
+       "Título",
+       "Jardines",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
+       "n"
+      ],
+      [
+       "Foto",
+       "3382-2.jpg",
+       "i"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar botón",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "Rejilla de tarjetas",
+     [
+      [
+       "Antetítulo",
+       "Conoce",
+       "t"
+      ],
+      [
+       "Título",
+       "Los jardines del campus",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Agua",
+   "url": "/agua",
+   "tipo": "Página informativa",
+   "viene": "Texto de la ficha 1810291.",
+   "piezas": [
+    [
+     "Sección",
+     "una por cada bloque"
+    ]
+   ],
+   "zonas": [
+    [
+     "Sección 1",
+     [
+      [
+       "Título",
+       "Agua",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "Separación de residuos líquidos y el ciclo del agua en el campus\n\nLas tarjas para residuos peligrosos y sustancias especiales de los laboratorios y espacios en ITESO no llegan al drenaje. En edificios como el V (Arte y Cultura), I (Ingenierías) y el PT (Parque Tecnológico) estas tarjas se conectan a un cárcamo especial en el que se almacenan los residuos para después ser recolectados por una empresa certificada que garantiza el tratamiento adecuado de dichos residuos, evitando así la contaminación del agua.\n\nEn ITESO, el resto del drenaje llega a la planta de tratamiento de aguas residuales (PTAR) , la cual funciona con microorganismos descomponen la materia orgánica. Los solventes, sustancias químicas corrosivas, pinturas y todo aquello que no sea orgánico afectan directamente la supervivencia de dichos microorganismos provocando su muerte y, por ende, una mala calidad del agua tratada.\n\nEl 28 de julio de 2010, la Asamblea General de las Naciones Unidas reconoció explícitamente el derecho humano al agua y al saneamiento . (ONU, 2014) Sin embargo, en México el acceso a agua potable de calidad resulta ser un privilegio cada vez más sesgado debido a la sobre explotación de las aguas subterráneas y la contaminación del agua superficial.\n\nSegún datos de la SEMARNAT, en México se le da tratamiento a menos del 20% del agua utilizada tanto en servicios urbanos como industriales. Nuestro campus trata sus aguas grises y negras (las que contienen materia orgánica) para ser utilizada, en conjunto con el agua tratada de la Coca-Cola, únicamente para el riego de las áreas verdes.\n\nPara abastecer el agua potable, el ITESO cuenta con un pozo de extracción , el cual abastece lavabos, escusados, regaderas, tarjas y bebederos. Estos últimos cuentan con un filtro interno que garantiza la calidad para consumo humano. Aunado a esto, trimestralmente se le realiza un análisis de calidad por parte de un laboratorio externo y los resultados son expuestos.\n\nPara evitar la sobreexplotación de nuestro pozo de extracción, se cuenta con un sistema de re-infiltración del agua, para lo cual se cuenta con 77 pozos de absorción y 5 humedales , además de las rejillas pluviales y las áreas verdes.",
+       "t"
+      ],
+      [
+       "Foto",
+       "Foto humedal 1.jpg",
+       "i"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar botón",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "Sección 2",
+     [
+      [
+       "Antetítulo",
+       "Déjalo vacío",
+       "n"
+      ],
+      [
+       "Título",
+       "Déjalo vacío o escribe un subtítulo corto",
+       "n"
+      ],
+      [
+       "Cuerpo",
+       "Los humedales son colocados en zonas específicas donde la pendiente y el terreno provocan que se acumulen las aguas de lluvia generando encharcamientos. Una vez identificado el lugar idóneo, se escaba y se coloca una capara arenas, las cuales son mucho más absorbentes y funcionan como una esponja que retiene el agua en el subsuelo.",
+       "t"
+      ],
+      [
+       "Foto",
+       "ITESO_CICLO_AGUA.jpg",
+       "i"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar botón",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "Sección 3",
+     [
+      [
+       "Antetítulo",
+       "Déjalo vacío",
+       "n"
+      ],
+      [
+       "Título",
+       "Déjalo vacío o escribe un subtítulo corto",
+       "n"
+      ],
+      [
+       "Cuerpo",
+       "Por otro lado, los pozos de absorción son excavaciones más profundas que cuentan con diferentes capas de diferentes materiales porosos que propician la retención del agua en el subsuelo, aportando a la recuperación de los mantos freáticos.",
+       "t"
+      ],
+      [
+       "Foto",
+       "Grafico+pasto+1.png",
+       "i"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar botón",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "Sección 4",
+     [
+      [
+       "Antetítulo",
+       "Déjalo vacío",
+       "n"
+      ],
+      [
+       "Título",
+       "Déjalo vacío o escribe un subtítulo corto",
+       "n"
+      ],
+      [
+       "Cuerpo",
+       "Diseños e información: Mariana Carrillo, Supervisora de Sustentabilidad",
+       "t"
+      ],
+      [
+       "Foto",
+       "Grafico+pozo+de+absorción.png",
+       "i"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar botón",
+       "c"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Mapas",
+   "url": "/mapas",
+   "tipo": "Plantilla Mapas",
+   "viene": "Ficha 1799675 y el mapa de /arboles_casa.",
+   "piezas": [
+    [
+     "Sección",
+     "introducción"
+    ],
+    [
+     "Mapa 2D por placa",
+     "buscar un árbol",
+     "Dirección de la ficha de especie: especie"
+    ],
+    [
+     "Mapa de ArcGIS",
+     "inventario oficial"
+    ],
+    [
+     "Mapa 3D",
+     "campus, Clavigero y predios"
+    ]
+   ],
+   "zonas": [
+    [
+     "Sección",
+     [
+      [
+       "Título",
+       "Mapas ITESO",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "El ITESO no solo es el campus, también está conformado por la Casa ITESO Clavigero y los predios a resguardo en el Bosque La Primavera.\n\nEn ellos puedes encontrar una gran diversidad de espacios interesantes para observar el funcionamiento de la naturaleza y de la tecnología con la que cuenta la universidad para ser cada día más sustentable.\n\n¿Cuáles de ellos conoces?\n\n• Arboretum\n\n• Jardín de suculentas (al norte del Auditorio Pedro Arrupe)\n\n• Huerto Universitario ITESO\n\n• Planta de tratamiento de agua\n\n• Biorreactor\n\n• Pozos de abastecimiento\n\n• Casa ITESO Clavigero\n\n• Predios en el Bosque La Primavera",
+       "t"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar foto",
+       "c"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar botón",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "Mapa 2D por placa y Mapa de ArcGIS",
+     [
+      [
+       "Título y texto",
+       "Ya vienen escritos. Cámbialos solo si el equipo lo pide",
+       "n"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Huerto Universitario",
+   "url": "/huerto",
+   "tipo": "Diseño propio",
+   "viene": "Nueva. Entrevista a la Mtra. Luz en 04/Fichas de espacios del campus/Huerto Universitario y notas de Aranza en Pendientes becarios.",
+   "piezas": [
+    [
+     "Portada de sección",
+     "foto del Huerto y botón Quiero apoyar"
+    ],
+    [
+     "Sección",
+     "qué es y qué se hace ahí"
+    ],
+    [
+     "Rejilla de tarjetas",
+     "quiénes trabajan aquí",
+     "Grupo de tarjetas: Huerto"
+    ],
+    [
+     "Pasos",
+     "cómo apoyar"
+    ],
+    [
+     "Línea de tiempo",
+     "talleres y actividades, con su propio CSV",
+     "URL del CSV: /documents/d/campuslab/fechas-huerto"
+    ],
+    [
+     "Preguntas",
+     "dudas para sumarse"
+    ],
+    [
+     "Sección",
+     "contacto"
+    ],
+    [
+     "Árbol QR",
+     "lleva a esta página",
+     "A dónde lleva: https://campuslab.iteso.mx/huerto"
+    ]
+   ],
+   "ojo": "No es un jardín más: aquí trabajan personas que siempre necesitan apoyo. Sus textos se definen con ellas.",
+   "zonas": [
+    [
+     "Portada de sección",
+     [
+      [
+       "Título",
+       "Huerto Universitario",
+       "t"
+      ],
+      [
+       "Subtítulo",
+       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
+       "n"
+      ],
+      [
+       "Botón 1, texto",
+       "Quiero apoyar",
+       "t"
+      ],
+      [
+       "Botón 1, enlace",
+       "#apoyar",
+       "t"
+      ],
+      [
+       "Foto",
+       "Una foto del Huerto, con permiso de quienes aparezcan",
+       "n"
+      ],
+      [
+       "Crédito",
+       "Nombre de quien tomó la foto",
+       "n"
+      ]
+     ]
+    ],
+    [
+     "Sección, qué es",
+     [
+      [
+       "Cuerpo",
+       "Base: Entrevista Mtra Luz Huerto.xlsx, en 04/Fichas de espacios del campus/Huerto Universitario. El texto final lo aprueban quienes trabajan ahí",
+       "n"
+      ]
+     ]
+    ],
+    [
+     "Rejilla de tarjetas",
+     [
+      [
+       "Título",
+       "Quiénes trabajan aquí",
+       "t"
+      ],
+      [
+       "Tarjetas",
+       "Agrega filas con Grupo = Huerto en tarjetas-campuslab, con el permiso de cada persona",
+       "n"
+      ]
+     ]
+    ],
+    [
+     "Pasos",
+     [
+      [
+       "Título",
+       "Cómo apoyar",
+       "t"
+      ],
+      [
+       "Pasos 1, 2 y 3",
+       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
+       "n"
+      ]
+     ]
+    ],
+    [
+     "Preguntas y contacto",
+     [
+      [
+       "Texto",
+       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
+       "n"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Experiencias en el campus",
+   "url": "/experiencias",
+   "tipo": "Sección",
+   "viene": "/experiencias-en-el-campus y ficha 1809516.",
+   "piezas": [
+    [
+     "Sección",
+     "introducción"
+    ],
+    [
+     "Rejilla de tarjetas",
+     "Naturalista, Avistamientos, Huerto y demás",
+     "Grupo de tarjetas: Experiencias"
+    ]
+   ],
+   "zonas": [
+    [
+     "Sección",
+     [
+      [
+       "Título",
+       "Experiencias en el campus",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "En Campus Lab ITESO, nos dedicamos a despertar y satisfacer la curiosidad de quienes habitamos el campus, invitándonos a explorar y comprender los fenómenos naturales que se manifiestan en nuestros espacios cotidianos.\n\nDisfruta y conoce más de los habitantes que hacen de nuestro Campus, incluida la Casa ITESO Clavigero y los espacios a resguardo del ITESO en el bosque La Primavera, un espacio tan especial, tan lleno de vida, y dale el valor que tiene para la formación humana la sensibilidad y el conocimiento de la biodiversidad.\n\nExperiencias Campus Lab ITESO te invita a participar en:\n\n• Avistamientos de distintas especies y recorridos temáticos por el campus\n\n• Tus propios recorridos por el campus usando las guías y mapas disponibles para observar la naturaleza.\n\n• Concursos de fotografía o dibujo.\n\n• Proyectos y actividades de ciencia ciudadana a través de naturalistas.mx .\n\n• Recursos para expandir el gozo y el conocimiento sobre la naturaleza y los fenómenos que en ella suceden.\n\n• Laboratorios de puertas abiertas.",
+       "t"
+      ],
+      [
+       "Foto",
+       "Experiencia Campus_1280 x 768 px.jpg",
+       "i"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar botón",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "Rejilla de tarjetas",
+     [
+      [
+       "Antetítulo",
+       "Participa",
+       "t"
+      ],
+      [
+       "Título",
+       "Experiencias Campus Lab",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Naturalista ITESO",
+   "url": "/naturalista",
+   "tipo": "Landing",
+   "estado": "pub",
+   "viene": "Ya publicada. Su receta completa está en web/contenidos/naturalista/.",
+   "piezas": [
+    [
+     "Portada de sección",
+     ""
+    ],
+    [
+     "Cifras iNaturalist",
+     ""
+    ],
+    [
+     "Pasos",
+     ""
+    ],
+    [
+     "Concurso",
+     ""
+    ],
+    [
+     "Línea de tiempo",
+     "fechas-naturalista"
+    ],
+    [
+     "Itesodex",
+     "itesodex-naturalista"
+    ],
+    [
+     "Galería",
+     "galeria-naturalista, fotos en Home/naturalista/fotos"
+    ],
+    [
+     "Preguntas",
+     ""
+    ],
+    [
+     "Sección",
+     "contacto"
+    ],
+    [
+     "Árbol QR",
+     ""
+    ]
+   ],
+   "ojo": "Falta redirigir las 3 páginas viejas y cambiar las tarjetas de la portada y de Experiencias.",
+   "zonas": [
+    [
+     "Todas las piezas",
+     [
+      [
+       "Contenido",
+       "Ya está publicado. Su guía está en web/contenidos/naturalista",
+       "n"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Avistamientos y recorridos",
+   "url": "/avistamientos",
+   "tipo": "Página informativa",
+   "viene": "Texto de la ficha 1775611.",
+   "piezas": [
+    [
+     "Sección",
+     "una por cada bloque"
+    ]
+   ],
+   "zonas": [
+    [
+     "Sección",
+     [
+      [
+       "Título",
+       "Avistamientos y recorridos",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "Arma tus propios recorridos por el campus usando las guías y mapas disponibles para observar la naturaleza\n\nLos jardines del ITESO son remansos de paz, áreas de convivencia, puntos de tránsito para las aves migratorias, y una zona de conservación de especies regionales. Su ubicación estratégica y riqueza arborícola lo ubican como parte de una continuación del bosque La Primavera, y por lo mismo, un espacio de tránsito y refugio de diversas especies en caso de contingencias, como las aves. Además, el cuidado profesional de sus áreas verdes, su Magis por contagiar esa sensibilidad ambiental y la preocupación del manejo sustentable de sus recursos, lo posicionan como un referente de esperanza ecológica.\n\nAunado a ello hay lugares especializados como el arboretum, el jardín de suculentas, el palmetum, el huerto y el vivero, pero también espacios de gran interés para comprender los ciclos del agua y los procesos de manejo de residuos.\n\nSúmate a los recorridos que se organizan periódicamente o arma tus propios recorridos, consulta la página de Biodiversidad ITESO .",
+       "t"
+      ],
+      [
+       "Foto",
+       "Aves de casa, observación de aves en el ITESO (5 de 12).jpg",
+       "i"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar botón",
+       "c"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Ficha de especie",
+   "url": "/w/<especie>",
+   "tipo": "Plantilla de visualización, una sola para todas",
+   "viene": "Reemplaza 309 fichas y da ficha propia a las aves.",
+   "espera": "pilot",
+   "piezas": [
+    [
+     "Foto por partes",
+     ""
+    ],
+    [
+     "Anillos del tronco",
+     "árboles y palmas"
+    ],
+    [
+     "Datos de la especie",
+     ""
+    ],
+    [
+     "Mapa chico",
+     "dónde está"
+    ],
+    [
+     "Floración por mes",
+     ""
+    ]
+   ],
+   "ojo": "Foto por partes y Anillos pueden ir juntos en una Cuadrícula de dos columnas. Agregar una especie será llenar un formulario, sin armar la página.",
+   "zonas": [
+    [
+     "Todas las piezas",
+     [
+      [
+       "Contenido",
+       "No se escribe nada: sale de los datos de cada especie",
+       "n"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Ficha de jardín",
+   "url": "/w/<jardín>",
+   "tipo": "Plantilla de visualización",
+   "viene": "Arboretum Oriente (22626706, 22626853), Sur (22691141, 22691122) y Suculentas (2945336, 2945262).",
+   "espera": "pilot",
+   "piezas": [
+    [
+     "Sección",
+     "historia e información"
+    ],
+    [
+     "Mosaico de especies",
+     "las del jardín",
+     "Colección que se muestra: la del jardín"
+    ],
+    [
+     "Mapa chico",
+     ""
+    ]
+   ],
+   "zonas": [
+    [
+     "Arboretum Oriente",
+     [
+      [
+       "Título",
+       "Historia",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "El Arboretum Oriente del ITESO es un tesoro botánico dentro de la Zona Metropolitana de Guadalajara. Con más de 400 árboles de más de 45 familias botánicas distintas, su importancia radica en la presencia de especies endémicas de Jalisco, árboles que desempeñan un papel fundamental en la conservación de la biodiversidad local, contribuyen a la protección de otras especies nativas (como aves e insectos) y resultan esenciales para la preservación de la identidad ecológica de la región. Cuenta además con algunas especies introducidas de otras partes que coexisten en armonía con el entorno.\n\nSe ubica entre el edificio W y las canchas deportivas del campus.\n\nEste Arboretum se comenzó a desarrollar en 1995 a partir de donaciones de Óscar Valencia, egresado del ITESO y gran conocedor de la vegetación de Jalisco, comprometido con la conservación y comprensión de la biodiversidad local. Su acomodo responde a un interés científico más que paisajístico, y como la mayor parte de los espacios arbolados del ITESO, ha sido desarrollado por Rodolfo Chávez con el apoyo de Juan Gabriel Morales y sus compañeros jardineros.",
+       "t"
+      ]
+     ]
+    ],
+    [
+     "Arboretum Sur",
+     [
+      [
+       "Título",
+       "Historia",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "El Arboretum Sur del ITESO, conocido también como el Jardín del Q, es el segundo arboreto del campus y una extensión del Arboretum Oriente. Se ubica en el área central entre los edificios Q5, Q, la Biblioteca y el S.\n\nAlberga 305 árboles de 80 especies distintas.\n\nSe comenzó a desarrollar en 2005, una década después que el Arboretum Oriente, a partir de donaciones de Óscar Valencia, egresado del ITESO y gran conocedor de la vegetación de Jalisco, comprometido con la conservación y comprensión de la biodiversidad local. Su acomodo responde a un interés científico más que paisajístico, y como la mayor parte de los espacios arbolados del ITESO, ha sido desarrollado por Rodolfo Chávez con el apoyo de Juan Gabriel Morales y sus compañeros jardineros.",
+       "t"
+      ]
+     ]
+    ],
+    [
+     "Jardín de Suculentas",
+     [
+      [
+       "Título",
+       "Algo de historia del Jardín de Suculentas",
+       "t"
+      ],
+      [
+       "Cuerpo",
+       "El Jardín de suculentas del ITESO es fruto del compromiso con la conservación y el desarrollo ecológico del ITESO y el trabajo colaborativo de expertos y la comunidad. A partir de viajes de exploración y recolección para la preservación de agaves en Jalisco, Juan Gabriel Morales, empleado del ITESO y Miguel Cházaro uno de los mayores conocedores de estas plantas en México, proponen en 2012 junto con el entonces encargado de jardinería de la universidad Rodolfo Chávez destinar algún espacio universitario para la colección; no obstante no es hasta 2016 que es aceptado, cuando Miriam Mancha, estudiante de ingeniería ambiental y recién elegida como representante de alumnos, propone el proyecto a rectoría.\n\nDesde entonces se ha desarrollado a partir de recursos universitarios, y de alumnos, exalumnos, maestros y padres de familia, que han hecho donaciones, labrado y mantenido el espacio.\n\nSemana a semana hay un colectivo que los miércoles a las 11 se reúne para convivir, aprender y dar mantenimiento y desarrollo de este espacio.",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Edición del concurso",
+   "url": "/w/naturalista-<año>",
+   "tipo": "Plantilla de visualización",
+   "viene": "Galerías de 2023 y 2025.",
+   "espera": "pilot",
+   "piezas": [
+    [
+     "Sección",
+     "convocatoria"
+    ],
+    [
+     "Galería",
+     "ganadores y finalistas"
+    ],
+    [
+     "Línea de tiempo",
+     "fechas"
+    ]
+   ],
+   "zonas": [
+    [
+     "Todas las piezas",
+     [
+      [
+       "Contenido",
+       "Lo definen los CSV de cada edición; se detalla cuando exista la plantilla",
+       "n"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "Explorador de especies",
+   "url": "/explorar",
+   "tipo": "Se construye al final",
+   "estado": "no",
+   "viene": "Nueva, con el árbol taxonómico.",
+   "piezas": []
+  },
+  {
+   "t": "Buscar",
+   "url": "/search",
+   "tipo": "La pone el tema de ITESO",
+   "estado": "no",
+   "viene": "Se queda igual.",
+   "piezas": []
+  }
+ ]
 }
 </script>
 <script>
@@ -309,13 +1639,25 @@ th { color: var(--ink2); font-size: .88rem; }
       '<div class="cuerpo"><div><h4>Se arma con</h4><p>' + esc(r.tipo) + "</p></div><div><h4>De dónde sale</h4><p>" + esc(r.viene) + "</p></div>" +
       (r.piezas.length ? "<div><h4>Piezas, en orden</h4><ol>" + r.piezas.map(function (p) {
         var ok = !!D.listas[p[0]];
-        return '<li><span class="pz ' + (ok ? "lista" : "falta") + '">' + (ok ? "Lista" : "Por hacer") + "</span><b>" + esc(p[0]) + "</b>" + (p[1] ? ": " + esc(p[1]) : "") + "</li>";
+        return '<li><span class="pz ' + (ok ? "lista" : "falta") + '">' + (ok ? "Lista" : "Por hacer") + "</span><b>" + esc(p[0]) + "</b>" + (p[1] ? ": " + esc(p[1]) : "") + (p[2] ? '<br><span class="conf">Configuración &gt; ' + esc(p[2]) + "</span>" : "") + "</li>";
       }).join("") + "</ol></div>" : "") +
+      (r.zonas ? "<div><h4>Qué va en cada zona</h4>" + r.zonas.map(function (b) {
+        return '<div class="zona"><b>' + esc(b[0]) + "</b><dl>" + b[1].map(function (z) {
+          var v = z[2] === "i" ? "Haz clic en la foto y elige en Documentos y Medios el archivo: <code>" + esc(z[1]) + "</code>" : z[2] === "t" ? '<span class="tx">' + esc(z[1]) + '</span><button class="copia" type="button">Copiar</button>' : '<span class="muted">' + esc(z[1]) + "</span>";
+          return "<dt>" + esc(z[0]) + "</dt><dd>" + v + "</dd>";
+        }).join("") + "</dl></div>";
+      }).join("") + "</div>" : "") +
       (r.espera ? '<p class="muted">Espera la decisión de cómo se guarda cada especie.</p>' : "") +
       (r.ojo ? "<div><h4>Ojo</h4><p>" + esc(r.ojo) + "</p></div>" : "") + "</div></details>";
   };
   var cont = document.getElementById("recetas"), filtros = document.getElementById("filtros");
   cont.innerHTML = D.recetas.map(tarjeta).join("");
+  cont.addEventListener("click", function (ev) {
+    var b = ev.target.closest(".copia"); if (!b) return;
+    var t = b.previousElementSibling.textContent, listo = function () { b.textContent = "Copiado"; setTimeout(function () { b.textContent = "Copiar"; }, 1400); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(listo, function () { b.textContent = "Selecciónalo a mano"; });
+    else b.textContent = "Selecciónalo a mano";
+  });
   var cuenta = function (k) { return D.recetas.filter(function (r) { return r.e === k; }).length; };
   filtros.innerHTML = '<button type="button" data-f="" aria-pressed="true">Todas (' + D.recetas.length + ")</button>" +
     ["ya", "falta", "pub", "no"].map(function (k) { return '<button type="button" data-f="' + k + '" aria-pressed="false">' + ETQ[k] + " (" + cuenta(k) + ")</button>"; }).join("");
