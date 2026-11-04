@@ -6,13 +6,17 @@
   var aviso = sec.querySelector(".cl-aviso-editor");
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var norm = function (s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); };
-  /* a todo el ancho, 1000 px se ven borrosos: un nombre de archivo se pide tal cual (fotos preparadas de 2200 px). Una ruta larga
-     usa la versión de 1000 px, porque esas originales pesan más de 7 MB */
+  /* a todo el ancho, 1000 px se ven borrosos: un nombre de archivo se pide tal cual (fotos preparadas de 2880 px) y el celular baja
+     la versión de 1000 px con srcset. Una ruta larga usa siempre la de 1000 px, porque esas originales pesan más de 7 MB */
   var foto = function (f) {
     if (!f) return "";
     if (/^(https?:)?\/\//.test(f)) return f;
     if (f.charAt(0) === "/") return f + (f.indexOf("?") < 0 ? "?" : "&") + "imagePreview=1";
     return "/documents/d/campuslab/" + encodeURIComponent(f.replace(/\.(jpe?g|png|webp)$/i, ""));
+  };
+  var imgAttr = function (f) {
+    var u = foto(f), corta = u.indexOf("/documents/d/") === 0;
+    return 'src="' + esc(u) + '"' + (corta ? ' srcset="' + esc(u + "?imagePreview=1 1000w, " + u + " 2880w") + '" sizes="100vw"' : "");
   };
   var externo = function (u) { return /^https?:/.test(u) && u.indexOf(location.hostname) < 0; };
   var ligaAttr = function (u) { return 'href="' + esc(u || "#") + '"' + (externo(u) ? ' target="_blank" rel="noopener"' : ""); };
@@ -39,7 +43,7 @@
   leer(function (L) {
     n = L.length;
     fila.innerHTML = L.map(function (r) {
-      return '<a class="cl-tg-t" ' + ligaAttr(r.enlace) + ">" + (r.foto ? '<img src="' + esc(foto(r.foto)) + '" alt="" loading="lazy">' : "") + "<div><h3>" + esc(r.titulo) + "</h3>" + (r.texto ? "<p>" + esc(r.texto) + "</p>" : "") + "</div></a>";
+      return '<a class="cl-tg-t" ' + ligaAttr(r.enlace) + ">" + (r.foto ? "<img " + imgAttr(r.foto) + ' alt="" loading="lazy">' : "") + "<div><h3>" + esc(r.titulo) + "</h3>" + (r.texto ? "<p>" + esc(r.texto) + "</p>" : "") + "</div></a>";
     }).join("");
     if (n > 1) {
       puntos.innerHTML = L.map(function (r, i) { return '<button type="button" data-i="' + i + '" aria-label="' + esc(r.titulo) + '" title="' + esc(r.titulo) + '"></button>'; }).join("");
