@@ -19,6 +19,9 @@ web/contenidos/*
 !web/contenidos/JardinSuculentas
 !web/contenidos/arboles
 !web/contenidos/naturalista
+!web/contenidos/portada
+!web/contenidos/ficha-especie
+!web/contenidos/mapas
 
 web/contenidos/Arboretum/*
 !web/contenidos/Arboretum/*.html

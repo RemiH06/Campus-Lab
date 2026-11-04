@@ -1,0 +1,28 @@
+.cl-mo { background: var(--cl-bg); }
+.cl-mo .cl-envoltura { display: grid; gap: 14px; }
+.cl-field { width: 100%; min-height: 44px; padding: 0 14px; border-radius: var(--cl-r); border: 1.5px solid var(--cl-ink2); background: var(--cl-sf); color: var(--cl-ink); }
+.cl-field::placeholder { color: var(--cl-ink2); opacity: 1; }
+.cl-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.cl-col-tools[hidden] { display: none; }
+.cl-col-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: end; }
+.cl-progreso { display: grid; gap: 6px; min-width: min(320px, 100%); }
+.cl-progreso .cl-barra-p { height: 10px; border-radius: 5px; background: var(--cl-line); overflow: hidden; display: flex; }
+.cl-progreso .cl-barra-p i { display: block; height: 100%; background: var(--cl-fill); }
+.cl-progreso p { font-size: calc(.92 * var(--cl-u)); color: var(--cl-ink2); }
+.cl-progreso b { color: var(--cl-ink); font-variant-numeric: tabular-nums; }
+.cl-col-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.cl-mos-caja { container-type: inline-size; } /* casillas, huecos y contornos se miden en cqi (ancho de la caja): al cambiar el ancho o el zoom escalan juntos */
+.cl-mosaico { display: grid; grid-template-columns: repeat(var(--cols, 8), minmax(0, 1fr)); grid-auto-rows: calc(var(--cr, .1) * 100cqi); gap: calc(var(--gr, .004) * 100cqi); }
+.cl-f .cl-mos-c { position: relative; z-index: 1; box-sizing: border-box; border: 0; display: block; overflow: hidden; border-radius: 2px; background: var(--cl-wash); text-decoration: none; color: inherit; }
+.cl-mos-c img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cl-mos-c.cl-lbl::after { content: attr(data-nombre); position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 6px 4px; font-size: calc(.78 * var(--cl-u)); line-height: 1.15; font-family: var(--cl-font-sb); font-weight: 600; text-align: left;
+  color: #f4f7f6; background: linear-gradient(transparent, rgba(8, 20, 28, .82)); }
+.cl-f .cl-mos-c.cl-falta { background: var(--cl-sf); border: 1.5px dashed var(--cl-ink2); display: grid; place-content: center; padding: 6px; text-align: center; font-size: calc(.78 * var(--cl-u)); line-height: 1.15; color: var(--cl-ink2); }
+.cl-mos-c.cl-falta b { display: block; font-size: calc(1.1 * var(--cl-u)); color: var(--cl-acc); }
+.cl-mosaico { position: relative; --mo: 2px; --m: calc(var(--gr, .004) * 50cqi - 1px); --mi: calc(-1 * var(--m)); } /* --m: la mitad del hueco menos 1 px, así dos fotos vecinas dejan una junta de 2 px */
+/* Paspartú blanco por especie (capa SVG debajo de las fotos; ver contornos() en cl-kit.js). Al pasar el mouse se oscurece la pieza completa */
+.cl-mos-svg { position: absolute; left: 0; top: 0; width: 100%; height: auto; z-index: 0; pointer-events: none; overflow: visible; }
+.cl-mos-svg .cl-mat { fill: #fff; filter: drop-shadow(0 1px 2px rgba(8, 20, 28, .22)); transition: fill 120ms var(--cl-ease); }
+.cl-mos-svg g.cl-on .cl-mat { fill: var(--cl-ink); }
+.cl-mos-vacio { padding: 24px; text-align: center; color: var(--cl-ink2); grid-column: 1 / -1; }
+@media (max-width: 860px) { .cl-col-head, .cl-col-tools { grid-template-columns: 1fr; } }

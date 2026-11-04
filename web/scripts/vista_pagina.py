@@ -100,6 +100,7 @@ def main(receta):
     fotos = REPO / R.get("documentos", "")
     rel = Path(os.path.relpath(fotos, SALIDA)).as_posix()
     csv = {url: (REPO / ruta).read_text(encoding="utf-8-sig") for url, ruta in R.get("csv", {}).items()}
+    datos = {url: json.loads((REPO / ruta).read_text(encoding="utf-8")) for url, ruta in R.get("json", {}).items()}
     css, cuerpo, js = [], [], []
     for i, f in enumerate(R["fragmentos"]):
         d = FRAG / f["fragmento"]
@@ -142,7 +143,7 @@ body {{ margin: 0; background: var(--cl-bg); color: var(--cl-ink); }}
 <main>
 {chr(10).join(cuerpo)}
 </main>
-<script>window.CL_CSV = {json.dumps(csv, ensure_ascii=False)};</script>
+<script>window.CL_JSON={json.dumps(datos, ensure_ascii=False)};window.CL_CSV = {json.dumps(csv, ensure_ascii=False)};</script>
 <script>
 {chr(10).join(j.replace("</script", "<\\/script") for j in js)}
 </script>

@@ -1,0 +1,36 @@
+{
+  "titulo": "Portada",
+  "descripcion": "Receta de la portada del rework.",
+  "csv": {
+    "/documents/d/campuslab/tarjetas-campuslab": "catalogo/salida/liferay_subir/tarjetas/tarjetas-campuslab.csv"
+  },
+  "fragmentos": [
+    {
+      "fragmento": "marco"
+    },
+    {
+      "fragmento": "tarjetas-galeria",
+      "configuracion": {
+        "grupo": "Portada arriba"
+      }
+    },
+    {
+      "fragmento": "tarjetas-carrusel",
+      "configuracion": {
+        "grupo": "Portada carrusel"
+      }
+    },
+    {
+      "fragmento": "tarjetas-galeria",
+      "configuracion": {
+        "grupo": "Portada abajo"
+      }
+    },
+    {
+      "fragmento": "agenda"
+    },
+    {
+      "fragmento": "destacado"
+    }
+  ]
+}

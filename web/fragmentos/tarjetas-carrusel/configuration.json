@@ -1,0 +1,23 @@
+{
+  "fieldSets": [
+    {
+      "label": "Datos",
+      "fields": [
+        {
+          "name": "csv",
+          "label": "URL del CSV de tarjetas (Documentos y Medios)",
+          "type": "text",
+          "dataType": "string",
+          "defaultValue": "/documents/d/campuslab/tarjetas-campuslab"
+        },
+        {
+          "name": "grupo",
+          "label": "Grupo de tarjetas que se muestra (columna Grupo del CSV)",
+          "type": "text",
+          "dataType": "string",
+          "defaultValue": "Portada carrusel"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+/* Floración por mes: doce barras con las observaciones con flor de cada mes */
+.cl-fl { background: var(--cl-bg); }
+.cl-fl .cl-envoltura { padding-block: 24px; }
+.cl-f .cl-fl .cl-h2 { font-size: 1.5rem; }
+.cl-f .cl-fl-m { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; max-width: 640px; }
+.cl-fl-m li { display: grid; grid-template-rows: 90px auto; gap: 4px; text-align: center; font-size: .8rem; color: var(--cl-ink2); min-height: 0; }
+.cl-fl-b { display: flex; align-items: flex-end; border-bottom: 1.5px solid var(--cl-line); }
+.cl-fl-b i { display: block; width: 100%; height: var(--h, 0); border-radius: 3px 3px 0 0; background: var(--cl-fill); }
+.cl-f .cl-fl-n { margin-top: 10px; color: var(--cl-ink2); font-size: .9rem; max-width: 62ch; }

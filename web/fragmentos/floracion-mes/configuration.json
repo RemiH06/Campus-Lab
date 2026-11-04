@@ -1,0 +1,30 @@
+{
+  "fieldSets": [
+    {
+      "label": "Datos",
+      "fields": [
+        {
+          "name": "datos",
+          "label": "URL de los datos de especies (Documentos y Medios)",
+          "type": "text",
+          "dataType": "string",
+          "defaultValue": "/documents/d/campuslab/arboles-2"
+        },
+        {
+          "name": "muestra",
+          "label": "Especie de muestra en el editor de páginas",
+          "type": "text",
+          "dataType": "string",
+          "defaultValue": "tabebuia-rosea"
+        },
+        {
+          "name": "lugar",
+          "label": "Lugar de iNaturalist para contar (6793 = México)",
+          "type": "text",
+          "dataType": "string",
+          "defaultValue": "6793"
+        }
+      ]
+    }
+  ]
+}

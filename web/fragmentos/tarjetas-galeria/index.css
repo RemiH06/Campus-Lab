@@ -1,0 +1,10 @@
+/* Galería de tarjetas: fotos grandes de lado a lado, como las de la portada del sitio. Se reparten solas según cuántas haya */
+.cl-tg { background: var(--cl-bg); }
+.cl-tg-fila { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
+.cl-tg-t { position: relative; display: flex; align-items: flex-end; min-height: clamp(260px, 34vw, 520px); padding: clamp(16px, 2.4vw, 32px); overflow: hidden; background: var(--cl-fill); color: #f4f7f6; text-decoration: none; isolation: isolate; }
+.cl-tg-t img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--cl-ease); }
+.cl-tg-t::after { content: ""; position: absolute; inset: 40% 0 0; z-index: -1; background: linear-gradient(transparent, rgba(8, 20, 28, .84)); }
+.cl-f .cl-tg-t h3 { font-size: clamp(1.4rem, 1rem + 1.6vw, 2.3rem); color: #f4f7f6; }
+.cl-f .cl-tg-t p { margin-top: 6px; max-width: 42ch; }
+@media (hover: hover) and (pointer: fine) { .cl-tg-t:hover img { transform: scale(1.03); } }
+@media (max-width: 760px) { .cl-tg-fila { grid-auto-flow: row; } .cl-tg-t { min-height: 230px; } }

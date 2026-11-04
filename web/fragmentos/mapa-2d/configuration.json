@@ -1,0 +1,30 @@
+{
+  "fieldSets": [
+    {
+      "label": "Datos",
+      "fields": [
+        {
+          "name": "datos",
+          "label": "URL de los datos de especies (Documentos y Medios)",
+          "type": "text",
+          "dataType": "string",
+          "defaultValue": "/documents/d/campuslab/arboles-2"
+        },
+        {
+          "name": "mapa",
+          "label": "URL del mapa del campus (Documentos y Medios)",
+          "type": "text",
+          "dataType": "string",
+          "defaultValue": "/documents/d/campuslab/mapa-campus"
+        },
+        {
+          "name": "ficha",
+          "label": "Dirección de la ficha de especie",
+          "type": "text",
+          "dataType": "string",
+          "defaultValue": "especie"
+        }
+      ]
+    }
+  ]
+}

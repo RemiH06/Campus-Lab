@@ -83,6 +83,17 @@
       return leerCSV(t);
     }));
   };
+  /* JSON de Documentos y Medios, una sola vez por página aunque varios fragmentos lo pidan (CL_JSON: vista previa local) */
+  var cacheJSON = {};
+  window.clJSON = function (url) {
+    if (window.CL_JSON && window.CL_JSON[url]) return Promise.resolve(window.CL_JSON[url]);
+    return cacheJSON[url] = cacheJSON[url] || fetch(url, { credentials: "same-origin" }).then(function (r) { if (!r.ok) throw new Error("no se pudo leer " + url); return r.json(); });
+  };
+  /* la especie de la página: ?id=… hoy, /w/<especie> cuando exista la plantilla */
+  window.clEspecieId = function () {
+    var id = new URLSearchParams(location.search).get("id"), m = /\/w\/([^/?#]+)/.exec(location.pathname);
+    return id || (m ? decodeURIComponent(m[1]) : "");
+  };
   document.dispatchEvent(new CustomEvent("cl-base")); /* los fragmentos que cargaron antes que el Marco lo esperan */
 
   /* ── (c) Idiomas y login: Liferay ya pone el p_l_id y la ruta (con ?…) de cada página; solo les falta texto

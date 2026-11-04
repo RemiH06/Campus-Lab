@@ -8,6 +8,9 @@ Cada carpeta es un fragmento del conjunto "Campus Lab".
 | `seccion/` | Bloque con zonas editables sin código | a mano (ver su README) |
 | `mapa3d/` | Mapa 3D de los territorios | a mano; el motor sale de `web/fuentes/mapa3d/` |
 | `portada/`, `cifras-inat/`, `pasos/`, `concurso/`, `linea-tiempo/`, `itesodex/`, `galeria/`, `preguntas/`, `arbol-qr/` | Piezas de la landing Naturalista (y de cualquier página que las necesite). Usan la base de colores del Marco y leen sus listas de CSV en Documentos y Medios | a mano; cómo se arma la página en `web/contenidos/naturalista/README.md` |
+| `tarjetas-galeria/`, `tarjetas-carrusel/`, `rejilla-tarjetas/`, `agenda/`, `destacado/` | Portada y páginas de sección. Las tarjetas salen del CSV `tarjetas-campuslab` | Excel o clic (ver su README) |
+| `mosaico-especies/`, `foto-partes/`, `anillos-tronco/`, `datos-especie/`, `floracion-mes/`, `mapa-chico/` | Colecciones y ficha de especie. Salen de `cl-kit.js` y leen `arboles-2` y `mapa-campus` con `window.clJSON` del Marco | no se editan a mano (ver su README) |
+| `mapa-2d/`, `mapa-arcgis/`, `aviso-mudada/` | Página de Mapas y páginas viejas | a mano (ver su README) |
 | `prototipo-plantillas/`, `prototipo-componentes/` | Prototipos de prueba en `/temp` | **no a mano**: se regeneran con `web/scripts/preparar_para_liferay.py` desde `web/fuentes/prototipos/` |
 
 | Archivo | Pestaña del fragmento |

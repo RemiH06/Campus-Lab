@@ -9,7 +9,7 @@ Cualquier enlace se vuelve un árbol de cubos en vista isométrica cuyo suelo es
 ## Recursos
 | Recurso | Qué es | Verificado | Enlace |
 |---|---|---|---|
-| ICQR | La herramienta del reel (el autor dice que es de código abierto y la manda por comentario) | No | (por comentario en el reel) |
+| ICQR Magic Tree | La herramienta del reel. El reel decía que era de código abierto, pero no se encontró repositorio ni licencia (4-nov-2026). ICQR declara "All rights reserved" y copyright sobre sus diseños; su herramienta dice "Created by Logotyper, inspired by Enzo Manuel Mangano and Mohamed Siddique"; Louis Raillé no aparece | Sí, sin licencia abierta | https://tree.icqr.com · https://icqr.com/en/copyright-notice |
 
 ## Texto en pantalla
 Selector de temporada (Spring, Summer, Autumn), muestras de color de la copa, botón de sonido, campo de URL y botón de exportar. Pista: "Tap the tree to see QR code".

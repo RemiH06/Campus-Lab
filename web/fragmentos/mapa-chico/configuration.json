@@ -1,0 +1,37 @@
+{
+  "fieldSets": [
+    {
+      "label": "Datos",
+      "fields": [
+        {
+          "name": "datos",
+          "label": "URL de los datos de especies (Documentos y Medios)",
+          "type": "text",
+          "dataType": "string",
+          "defaultValue": "/documents/d/campuslab/arboles-2"
+        },
+        {
+          "name": "mapa",
+          "label": "URL del mapa del campus (Documentos y Medios)",
+          "type": "text",
+          "dataType": "string",
+          "defaultValue": "/documents/d/campuslab/mapa-campus"
+        },
+        {
+          "name": "muestra",
+          "label": "Especie de muestra en el editor de páginas",
+          "type": "text",
+          "dataType": "string",
+          "defaultValue": "tabebuia-rosea"
+        },
+        {
+          "name": "pagina",
+          "label": "Dirección de la página de Mapas",
+          "type": "text",
+          "dataType": "string",
+          "defaultValue": "/mapas"
+        }
+      ]
+    }
+  ]
+}

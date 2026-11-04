@@ -1,0 +1,23 @@
+{
+  "fieldSets": [
+    {
+      "label": "Datos",
+      "fields": [
+        {
+          "name": "categorias",
+          "label": "Categorías de la agenda (números separados por comas)",
+          "type": "text",
+          "dataType": "string",
+          "defaultValue": "806,892,906,1901"
+        },
+        {
+          "name": "maximo",
+          "label": "Cuántas actividades mostrar",
+          "type": "text",
+          "dataType": "string",
+          "defaultValue": "10"
+        }
+      ]
+    }
+  ]
+}

@@ -200,12 +200,12 @@ th { color: var(--ink2); font-size: .88rem; }
   <section aria-labelledby="t-piezas">
     <h2 id="t-piezas">Piezas</h2>
     <div class="card tabla"><table><thead><tr><th>Lista para usar</th><th>Para qué sirve</th></tr></thead><tbody id="listas"></tbody></table></div>
-    <div class="card tabla" style="margin-top:12px"><table><thead><tr><th>Por hacer</th><th>De dónde sale</th><th>La necesitan</th></tr></thead><tbody id="faltan"></tbody></table></div>
   </section>
 
   <section class="card aviso" aria-labelledby="t-antes">
     <h2 id="t-antes" style="margin:0">Antes de arrancar las colecciones</h2>
     <ul>
+      <li><b>Archivos nuevos:</b> sube a Documentos y Medios <code>tarjetas-campuslab</code> y <code>mapa-campus</code>, y agrega a <code>tarjetas-campuslab</code> las tarjetas de cada página.</li>
       <li><b>Cómo se guarda cada especie.</b> Hay que decidir entre Objetos y Contenidos Web con un piloto de tres especies. De eso dependen las colecciones y las tres plantillas que se repiten.</li>
       <li><b>La dirección <code>/aves</code> ya está ocupada:</b> hoy redirige a <code>/cl_aves_iteso</code>. Hay que quitar esa redirección antes de crear la página nueva.</li>
       <li><b>Créditos:</b> el catálogo no se regenera hasta aplicar autor y título de las fotos del concurso. Nunca se publica la versión con crédito impreso.</li>
@@ -229,23 +229,23 @@ th { color: var(--ink2); font-size: .88rem; }
     "Galería": "Fotos con título y autor desde un CSV",
     "Preguntas": "Preguntas frecuentes",
     "Mapa 3D": "Maqueta de los territorios",
-    "Árbol QR": "Árbol flotante que se vuelve el QR de la página"
+    "Árbol QR": "Árbol flotante que se vuelve el QR de la página",
+    "Galería de tarjetas": "Fotos grandes de lado a lado, desde un CSV",
+    "Carrusel de tarjetas": "Tarjetas que se deslizan, desde un CSV",
+    "Agenda": "Actividades del servicio de eventos del ITESO",
+    "Destacado con contacto": "Llamado corto con foto",
+    "Rejilla de tarjetas": "Tarjetas en columnas, desde un CSV",
+    "Mosaico de especies": "Colección con buscador y paspartú",
+    "Mapa 2D por placa": "Buscar un árbol por su placa",
+    "Mapa de ArcGIS": "Mapa oficial del inventario",
+    "Foto por partes": "Foto grande de la especie",
+    "Anillos del tronco": "Partes fotografiadas de la especie",
+    "Datos de la especie": "Nombre, origen y rasgos",
+    "Floración por mes": "Meses con flor, en vivo desde iNaturalist",
+    "Mapa chico": "Dónde está la especie",
+    "Aviso de página mudada": "Avisa y lleva a la página nueva"
   },
-  "faltan": {
-    "Galería de tarjetas": "Portada actual (GALERIA_1_CL y GALERIA_2_CL)",
-    "Carrusel de tarjetas": "Portada actual (BC4_CARRUSEL_TARJETAS)",
-    "Agenda": "Portada actual (CL_AGENDA_BC6), lee el servicio de eventos del ITESO",
-    "Destacado con contacto": "Portada actual (CL__DESTACADO y CL_CONTACTO)",
-    "Rejilla de tarjetas": "Nueva, sobre la Estructura Tarjeta",
-    "Mosaico de especies": "Prototipo de plantillas",
-    "Mapa 2D por placa": "Prototipo de plantillas",
-    "Mapa de ArcGIS": "El mapa incrustado de /arboles_casa",
-    "Foto por partes": "Prototipo de plantillas y de componentes",
-    "Anillos del tronco": "Prototipo de plantillas",
-    "Datos de la especie": "Prototipo de plantillas",
-    "Floración por mes": "Prototipo de plantillas",
-    "Mapa chico": "Prototipo de plantillas"
-  },
+  "faltan": {},
   "recetas": [
     {"t": "Portada", "url": "/", "tipo": "Plantilla de página Portada", "viene": "Las tarjetas actuales pasan a Contenidos Web Tarjeta. Se agrega una tarjeta al Huerto.",
      "piezas": [["Galería de tarjetas", "las de GALERIA_1_CL"], ["Carrusel de tarjetas", "las de BC4_CARRUSEL_TARJETAS"], ["Galería de tarjetas", "las de GALERIA_2_CL"], ["Agenda", "sigue leyendo los eventos del ITESO"], ["Destacado con contacto", "contacto y destacado actuales"]],
@@ -283,7 +283,7 @@ th { color: var(--ink2); font-size: .88rem; }
     {"t": "Avistamientos y recorridos", "url": "/avistamientos", "tipo": "Página informativa", "viene": "Texto de la ficha 1775611.", "piezas": [["Sección", "una por cada bloque"]]},
     {"t": "Ficha de especie", "url": "/w/<especie>", "tipo": "Plantilla de visualización, una sola para todas", "viene": "Reemplaza 309 fichas y da ficha propia a las aves.", "espera": "pilot",
      "piezas": [["Foto por partes", ""], ["Anillos del tronco", "árboles y palmas"], ["Datos de la especie", ""], ["Mapa chico", "dónde está"], ["Floración por mes", ""]],
-     "ojo": "Agregar una especie será llenar un formulario, sin armar la página."},
+     "ojo": "Foto por partes y Anillos pueden ir juntos en una Cuadrícula de dos columnas. Agregar una especie será llenar un formulario, sin armar la página."},
     {"t": "Ficha de jardín", "url": "/w/<jardín>", "tipo": "Plantilla de visualización", "viene": "Arboretum Oriente (22626706, 22626853), Sur (22691141, 22691122) y Suculentas (2945336, 2945262).", "espera": "pilot",
      "piezas": [["Sección", "historia e información"], ["Mosaico de especies", "las del jardín"], ["Mapa chico", ""]]},
     {"t": "Edición del concurso", "url": "/w/naturalista-<año>", "tipo": "Plantilla de visualización", "viene": "Galerías de 2023 y 2025.", "espera": "pilot",
@@ -298,7 +298,7 @@ th { color: var(--ink2); font-size: .88rem; }
   "use strict";
   var D = JSON.parse(document.getElementById("datos").textContent);
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var ETQ = { ya: "Se puede armar ya", falta: "Faltan piezas", pub: "Ya publicada", no: "No se arma por ahora" };
+  var ETQ = { ya: "Se puede armar ya", falta: "Falta decidir cómo se guardan las especies", pub: "Ya publicada", no: "No se arma por ahora" };
   D.recetas.forEach(function (r) {
     r.faltan = r.piezas.filter(function (p) { return !D.listas[p[0]]; }).map(function (p) { return p[0]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
     r.e = r.estado || (r.faltan.length || r.espera ? "falta" : "ya");
@@ -325,10 +325,6 @@ th { color: var(--ink2); font-size: .88rem; }
     cont.querySelectorAll("details").forEach(function (d) { d.hidden = !!b.dataset.f && d.dataset.e !== b.dataset.f; });
   });
   document.getElementById("listas").innerHTML = Object.keys(D.listas).map(function (k) { return "<tr><td>" + esc(k) + "</td><td>" + esc(D.listas[k]) + "</td></tr>"; }).join("");
-  document.getElementById("faltan").innerHTML = Object.keys(D.faltan).map(function (k) {
-    var usa = D.recetas.filter(function (r) { return r.piezas.some(function (p) { return p[0] === k; }); }).map(function (r) { return r.t; });
-    return "<tr><td>" + esc(k) + "</td><td>" + esc(D.faltan[k]) + "</td><td>" + esc(usa.join(", ")) + "</td></tr>";
-  }).join("");
   var b = document.getElementById("modo"), de = document.documentElement;
   var oscuro = function () { return de.dataset.theme ? de.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
   var pinta = function () { b.textContent = oscuro() ? "Modo claro" : "Modo oscuro"; };

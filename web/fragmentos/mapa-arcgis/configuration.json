@@ -1,0 +1,16 @@
+{
+  "fieldSets": [
+    {
+      "label": "Datos",
+      "fields": [
+        {
+          "name": "url",
+          "label": "Dirección del mapa de ArcGIS",
+          "type": "text",
+          "dataType": "string",
+          "defaultValue": "https://universidaditeso.maps.arcgis.com/apps/Embed/index.html?webmap=4429b80203d6432b8ccb7cfc022d043e&extent=-103.4207,20.6035,-103.4089,20.6105&zoom=true&previewImage=false&scale=true&legend=true&disable_scroll=true&theme=light"
+        }
+      ]
+    }
+  ]
+}

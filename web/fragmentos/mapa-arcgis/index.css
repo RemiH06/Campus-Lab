@@ -1,0 +1,4 @@
+/* Mapa de ArcGIS: el mismo mapa incrustado de hoy; solo carga cuando alguien llega a él */
+.cl-ar { background: var(--cl-bg); }
+.cl-ar-m { display: block; width: 100%; height: clamp(420px, 72vh, 900px); margin-top: 20px; border: 1px solid var(--cl-line); border-radius: var(--cl-r); background: var(--cl-sf); }
+.cl-ar-b { margin-top: 12px; }

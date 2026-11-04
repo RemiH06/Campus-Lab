@@ -1,0 +1,9 @@
+/* Foto por partes: la foto grande de la especie y un botón por parte. Se entiende con Anillos: elegir en uno mueve al otro */
+.cl-fp { background: var(--cl-bg); }
+.cl-fp .cl-envoltura { display: grid; gap: 10px; padding-block: 20px; }
+.cl-fp-f { display: grid; gap: 8px; container-type: inline-size; }
+.cl-fp-m { position: relative; height: min(66cqi, 72vh); border-radius: var(--cl-r); overflow: hidden; background: var(--cl-wash); }
+.cl-fp-m img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cl-fp-v { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 6px; padding: 20px; color: var(--cl-ink2); }
+.cl-fp figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: var(--cl-ink2); font-size: .92rem; }
+.cl-tabs { display: flex; flex-wrap: wrap; gap: 8px; }

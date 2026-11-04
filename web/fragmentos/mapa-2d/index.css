@@ -1,0 +1,30 @@
+.cl-m2 { background: var(--cl-bg); }
+.cl-m2-v { margin-top: 20px; }
+.cl-m2-c { color: var(--cl-ink2); }
+.cl-f .cl-card { background: var(--cl-sf); border: 1px solid var(--cl-line); border-radius: var(--cl-r); }
+.cl-f .cl-muted { color: var(--cl-ink2); }
+.cl-f .cl-placa { display: inline-flex; align-items: baseline; gap: 6px; font-family: var(--cl-font-b); font-variant-numeric: tabular-nums; padding: 4px 10px; border: 1.5px solid var(--cl-ink2); border-radius: 4px; }
+.cl-f .cl-placa small { font-family: var(--cl-font); color: var(--cl-ink2); }
+.cl-field { width: 100%; min-height: 44px; padding: 0 14px; border-radius: var(--cl-r); border: 1.5px solid var(--cl-ink2); background: var(--cl-sf); color: var(--cl-ink); }
+.cl-field::placeholder { color: var(--cl-ink2); opacity: 1; }
+.cl-lugar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 18px; align-items: start; }
+.cl-mapa { --cl-leaf: var(--f2); position: relative; border-radius: var(--cl-r); overflow: hidden; background: var(--cl-sf); border: 1px solid var(--cl-line); touch-action: manipulation; }
+.cl-mapa svg { display: block; width: 100%; height: auto; aspect-ratio: var(--ar, 16 / 10); }
+.cl-mapa .cl-bld { fill: color-mix(in srgb, var(--cl-line) 80%, var(--cl-sf)); stroke: none; }
+.cl-mapa .cl-cam { fill: none; stroke: var(--cl-line); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.cl-mapa .cl-pt { fill: color-mix(in srgb, var(--cl-leaf) 55%, var(--cl-sf)); }
+.cl-mapa.cl-foco .cl-pt { fill: color-mix(in srgb, var(--cl-ink2) 30%, var(--cl-sf)); }
+.cl-mapa .cl-pt.cl-hi { fill: var(--cl-fill); }
+.cl-mapa .cl-yo { fill: none; stroke: var(--cl-ink); stroke-width: 2; }
+.cl-mapa-zoom { position: absolute; right: 8px; top: 8px; display: grid; gap: 6px; }
+.cl-f .cl-mapa-zoom .cl-btn { min-height: 32px; padding: 0 12px; font-size: calc(.88 * var(--cl-u)); }
+.cl-lugar-side { display: grid; gap: 12px; }
+.cl-lugar-side .cl-card { padding: 14px; display: grid; gap: 10px; }
+.cl-leyenda-mapa { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: calc(.88 * var(--cl-u)); color: var(--cl-ink2); }
+.cl-leyenda-mapa span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+.cl-ficha-placa { display: grid; gap: 6px; justify-items: start; }
+.cl-ficha-placa h3 { font-size: calc(1.3 * var(--cl-u)); }
+.cl-tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+
+@media (max-width: 860px) { .cl-lugar { grid-template-columns: 1fr; } }

@@ -1,0 +1,9 @@
+/* Datos de la especie: nombre, nombre científico, enlace a iNaturalist y sus rasgos */
+.cl-de2 { background: var(--cl-bg); }
+.cl-de2 .cl-envoltura { padding-block: 24px; }
+.cl-de2-c { display: grid; gap: 6px; }
+.cl-f .cl-de2-c h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.3rem); }
+.cl-de2-s { font-size: clamp(1.1rem, 1rem + .6vw, 1.4rem); color: var(--cl-ink2); }
+.cl-de2-c a.cl-de2-i { color: var(--cl-acc); text-underline-offset: 3px; justify-self: start; }
+.cl-f .cl-de2-d { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; margin-top: 14px; padding: 16px; max-width: 80ch; background: var(--cl-sf); border: 1px solid var(--cl-line); border-radius: var(--cl-r); }
+.cl-de2-d dt { color: var(--cl-ink2); }

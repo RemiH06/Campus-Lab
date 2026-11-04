@@ -3,7 +3,7 @@
    Marco) y de noche se oscurece con el modo oscuro; en lluvias es un tabachín con hojas bajo la lluvia. Al tocarlo se
    abre; al tocar el árbol la cámara sube y la copa se vuelve el centro del QR de esta página, listo para escanear o
    descargar. Motor tomado del componente 15 de web/fuentes/prototipos/componentes_plantilla.html (si se mejora uno,
-   pasar el cambio al otro). Idea de ICQR (Louis Raillé); el código es propio. */
+   pasar el cambio al otro). Concepto inspirado en ICQR Magic Tree, de Logotyper (tree.icqr.com); el código es propio. */
 (function () {
   var el = fragmentElement.querySelector(".cl-aqr");
   if (!el || el.dataset.listo) return;

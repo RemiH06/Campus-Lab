@@ -1,0 +1,22 @@
+{
+  "titulo": "Árboles",
+  "descripcion": "Receta de la colección de árboles; las demás colecciones son iguales cambiando la colección en Configuración.",
+  "json": {
+    "/documents/d/campuslab/arboles-2": "catalogo/salida/liferay_subir/arboles/arboles.json",
+    "/documents/d/campuslab/mapa-campus": "catalogo/salida/liferay_subir/arboles/mapa-campus.json"
+  },
+  "fragmentos": [
+    {
+      "fragmento": "marco"
+    },
+    {
+      "fragmento": "mosaico-especies",
+      "configuracion": {
+        "grupo": "Árboles"
+      }
+    },
+    {
+      "fragmento": "aviso-mudada"
+    }
+  ]
+}
