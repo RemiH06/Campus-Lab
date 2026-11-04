@@ -12,9 +12,15 @@
 .cl-tg-f[hidden] { display: none; }
 .cl-tg-a { left: clamp(8px, 1.6vw, 24px); }
 .cl-tg-s { right: clamp(8px, 1.6vw, 24px); }
+.cl-f .cl-tg-pausa { position: absolute; right: clamp(8px, 1.6vw, 24px); bottom: 8px; z-index: 3; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: rgba(8, 20, 28, .5); color: #f4f7f6; cursor: pointer; transition: background 200ms linear; }
+.cl-tg-pausa[hidden] { display: none; }
+.cl-tg-pausa .cl-tg-i-r, .cl-tg-pausa[data-pausada="true"] .cl-tg-i-p { display: none; }
+.cl-tg-pausa[data-pausada="true"] .cl-tg-i-r { display: block; }
 .cl-tg-puntos { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 2; display: flex; justify-content: center; gap: 4px; }
 .cl-f .cl-tg-puntos button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
 .cl-tg-puntos button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: rgba(244, 247, 246, .55); box-shadow: 0 0 2px rgba(8, 20, 28, .6); transition: background 200ms linear, transform 200ms linear; }
 .cl-tg-puntos button[aria-current="true"]::before { background: #f4f7f6; transform: scale(1.25); }
-@media (hover: hover) and (pointer: fine) { .cl-f .cl-tg-f:hover { background: rgba(8, 20, 28, .78); } }
+@media (hover: hover) and (pointer: fine) { .cl-f .cl-tg-f:hover, .cl-f .cl-tg-pausa:hover { background: rgba(8, 20, 28, .78); } }
+.cl-f .cl-tg-pausa:focus-visible, .cl-f .cl-tg-f:focus-visible { outline: 2px solid #f4f7f6; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .cl-tg-fila { transition: none; } }
 @media (max-width: 760px) { .cl-f .cl-tg-f { width: 40px; height: 40px; } .cl-tg-t { height: 62vw; min-height: 280px; } }

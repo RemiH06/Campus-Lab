@@ -34,11 +34,21 @@
     if (window.clCSV) va(); else document.addEventListener("cl-base", va, { once: true });
   };
 
-  var vista = sec.querySelector(".cl-tg-v"), fila = sec.querySelector(".cl-tg-fila"), puntos = sec.querySelector(".cl-tg-puntos"), flechas = sec.querySelectorAll(".cl-tg-f"), n = 0, cur = 0;
+  var vista = sec.querySelector(".cl-tg-v"), fila = sec.querySelector(".cl-tg-fila"), puntos = sec.querySelector(".cl-tg-puntos"), flechas = sec.querySelectorAll(".cl-tg-f"), pausa = sec.querySelector(".cl-tg-pausa"), n = 0, cur = 0;
+  /* avance solo: se detiene con Pausar, con el mouse encima, con foco de teclado, fuera de pantalla, en pestaña oculta y en el editor de Liferay.
+     Quien pide menos movimiento en su sistema no lo tiene */
+  var seg = parseFloat(sec.dataset.segundos); if (isNaN(seg)) seg = 5;
+  if ((typeof layoutMode !== "undefined" && layoutMode === "edit") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) seg = 0;
+  var reloj = null, pausada = false, encima = false, foco = false, enPantalla = true;
+  var programa = function () {
+    clearTimeout(reloj);
+    if (seg > 0 && n > 1 && !pausada && !encima && !foco && enPantalla && !document.hidden) reloj = setTimeout(function () { ve(cur + 1); }, seg * 1000);
+  };
   var ve = function (i) {
     cur = (i + n) % n; fila.style.setProperty("--i", cur);
     [].forEach.call(fila.children, function (t, k) { t.tabIndex = k === cur ? 0 : -1; t.setAttribute("aria-hidden", String(k !== cur)); });
     [].forEach.call(puntos.children, function (b, k) { b.setAttribute("aria-current", String(k === cur)); });
+    programa();
   };
   leer(function (L) {
     n = L.length;
@@ -48,13 +58,26 @@
     if (n > 1) {
       puntos.innerHTML = L.map(function (r, i) { return '<button type="button" data-i="' + i + '" aria-label="' + esc(r.titulo) + '" title="' + esc(r.titulo) + '"></button>'; }).join("");
       [].forEach.call(flechas, function (b) { b.hidden = false; });
+      pausa.hidden = !(seg > 0);
     }
     if (n) ve(0);
   });
   vista.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-d]"), p = ev.target.closest("[data-i]");
-    if (b) ve(cur + +b.dataset.d); else if (p) ve(+p.dataset.i);
+    if (ev.target.closest(".cl-tg-pausa")) {
+      pausada = !pausada;
+      pausa.dataset.pausada = String(pausada);
+      pausa.setAttribute("aria-label", pausada ? "Reanudar el avance" : "Pausar el avance");
+      pausa.title = pausada ? "Reanudar" : "Pausar";
+      programa();
+    } else if (b) ve(cur + +b.dataset.d); else if (p) ve(+p.dataset.i);
   });
+  vista.addEventListener("pointerenter", function (ev) { if (ev.pointerType === "mouse") { encima = true; programa(); } });
+  vista.addEventListener("pointerleave", function (ev) { if (ev.pointerType === "mouse") { encima = false; programa(); } });
+  vista.addEventListener("focusin", function (ev) { foco = ev.target.matches(":focus-visible"); programa(); });
+  vista.addEventListener("focusout", function () { foco = false; programa(); });
+  document.addEventListener("visibilitychange", programa);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { enPantalla = e[e.length - 1].isIntersecting; programa(); }, { threshold: 0.3 }).observe(vista);
   vista.addEventListener("keydown", function (ev) {
     if (n > 1 && (ev.key === "ArrowRight" || ev.key === "ArrowLeft")) { ev.preventDefault(); ve(cur + (ev.key === "ArrowRight" ? 1 : -1)); }
   });

@@ -16,6 +16,13 @@
           "type": "text",
           "dataType": "string",
           "defaultValue": "Portada arriba"
+        },
+        {
+          "name": "segundos",
+          "label": "Segundos entre imágenes (0 para que no avance sola)",
+          "type": "text",
+          "dataType": "string",
+          "defaultValue": "5"
         }
       ]
     }

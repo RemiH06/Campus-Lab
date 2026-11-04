@@ -1,8 +1,9 @@
-<section class="cl-f cl-tg" data-csv="${configuration.csv}" data-grupo="${configuration.grupo}">
+<section class="cl-f cl-tg" data-csv="${configuration.csv}" data-grupo="${configuration.grupo}" data-segundos="${configuration.segundos}">
   <div class="cl-tg-v" role="group" aria-roledescription="galería" aria-label="Galería de Campus Lab" tabindex="0">
     <div class="cl-tg-fila"></div>
     <button class="cl-tg-f cl-tg-a" type="button" data-d="-1" aria-label="Imagen anterior" title="Anterior" hidden><svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="cl-tg-f cl-tg-s" type="button" data-d="1" aria-label="Imagen siguiente" title="Siguiente" hidden><svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="cl-tg-pausa" type="button" data-pausada="false" aria-label="Pausar el avance" title="Pausar" hidden><svg class="cl-tg-i-p" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><svg class="cl-tg-i-r" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
     <div class="cl-tg-puntos" role="group" aria-label="Elegir imagen"></div>
   </div>
   <p class="cl-aviso-editor" hidden></p>

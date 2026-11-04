@@ -1,6 +1,6 @@
 # Fragmento "Galería de tarjetas"
 
-Una imagen a todo el ancho con su título, flechas a los lados y puntos para la posición. También se mueve con el dedo y con las flechas del teclado. Con una sola tarjeta no muestra controles. Usa fotos de unos 2880 px con proporción 2.45:1 (la de los banners: así caben sus créditos impresos hasta 1960 px de pantalla): el nombre del archivo en la columna Foto se pide tal cual.
+Una imagen a todo el ancho con su título, flechas a los lados y puntos para la posición. También se mueve con el dedo y con las flechas del teclado. Con una sola tarjeta no muestra controles. Avanza sola cada 5 segundos (Configuración > "Segundos entre imágenes"; 0 la deja fija). Se detiene con el botón Pausar, con el mouse encima, con foco de teclado, fuera de pantalla y en el editor; no avanza si el sistema pide menos movimiento. Usa fotos de unos 2880 px con proporción 2.45:1 (la de los banners: así caben sus créditos impresos hasta 1960 px de pantalla): el nombre del archivo en la columna Foto se pide tal cual.
 
 ## Las tarjetas
 
