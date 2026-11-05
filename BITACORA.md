@@ -91,3 +91,33 @@ Se construyó la herramienta de partes del árbol (8047) y se clasificaron las 1
 **Compromisos para la siguiente semana**
 
 Pegar en Liferay las versiones nuevas del Marco y de los prototipos y revisarlas con sesión iniciada. Armar la Master Page con el Marco arriba y empezar a rehacer las páginas con fragmentos chicos y zonas editables sin código. Revisar con Maya las plantas del nivel 2 de Naturalista. Llevar a Juan Gabriel los puntos nuevos (Jardín Contemplativo, Prepa, estacionamiento nuevo) para que identifique las especies.
+
+## Semana 10
+
+**Tareas y aprendizajes**
+
+Se reorganizó el repositorio en catálogo y web, con rutas centralizadas. Se hizo el fragmento Sección con zonas editables, el mapa 3D de los territorios del ITESO y el mapa del sitio tras el rework. Se publicó la landing de Naturalista (9 fragmentos y 3 CSV editables) y se eligieron 10 fotos para promoción. Se reemplazó una imagen reclamada por COPYTRACK en la página del CPC. Aprendizaje: cambiar un fragmento no actualiza las páginas que ya lo usan, hay que volver a colocarlo o propagarlo.
+
+**Compromisos para la siguiente semana**
+
+Retomar el inventario de árboles, que es lo más atrasado, y preparar las hojas de campo. Cerrar el plan de reestructura de SharePoint y mostrárselo a Maya. Compartir la landing con Mayra y completarla con las fotos y resultados que faltan. Decidir con un piloto cómo se editará cada especie en Liferay. Dar seguimiento a las respuestas de especialistas.
+
+## Semana 11
+
+**Tareas y aprendizajes**
+
+Maya aprobó la nueva estructura de SharePoint y se aplicó: 1,699 archivos en 11 carpetas con historial intacto, 10,482 apartados en una carpeta por depurar y un mapa con reglas de uso. Las hojas de campo quedaron en Pixilate, con uso sin señal. Las 1,353 fotos únicas de Luis Ponciano ya estaban casi todas en el volumen sin autor: 1,792 recuperaron su crédito y se terminó de etiquetar parte y fotos destacadas. Aprendizaje: OneDrive no baja archivos con rutas de 260 caracteres o más.
+
+**Compromisos para la siguiente semana**
+
+Hacer la primera salida del recorrido del inventario. Revisar los archivos marcados para borrar en SharePoint y planear la fase de imágenes contra el volumen. Confirmar las 45 fotos nuevas de Luis Ponciano. Dar seguimiento a las respuestas de especialistas. Preparar los fragmentos del rework para la reunión de aprobación del equipo.
+
+## Semana 12
+
+**Tareas y aprendizajes**
+
+Primera salida del recorrido (Arboretum II): 18 placas y 74 fotos, 37 ya confirmadas. Se registraron autor y título de 699 fotos del concurso, regla pedida por Maya. El plan de imágenes de SharePoint halló 6,580 de 8,975 ya en el volumen. Se hicieron 14 fragmentos del rework, una portada de prueba, el recetario de 22 páginas y los textos de 8 secciones. El Itesodex cruza en vivo con iNaturalist. Aprendizaje: una versión con crédito no es duplicado de su original.
+
+**Compromisos para la siguiente semana**
+
+Armar las páginas con texto listo (Qué es Campus Lab, Agua, Avistamientos, Biodiversidad, Experiencias y Mapas). Subir las fotos del carrusel y el CSV de tarjetas, y agregar capturas del editor al recetario. Seguir el recorrido del inventario. Revisar los archivos por borrar en SharePoint y aplicar la fase de imágenes desde la red del ITESO. Pasar a revisión el borrador del Huerto.
