@@ -5,10 +5,11 @@
   if (!sec) return;
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var enEditor = !!fragmentElement.closest(".page-editor");
-  var urlDatos = (sec.dataset.datos || "").trim() || "/documents/d/campuslab/arboles-2";
-  var PARTES = ["fruto", "flor", "hoja", "tronco", "arbol_completo"]; /* de la médula hacia la corteza */
-  var NOM = { arbol_completo: "Árbol completo", tronco: "Tronco", hoja: "Hoja", flor: "Flor", fruto: "Fruto" };
-  var foto = function (nombre, tam) { return "/documents/d/campuslab/" + encodeURIComponent(nombre) + (tam === "chica" ? "?imageThumbnail=1" : tam === "grande" ? "?imagePreview=1" : ""); };
+  var urlDatos = (sec.dataset.datos || "").trim() || "/documents/d/campuslab/especies";
+  var PARTES = ["general", "fruto", "flor", "hoja", "tronco", "arbol_completo"]; /* de la médula hacia la corteza */
+  var NOM = { general: "Foto", arbol_completo: "Árbol completo", tronco: "Tronco", hoja: "Hoja", flor: "Flor", fruto: "Fruto" };
+  /* un nombre de archivo o, en aves y orquídeas ya publicadas, su ruta larga */
+  var foto = function (nombre, tam) { return (nombre.charAt(0) === "/" ? encodeURI(nombre) : "/documents/d/campuslab/" + encodeURIComponent(nombre)) + (tam === "chica" ? "?imageThumbnail=1" : tam === "grande" ? "?imagePreview=1" : ""); };
   var inat = function (e) { return "https://www.inaturalist.org/taxa/" + (e.inat || "search?q=" + encodeURIComponent(e.sci)); };
   /* la especie de esta página: ?id= hoy, /w/<especie> cuando exista la plantilla; en el editor, la de muestra */
   var especie = function (D) {
@@ -98,6 +99,43 @@
     };
     el.addEventListener("mouseover", marca); el.addEventListener("focusin", marca); el.addEventListener("mouseleave", marca); el.addEventListener("focusout", marca);
   }
+  /* Cantos de aves: cada uno suena por su cuenta y en bucle, con su volumen; "Detener cantos" los apaga todos */
+  var sonando = {};
+  var parar = sec.querySelector(".cl-cantos-parar");
+  var cuentaCantos = function () {
+    var n = Object.keys(sonando).length;
+    parar.hidden = !n; parar.textContent = "Detener cantos (" + n + ")";
+  };
+  var marca = function (id, on) {
+    [].forEach.call(sec.querySelectorAll('.cl-canto-c[data-id="' + id + '"]'), function (c) {
+      c.querySelector(".cl-canto").setAttribute("aria-pressed", String(on));
+      c.querySelector(".cl-canto-p").hidden = !on;
+      if (on && sonando[id]) c.querySelector("input").value = sonando[id].volume;
+    });
+  };
+  var tocaCanto = function (b) {
+    var c = b.closest(".cl-canto-c"), id = c.dataset.id, a = sonando[id];
+    if (a) { a.pause(); delete sonando[id]; marca(id, false); cuentaCantos(); return; }
+    a = new Audio(encodeURI(b.dataset.canto)); a.loop = true; a.volume = 0.8;
+    sonando[id] = a; marca(id, true); cuentaCantos();
+    a.play().catch(function () { delete sonando[id]; marca(id, false); cuentaCantos(); });
+  };
+  parar.onclick = function () { Object.keys(sonando).forEach(function (id) { sonando[id].pause(); delete sonando[id]; marca(id, false); }); cuentaCantos(); };
+  var botonCanto = function (e, estilo) {
+    if (!e.canto) return "";
+    var on = !!sonando[e.id];
+    return '<span class="cl-canto-c" data-id="' + esc(e.id) + '"' + (estilo ? ' style="' + estilo + '"' : "") + '>' +
+      '<button class="cl-canto" type="button" data-canto="' + esc(e.canto.f) + '" aria-pressed="' + on + '" aria-label="Escuchar el canto de ' + esc(e.com) + '" title="Escuchar el canto">' +
+      '<svg class="cl-canto-i" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z" fill="currentColor"/></svg>' +
+      '<span class="cl-canto-b" aria-hidden="true"><i></i><i></i><i></i></span></button>' +
+      '<span class="cl-canto-p"' + (on ? "" : " hidden") + '><input type="range" min="0" max="1" step="0.05" value="' + (on ? sonando[e.id].volume : 0.8) + '" aria-label="Volumen del canto de ' + esc(e.com) + '"></span></span>';
+  };
+  sec.addEventListener("click", function (ev) { var b = ev.target.closest("[data-canto]"); if (b) { ev.preventDefault(); tocaCanto(b); } });
+  sec.addEventListener("input", function (ev) {
+    if (!ev.target.matches(".cl-canto-p input")) return;
+    var a = sonando[ev.target.closest(".cl-canto-c").dataset.id];
+    if (a) a.volume = +ev.target.value;
+  });
   var HUECO = 12; /* px entre fotos (Maya, 21-oct: que la vista respire) */
   var mosaico = {
     mount: function (el, items, cfg) {
@@ -124,8 +162,10 @@
         return cells.map(function (c, i) {
           var p = e.partes[i] || e.partes[0], area = (b.y + c[1] + 1) + "/" + (b.x + c[0] + 1) + (b.sh.length === 4 && e.partes.length === 1 ? "/span 2/span 2" : "");
           var first = i === 0, x = b.x + c[0], y = b.y + c[1], cub = /span/.test(area) ? [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]] : [[x, y]];
+          var f = e.fotos[p].f, tam = Math.round(lado * (cub.length === 4 ? 2 : 1));
           return '<a class="cl-mos-c' + (first ? " cl-lbl" : "") + '" href="' + href + '" data-id="' + esc(e.id) + '" data-nombre="' + (first ? nombre : "") + '" style="grid-area:' + area + ";" + margenes(b, cub) + '"' +
-            (first ? ' aria-label="' + nombre + ", " + e.partes.length + ' de 5 partes"' : ' tabindex="-1" aria-hidden="true"') + '><img loading="lazy" src="' + esc(foto(e.fotos[p].f, "chica")) + '" alt=""></a>';
+            (first ? ' aria-label="' + nombre + (e.fotos.general ? "" : ", " + e.partes.length + " de 5 partes") + '"' : ' tabindex="-1" aria-hidden="true"') + '><img loading="lazy" src="' + esc(foto(f, "chica")) + '" srcset="' + esc(foto(f, "chica") + " 300w, " + foto(f, "grande") + " 1000w") + '" sizes="' + tam + 'px" alt=""></a>' +
+            (first ? botonCanto(e, "grid-area:" + area) : "");
         }).join("");
       }).join("");
     }
@@ -133,23 +173,178 @@
 
 
   var el = sec.querySelector(".cl-mosaico"), input = sec.querySelector("input"), tabs = sec.querySelector(".cl-tabs"), tools = sec.querySelector(".cl-col-tools"), S = { q: "", filtro: "todas" }, t;
-  var cfg = { ficha: (sec.dataset.ficha || "").trim() || "especie" }, grupo = (sec.dataset.grupo || "").trim();
+  var cfg = { ficha: (sec.dataset.ficha || "").trim() || "especie" }, grupo = (sec.dataset.grupo || "").trim(), jardin = (sec.dataset.jardin || "").trim();
+  var conPartes = !grupo || grupo === "Árboles" || grupo === "Palmas", NPARTES = 5;
   conDatos(function (D) {
-    var E = D.especies.filter(function (e) { return !grupo || !e.grupo || e.grupo === grupo; });
+    var E = D.especies.filter(function (e) { return (!grupo || !e.grupo || e.grupo === grupo) && (!jardin || e.jar[jardin]); });
     E.forEach(function (e) { e.partes = PARTES.filter(function (p) { return e.fotos[p]; }); });
-    var con = E.filter(function (e) { return e.partes.length; }).length, partes = E.reduce(function (s, e) { return s + e.partes.length; }, 0), tot = E.length * PARTES.length;
-    sec.querySelector(".cl-progreso").innerHTML = "<p><b>" + E.length + "</b> especies · <b>" + con + "</b> con foto · <b>" + partes + "</b> de " + tot + ' partes</p><div class="cl-barra-p" aria-hidden="true"><i style="width:' + (100 * partes / tot).toFixed(1) + '%"></i></div>';
-    tabs.innerHTML = [["todas", "Todas"], ["con", "Con foto"], ["faltan", "Les faltan partes"], ["sin", "Sin foto"]].map(function (f) { return '<button class="cl-btn" type="button" data-filtro="' + f[0] + '" aria-pressed="' + (f[0] === S.filtro) + '">' + f[1] + "</button>"; }).join("");
+    var con = E.filter(function (e) { return e.partes.length; }).length, partes = E.reduce(function (s, e) { return s + e.partes.length; }, 0), tot = E.length * NPARTES;
+    sec.querySelector(".cl-progreso").innerHTML = "<p><b>" + E.length + "</b> especies · <b>" + con + "</b> con foto" + (conPartes ? " · <b>" + partes + "</b> de " + tot + " partes" : "") + '</p><div class="cl-barra-p" aria-hidden="true"><i style="width:' + (100 * (conPartes ? partes / (tot || 1) : con / (E.length || 1))).toFixed(1) + '%"></i></div>';
+    tabs.innerHTML = [["todas", "Todas"], ["con", "Con foto"]].concat(conPartes ? [["faltan", "Les faltan partes"]] : [], [["sin", "Sin foto"]]).map(function (f) { return '<button class="cl-btn" type="button" data-filtro="' + f[0] + '" aria-pressed="' + (f[0] === S.filtro) + '">' + f[1] + "</button>"; }).join("");
     tools.hidden = false;
     var lista = function () {
       var q = norm(S.q.trim());
       return E.filter(function (e) {
         var k = e.partes.length;
-        if (S.filtro === "con" && !k) return false; if (S.filtro === "sin" && k) return false; if (S.filtro === "faltan" && (k === 0 || k === PARTES.length)) return false;
+        if (S.filtro === "con" && !k) return false; if (S.filtro === "sin" && k) return false; if (S.filtro === "faltan" && (k === 0 || k === NPARTES)) return false;
         return !q || [e.sci, e.com, e.fam].concat(Object.keys(e.jar)).some(function (x) { return norm(x).indexOf(q) >= 0; });
       }).sort(function (a, b) { return b.n - a.n; });
     };
-    var pinta = function () { mosaico.mount(el, lista(), cfg); };
+    /* ═══ Vistas: mosaico (fotos), lista por letra (pocas a la vez) y tabla (sin fotos, con CSV) ═══ */
+    var cajaMos = sec.querySelector(".cl-mos-caja"), cajaLis = sec.querySelector(".cl-mo-lista"), cajaTab = sec.querySelector(".cl-mo-tabla");
+    var vistas = sec.querySelector(".cl-mo-vistas"), letras = sec.querySelector(".cl-mo-letras"), items = sec.querySelector(".cl-mo-items");
+    var guardada = ""; try { guardada = localStorage.getItem("cl-mo-vista") || ""; } catch (x) { /* sin almacenamiento: se usa la de Configuración */ }
+    S.vista = /^(mosaico|lista|tabla|arbol)$/.test(guardada) ? guardada : ((sec.dataset.vista || "").trim() || "mosaico");
+    S.letra = ""; S.orden = "sci"; S.dir = 1;
+    var ficha = function (e) { return conParam(cfg.ficha, "id", e.id); };
+    /* la Ñ se separa antes de quitar acentos, porque al normalizar se volvería N */
+    var inicial = function (s) { var c = String(s || "").trim().charAt(0).toUpperCase(); return c === "Ñ" ? c : norm(c).toUpperCase(); };
+    var ABC = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split("");
+    var pintaLista = function (L) {
+      var hay = {}; L.forEach(function (e) { hay[inicial(e.com)] = 1; hay[inicial(e.sci)] = 1; });
+      if (S.letra && !hay[S.letra]) S.letra = "";
+      var buscando = !!S.q.trim();
+      letras.innerHTML = ABC.map(function (x) { return '<button type="button" data-letra="' + x + '"' + (hay[x] ? "" : " disabled") + ' aria-pressed="' + (!buscando && x === S.letra) + '"' + (x === S.letra ? ' title="Quitar la letra"' : "") + ">" + x + "</button>"; }).join("");
+      /* con la letra entran las especies cuyo nombre común o científico empieza con ella; buscando, todas las que coinciden */
+      /* sin letra elegida se ven todas; con letra, las que empiezan con ella por nombre común o científico */
+      var M = buscando || !S.letra ? L : L.filter(function (e) { return inicial(e.com) === S.letra || inicial(e.sci) === S.letra; });
+      /* arriba va el nombre que empieza con la letra; si coinciden los dos, el común */
+      var porSci = function (e) { return !buscando && !!S.letra && inicial(e.com) !== S.letra; };
+      var clave = function (e) { return norm(porSci(e) ? e.sci : e.com); };
+      M = M.slice().sort(function (a, b) { return clave(a) < clave(b) ? -1 : clave(a) > clave(b) ? 1 : 0; });
+      items.innerHTML = M.length ? M.map(function (e) {
+        var p = e.partes[e.partes.length - 1], otro = e.com !== e.sci;
+        var nombres = porSci(e) ? "<b><i>" + esc(e.sci) + "</i></b>" + (otro ? "<span>" + esc(e.com) + "</span>" : "") : "<b>" + esc(e.com) + "</b>" + (otro ? "<i>" + esc(e.sci) + "</i>" : "");
+        return '<li><a href="' + esc(ficha(e)) + '">' + (p ? '<img loading="lazy" src="' + esc(foto(e.fotos[p].f, "chica")) + '" alt="">' : '<span class="cl-mo-sinf" aria-hidden="true">?</span>') +
+          "<span>" + nombres + (e.fam ? "<small>" + esc(e.fam) + "</small>" : "") + "</span></a>" + botonCanto(e) + "</li>";
+      }).join("") : '<li class="cl-mos-vacio">Ninguna especie coincide.</li>';
+    };
+    var COLS = [["sci", "Nombre científico"], ["com", "Nombre común"], ["fam", "Familia"]]
+      .concat(grupo ? [] : [["grupo", "Colección"]], conPartes ? [["n", "Ejemplares"]] : [], [["fotos", conPartes ? "Partes con foto" : "Foto"]]);
+    var valor = function (e, k) { return k === "fotos" ? e.partes.length : k === "n" ? (e.n || 0) : (e[k] || ""); };
+    var ordenar = function (L) {
+      return L.slice().sort(function (a, b) {
+        var x = valor(a, S.orden), y = valor(b, S.orden);
+        if (typeof x === "string") { x = norm(x); y = norm(y); }
+        return (x < y ? -1 : x > y ? 1 : 0) * S.dir || (norm(a.sci) < norm(b.sci) ? -1 : 1);
+      });
+    };
+    var pintaTabla = function (L) {
+      L = ordenar(L);
+      cajaTab.querySelector("thead").innerHTML = "<tr>" + COLS.map(function (c) {
+        var s = S.orden === c[0] ? (S.dir > 0 ? "ascending" : "descending") : "none";
+        return '<th scope="col" aria-sort="' + s + '"' + (c[0] === "n" || c[0] === "fotos" ? ' class="cl-num"' : "") + '><button type="button" data-orden="' + c[0] + '">' + c[1] + "</button></th>";
+      }).join("") + '<th scope="col"><span class="cl-sr">Ficha</span></th></tr>';
+      cajaTab.querySelector("tbody").innerHTML = L.map(function (e) {
+        return "<tr>" + COLS.map(function (c) {
+          var v = valor(e, c[0]);
+          if (c[0] === "sci") return '<th scope="row"><i>' + esc(v) + "</i></th>";
+          if (c[0] === "fotos") return '<td class="cl-num">' + (conPartes ? v + " de " + NPARTES : v ? "Sí" : "No") + "</td>";
+          if (c[0] === "n") return '<td class="cl-num">' + (v || "") + "</td>";
+          return "<td>" + esc(c[0] === "com" && v === e.sci ? "" : v) + "</td>";
+        }).join("") + '<td><a href="' + esc(ficha(e)) + '">Ficha<span class="cl-sr"> de ' + esc(e.com) + "</span></a></td></tr>";
+      }).join("");
+      sec.querySelector(".cl-mo-cuenta").textContent = L.length + (L.length === 1 ? " especie" : " especies");
+      cajaTab._filas = L;
+    };
+    var celda = function (v) { v = String(v == null ? "" : v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    cajaTab.querySelector("[data-csv]").onclick = function () {
+      var base = location.origin + location.pathname.replace(/[^/]*$/, "");
+      var filas = [["nombre_cientifico", "nombre_comun", "familia", "coleccion", "ejemplares", "jardines", "partes_con_foto", "inaturalist", "ficha"]].concat((cajaTab._filas || []).map(function (e) {
+        return [e.sci, e.com === e.sci ? "" : e.com, e.fam, e.grupo || "", e.n || "", Object.keys(e.jar).map(function (j) { return j + ": " + e.jar[j]; }).join("; "), e.partes.length, inat(e), new URL(ficha(e), base).href];
+      }));
+      /* con BOM para que Excel lea los acentos; se arma en el navegador, no hace falta nada del servidor */
+      var b = new Blob(["\ufeff" + filas.map(function (f) { return f.map(celda).join(","); }).join("\r\n")], { type: "text/csv;charset=utf-8" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "especies" + (grupo ? "-" + norm(grupo).replace(/[^a-z0-9]+/g, "-") : "") + ".csv";
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+    };
+    /* Árbol taxonómico: rangos de iNaturalist (no es una filogenia con distancias, pero los grupos son los vigentes).
+       Las cadenas de un solo hijo se juntan en un renglón ("Plantae › Tracheophyta") para que el árbol no se alargue de más */
+    var cajaArb = sec.querySelector(".cl-mo-arbol"), arb = sec.querySelector(".cl-arb"), RANGO = ["Reino", "Filo", "Clase", "Orden", "Familia", "Género"];
+    S.cerrados = {};
+    var armaArbol = function (L) {
+      var raiz = { n: "", k: [], h: {}, clave: "" };
+      L.forEach(function (e) {
+        var lin = e.lin && e.lin.length ? e.lin : ["Sin clasificar", "", "", "", "", ""], nodo = raiz;
+        lin.forEach(function (nom, i) {
+          if (!nom) return;
+          var hijo = nodo.h[nom];
+          if (!hijo) { hijo = nodo.h[nom] = { n: nom, r: i, k: [], h: {}, clave: nodo.clave + "/" + nom }; nodo.k.push(hijo); }
+          nodo = hijo;
+        });
+        nodo.k.push({ e: e });
+      });
+      /* solo los niveles altos que comparten todas (reino, filo, clase) se juntan en el encabezado; de orden para abajo,
+         cada rango tiene su columna para que el árbol se lea igual en todas las ramas */
+      while (raiz.k.length === 1 && raiz.k[0].k && raiz.k[0].r <= 2) { var h = raiz.k[0]; raiz.n = raiz.n ? raiz.n + " › " + h.n : h.n; raiz.r = h.r; raiz.k = h.k; raiz.clave = h.clave; }
+      var ordena = function (nodo) {
+        if (!nodo.k) return; /* hoja: una especie */
+        nodo.k.forEach(ordena);
+        nodo.k.sort(function (a, b) { var x = norm(a.e ? a.e.sci : a.n), y = norm(b.e ? b.e.sci : b.n); return x < y ? -1 : x > y ? 1 : 0; });
+      };
+      ordena(raiz);
+      return raiz;
+    };
+    var cuenta = function (n) { return n.e ? 1 : n.k.reduce(function (s, h) { return s + cuenta(h); }, 0); };
+    var pintaArbol = function (L) {
+      if (!L.length) { arb.style.height = ""; arb.innerHTML = '<p class="cl-mos-vacio">Ninguna especie coincide.</p>'; return; }
+      var raiz = armaArbol(L), filas = [], lineas = [], prof = 0, FILA = 46;
+      /* recorrido: cada hoja (o grupo cerrado) es un renglón; cada grupo queda a la mitad de sus hijos */
+      var visita = function (n, d) {
+        if (n.e || S.cerrados[n.clave]) { var y = filas.length; filas.push({ n: n, d: d }); prof = Math.max(prof, d); return y; }
+        var ys = n.k.map(function (h) { return visita(h, d + 1); });
+        n.y = (ys[0] + ys[ys.length - 1]) / 2; n.d = d; n.ys = ys; n.hijos = n.k;
+        return n.y;
+      };
+      var y0 = visita(raiz, 0);
+      var ancho = arb.parentNode.clientWidth || 800, COL = Math.max(96, Math.min(150, (ancho - 300) / Math.max(1, prof))), X = function (d) { return 16 + d * COL; }, xh = X(prof);
+      arb.style.setProperty("--col", COL - 14 + "px");
+      var html = [], dibuja = function (n) {
+        if (n.e || S.cerrados[n.clave]) return;
+        n.hijos.forEach(function (h, i) {
+          var hy = n.ys[i], hx = h.e || S.cerrados[h.clave] ? xh : X(h.d);
+          lineas.push("M" + X(n.d) + " " + (n.y * FILA + FILA / 2) + "V" + (hy * FILA + FILA / 2) + "H" + hx);
+          if (!h.e && !S.cerrados[h.clave]) dibuja(h);
+        });
+        if (n.n && n !== raiz) html.push('<button type="button" class="cl-arb-g" data-clave="' + esc(n.clave) + '" aria-expanded="true" style="left:' + X(n.d) + "px;top:" + (n.y * FILA + FILA / 2) + 'px" title="' + RANGO[n.r] + ": " + esc(n.n) + ' (toca para cerrar)"><span' + (n.r === 5 ? ' class="cl-arb-gen"' : "") + ">" + esc(n.n) + "</span></button>");
+      };
+      dibuja(raiz);
+      filas.forEach(function (f, y) {
+        var top = y * FILA, n = f.n;
+        if (n.e) {
+          var e = n.e, p = e.partes[e.partes.length - 1];
+          html.push('<a class="cl-arb-h" href="' + esc(ficha(e)) + '" style="left:' + xh + "px;top:" + top + 'px">' + (p ? '<img loading="lazy" src="' + esc(foto(e.fotos[p].f, "chica")) + '" alt="">' : '<span class="cl-mo-sinf" aria-hidden="true">?</span>') +
+            "<span><b>" + esc(e.com) + "</b>" + (e.com !== e.sci ? "<i>" + esc(e.sci) + "</i>" : "") + "</span></a>");
+        } else {
+          html.push('<button type="button" class="cl-arb-g cl-arb-cerrado" data-clave="' + esc(n.clave) + '" aria-expanded="false" style="left:' + xh + "px;top:" + (top + FILA / 2) + 'px" title="' + RANGO[n.r] + ': toca para abrir"><span' + (n.r === 5 ? ' class="cl-arb-gen"' : "") + ">" + esc(n.n) + "</span> <small>" + cuenta(n) + " especies</small></button>");
+          lineas.push("M" + X(f.d - 1) + " " + (top + FILA / 2) + "H" + xh);
+        }
+      });
+      arb.style.height = filas.length * FILA + "px"; arb.style.minWidth = xh + 280 + "px";
+      cajaArb.querySelector(".cl-arb-raiz").textContent = raiz.n || "";
+      arb.innerHTML = '<svg class="cl-arb-l" aria-hidden="true" width="' + (xh + 8) + '" height="' + filas.length * FILA + '"><path d="' + lineas.join("") + '"/></svg>' + html.join("");
+    };
+    arb.addEventListener("click", function (ev) { var b = ev.target.closest("[data-clave]"); if (!b) return; var k = b.dataset.clave; if (S.cerrados[k]) delete S.cerrados[k]; else S.cerrados[k] = 1; pinta(); var n = arb.querySelector('[data-clave="' + k.replace(/"/g, '\\"') + '"]'); if (n) n.focus(); });
+    cajaArb.querySelector("[data-abrir]").parentNode.onclick = function (ev) {
+      var b = ev.target.closest("[data-abrir]"); if (!b) return;
+      S.cerrados = {};
+      if (b.dataset.abrir === "familias") lista().forEach(function (e) { if (e.lin) S.cerrados["/" + e.lin.slice(0, 5).filter(Boolean).join("/")] = 1; });
+      pinta();
+    };
+    var pinta = function () {
+      var L = lista();
+      cajaMos.hidden = S.vista !== "mosaico"; cajaLis.hidden = S.vista !== "lista"; cajaTab.hidden = S.vista !== "tabla"; cajaArb.hidden = S.vista !== "arbol";
+      vistas.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.vista === S.vista)); });
+      if (S.vista === "lista") pintaLista(L); else if (S.vista === "tabla") pintaTabla(L); else if (S.vista === "arbol") pintaArbol(L); else mosaico.mount(el, L, cfg);
+    };
+    vistas.onclick = function (ev) { var b = ev.target.closest("[data-vista]"); if (!b) return; S.vista = b.dataset.vista; try { localStorage.setItem("cl-mo-vista", S.vista); } catch (x) { /* no pasa nada */ } pinta(); };
+    letras.onclick = function (ev) {
+      var b = ev.target.closest("[data-letra]"); if (!b || b.disabled) return;
+      S.letra = S.letra === b.dataset.letra ? "" : b.dataset.letra; /* tocar la letra marcada la quita y vuelven todas */
+      if (S.q) { S.q = ""; input.value = ""; }
+      pinta();
+    };
+    cajaTab.querySelector("thead").onclick = function (ev) { var b = ev.target.closest("[data-orden]"); if (!b) return; if (S.orden === b.dataset.orden) S.dir = -S.dir; else { S.orden = b.dataset.orden; S.dir = b.dataset.orden === "n" || b.dataset.orden === "fotos" ? -1 : 1; } pinta(); var f = cajaTab.querySelector('[data-orden="' + S.orden + '"]'); if (f) f.focus(); };
     input.oninput = function () { S.q = input.value; clearTimeout(t); t = setTimeout(pinta, 120); };
     tabs.onclick = function (ev) { var b = ev.target.closest("[data-filtro]"); if (!b) return; S.filtro = b.dataset.filtro; tabs.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); pinta(); };
     pinta();

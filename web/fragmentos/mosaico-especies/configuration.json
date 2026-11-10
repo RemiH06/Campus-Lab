@@ -8,7 +8,7 @@
           "label": "URL de los datos de especies (Documentos y Medios)",
           "type": "text",
           "dataType": "string",
-          "defaultValue": "/documents/d/campuslab/arboles-2"
+          "defaultValue": "/documents/d/campuslab/especies"
         },
         {
           "name": "ficha",
@@ -20,6 +20,21 @@
         {
           "name": "grupo",
           "label": "Colección que se muestra (Árboles, Palmas, Aves…). Vacío: todas",
+          "type": "text",
+          "dataType": "string",
+          "defaultValue": ""
+        },
+        {
+          "name": "vista",
+          "label": "Vista inicial",
+          "type": "select",
+          "dataType": "string",
+          "typeOptions": { "validValues": [ { "value": "mosaico", "label": "Mosaico de fotos" }, { "value": "lista", "label": "Lista por letra" }, { "value": "tabla", "label": "Tabla" }, { "value": "arbol", "label": "Árbol taxonómico" } ] },
+          "defaultValue": "mosaico"
+        },
+        {
+          "name": "jardin",
+          "label": "Solo las de este jardín (Arboretum II, Arboretum Bonsai…). Vacío: todos",
           "type": "text",
           "dataType": "string",
           "defaultValue": ""

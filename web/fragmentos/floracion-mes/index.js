@@ -5,7 +5,7 @@
   if (!sec) return;
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var enEditor = !!fragmentElement.closest(".page-editor");
-  var urlDatos = (sec.dataset.datos || "").trim() || "/documents/d/campuslab/arboles-2";
+  var urlDatos = (sec.dataset.datos || "").trim() || "/documents/d/campuslab/especies";
   var PARTES = ["fruto", "flor", "hoja", "tronco", "arbol_completo"]; /* de la médula hacia la corteza */
   var NOM = { arbol_completo: "Árbol completo", tronco: "Tronco", hoja: "Hoja", flor: "Flor", fruto: "Fruto" };
   var foto = function (nombre, tam) { return "/documents/d/campuslab/" + encodeURIComponent(nombre) + (tam === "chica" ? "?imageThumbnail=1" : tam === "grande" ? "?imagePreview=1" : ""); };
@@ -27,6 +27,7 @@
   var sinDatos = function () { lista.removeAttribute("aria-busy"); lista.hidden = true; nota.textContent = "Todavía no hay suficientes observaciones con flor de esta especie."; };
   conDatos(function (D) {
     var e = especie(D);
+    if (e && (e.grupo === "Aves" || e.grupo === "Insectos")) { sec.style.display = "none"; return; }
     if (!e) { sinDatos(); return; }
     var q = e.inat ? "taxon_id=" + e.inat : "taxon_name=" + encodeURIComponent(e.sci);
     fetch("https://api.inaturalist.org/v1/observations/histogram?" + q + "&place_id=" + encodeURIComponent(lugar) + "&date_field=observed&interval=month_of_year&term_id=12&term_value_id=13&verifiable=true").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {

@@ -26,3 +26,80 @@
 .cl-mos-svg g.cl-on .cl-mat { fill: var(--cl-ink); }
 .cl-mos-vacio { padding: 24px; text-align: center; color: var(--cl-ink2); grid-column: 1 / -1; }
 @media (max-width: 860px) { .cl-col-head, .cl-col-tools { grid-template-columns: 1fr; } }
+
+/* Lista por letra y tabla */
+.cl-mo-lista[hidden], .cl-mo-tabla[hidden], .cl-mos-caja[hidden] { display: none; }
+.cl-mo-lista, .cl-mo-tabla { display: grid; gap: 14px; }
+.cl-mo-letras { display: flex; flex-wrap: wrap; gap: 4px; }
+.cl-f .cl-mo-letras button { min-width: 36px; min-height: 36px; padding: 0 6px; border: 1.5px solid var(--cl-line); border-radius: var(--cl-r); background: var(--cl-sf); color: var(--cl-ink); font-family: var(--cl-font-sb); font-weight: 600; cursor: pointer; }
+.cl-f .cl-mo-letras button[aria-pressed="true"] { background: var(--cl-fill); border-color: var(--cl-fill); color: var(--cl-on-fill, #f4f7f6); }
+.cl-f .cl-mo-letras button:disabled { opacity: .35; cursor: default; }
+.cl-mo-items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.cl-f .cl-mo-items a { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px; border-radius: var(--cl-r); background: var(--cl-sf); color: var(--cl-ink); text-decoration: none; border: 1px solid var(--cl-line); }
+.cl-mo-items img, .cl-mo-sinf { width: 56px; height: 56px; border-radius: 2px; object-fit: cover; display: grid; place-items: center; background: var(--cl-wash); color: var(--cl-acc); font-weight: 600; }
+.cl-mo .cl-envoltura > * { min-width: 0; } /* sin esto la tabla ensancha la página en celular en vez de desplazarse en su caja */
+.cl-mo-items a > span > * { display: block; }
+.cl-mo-items b i { color: inherit; }
+.cl-mo-items i { color: var(--cl-ink2); }
+.cl-mo-items small { color: var(--cl-ink2); font-size: calc(.82 * var(--cl-u)); }
+.cl-mo-tabla-pie { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.cl-mo-cuenta { color: var(--cl-ink2); font-variant-numeric: tabular-nums; }
+.cl-mo-scroll { position: relative; overflow-x: auto; border: 1px solid var(--cl-line); border-radius: var(--cl-r); background: var(--cl-sf); }
+.cl-mo-scroll table { width: 100%; border-collapse: collapse; font-size: calc(.92 * var(--cl-u)); font-variant-numeric: tabular-nums; }
+.cl-mo-scroll th, .cl-mo-scroll td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--cl-line); white-space: nowrap; font-weight: 400; }
+.cl-mo-scroll thead th { position: sticky; top: 0; background: var(--cl-wash); font-family: var(--cl-font-sb); font-weight: 600; }
+.cl-mo-scroll .cl-num { text-align: right; }
+.cl-f .cl-mo-scroll thead button { all: unset; cursor: pointer; }
+.cl-mo-scroll thead button::after { content: ""; display: inline-block; width: 1em; }
+.cl-mo-scroll th[aria-sort="ascending"] button::after { content: " ↑"; }
+.cl-mo-scroll th[aria-sort="descending"] button::after { content: " ↓"; }
+.cl-mo-scroll tbody tr:nth-child(even) { background: var(--cl-wash); }
+.cl-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cl-f .cl-mo-letras button:focus-visible, .cl-mo-scroll thead button:focus-visible, .cl-mo-scroll:focus-visible { outline: 2px solid var(--cl-acc); outline-offset: 2px; }
+@media (min-width: 861px) { .cl-col-tools { grid-template-columns: minmax(0, 1fr) auto auto auto; } }
+
+/* Botón de canto (aves). Color sólido de acento con aro claro y sombra: se distingue sobre cualquier foto, clara u oscura
+   (una inversión de color se perdería en fotos de tonos medios). Mientras suena, tres barras se mueven y aparece el volumen */
+.cl-canto-c { z-index: 2; align-self: start; justify-self: end; margin: 6px; display: flex; flex-direction: row-reverse; align-items: center; gap: 6px; }
+.cl-f .cl-canto { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 2px solid #f4f7f6; border-radius: 50%; background: var(--cl-acc); color: #f4f7f6; cursor: pointer;
+  box-shadow: 0 1px 3px rgba(8, 20, 28, .45), 0 0 0 1px rgba(8, 20, 28, .25); }
+.cl-f .cl-canto[aria-pressed="true"] { background: var(--cl-ink); }
+.cl-f .cl-canto:focus-visible { outline: 2px solid var(--cl-acc); outline-offset: 2px; }
+.cl-canto-b { display: none; gap: 2px; align-items: end; height: 14px; }
+.cl-canto-b i { width: 3px; height: 100%; background: currentColor; border-radius: 1px; animation: cl-canto 900ms ease-in-out infinite; }
+.cl-canto-b i:nth-child(2) { animation-delay: -300ms; } .cl-canto-b i:nth-child(3) { animation-delay: -600ms; }
+@keyframes cl-canto { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+.cl-canto-b i { transform-origin: bottom; }
+.cl-canto[aria-pressed="true"] .cl-canto-i { display: none; }
+.cl-canto[aria-pressed="true"] .cl-canto-b { display: flex; }
+@media (prefers-reduced-motion: reduce) { .cl-canto-b i { animation: none; } .cl-canto-b i:nth-child(1) { transform: scaleY(.5); } .cl-canto-b i:nth-child(3) { transform: scaleY(.7); } }
+.cl-canto-p { display: flex; align-items: center; padding: 4px 10px; border-radius: 19px; background: rgba(8, 20, 28, .78); box-shadow: 0 1px 3px rgba(8, 20, 28, .45); }
+.cl-canto-p[hidden] { display: none; }
+.cl-canto-p input { width: 92px; accent-color: #f4f7f6; }
+.cl-cantos-parar[hidden] { display: none; }
+.cl-mo-items li { position: relative; }
+.cl-mo-items li .cl-canto-c { position: absolute; right: 6px; top: 50%; margin: 0; transform: translateY(-50%); }
+.cl-mo-items li:has(.cl-canto-c) a { padding-right: 52px; }
+
+/* Árbol taxonómico: grupos a la izquierda, especies alineadas en una columna con su foto circular */
+.cl-mo-arbol[hidden] { display: none; }
+.cl-mo-arbol { display: grid; gap: 14px; }
+.cl-mo-arbol-v { padding: 8px 0; }
+.cl-arb { position: relative; }
+.cl-arb-l { position: absolute; left: 0; top: 0; overflow: visible; }
+.cl-arb-l path { fill: none; stroke: var(--cl-ink2); stroke-width: 1.25; opacity: .55; }
+.cl-f .cl-arb-g { position: absolute; transform: translate(-100%, -100%); margin: 0; padding: 0 6px 2px; border: 0; background: none; color: var(--cl-ink); font-size: calc(.8 * var(--cl-u)); line-height: 1.2; white-space: nowrap; cursor: pointer; text-align: right; }
+.cl-f .cl-arb-g::after { content: ""; position: absolute; right: -4px; bottom: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--cl-acc); box-shadow: 0 0 0 2px var(--cl-sf); }
+.cl-f .cl-arb-g.cl-arb-cerrado { transform: translate(8px, -50%); text-align: left; padding: 4px 10px; border: 1.5px dashed var(--cl-ink2); border-radius: var(--cl-r); background: var(--cl-sf); }
+.cl-f .cl-arb-g.cl-arb-cerrado::after { left: -14px; right: auto; bottom: auto; top: 50%; transform: translateY(-50%); }
+.cl-arb-g small { color: var(--cl-ink2); }
+.cl-arb-g:not(.cl-arb-cerrado) span { display: block; max-width: var(--col, 120px); overflow: hidden; text-overflow: ellipsis; }
+.cl-arb-raiz { margin: 0 16px 10px; font-family: var(--cl-font-sb); font-weight: 600; color: var(--cl-ink2); font-size: calc(.85 * var(--cl-u)); }
+.cl-arb-gen { font-style: italic; }
+.cl-f .cl-arb-g:focus-visible { outline: 2px solid var(--cl-acc); outline-offset: 2px; }
+.cl-f .cl-arb-h { position: absolute; display: flex; gap: 10px; align-items: center; height: 46px; padding-left: 8px; color: var(--cl-ink); text-decoration: none; white-space: nowrap; }
+.cl-arb-h img, .cl-arb-h .cl-mo-sinf { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 2px var(--cl-sf), 0 0 0 3px var(--cl-line); display: grid; place-items: center; background: var(--cl-wash); color: var(--cl-acc); font-weight: 600; }
+.cl-arb-h b, .cl-arb-h i { display: block; line-height: 1.2; }
+.cl-arb-h b { font-family: var(--cl-font-sb); font-weight: 600; font-size: calc(.92 * var(--cl-u)); }
+.cl-arb-h i { color: var(--cl-ink2); font-size: calc(.82 * var(--cl-u)); }
+@media (hover: hover) and (pointer: fine) { .cl-f .cl-arb-h:hover b { text-decoration: underline; } .cl-f .cl-arb-g:hover span { text-decoration: underline; } }

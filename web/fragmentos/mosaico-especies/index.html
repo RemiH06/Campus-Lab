@@ -1,4 +1,4 @@
-<section class="cl-f cl-mo" data-datos="${configuration.datos}" data-ficha="${configuration.ficha}" data-grupo="${configuration.grupo}">
+<section id="especies" class="cl-f cl-mo" data-datos="${configuration.datos}" data-ficha="${configuration.ficha}" data-grupo="${configuration.grupo}" data-jardin="${configuration.jardin}" data-vista="${configuration.vista}">
   <div class="cl-envoltura">
     <div class="cl-col-head">
       <div>
@@ -10,8 +10,28 @@
     <div class="cl-col-tools" hidden>
       <input class="cl-field" type="search" autocomplete="off" placeholder="Busca por nombre, familia o jardín" aria-label="Buscar especie">
       <div class="cl-tabs" role="group" aria-label="Filtrar"></div>
+      <button class="cl-btn cl-cantos-parar" type="button" hidden>Detener cantos</button>
+      <div class="cl-tabs cl-mo-vistas" role="group" aria-label="Cómo se muestran">
+        <button class="cl-btn" type="button" data-vista="mosaico" aria-pressed="true">Mosaico</button>
+        <button class="cl-btn" type="button" data-vista="lista" aria-pressed="false">Lista</button>
+        <button class="cl-btn" type="button" data-vista="tabla" aria-pressed="false">Tabla</button>
+        <button class="cl-btn" type="button" data-vista="arbol" aria-pressed="false">Árbol</button>
+      </div>
     </div>
     <div class="cl-mos-caja"><div class="cl-mosaico"><p class="cl-mos-vacio">Cargando especies…</p></div></div>
+    <div class="cl-mo-lista" hidden>
+      <nav class="cl-mo-letras" aria-label="Letra inicial"></nav>
+      <ul class="cl-mo-items"></ul>
+    </div>
+    <div class="cl-mo-arbol" hidden>
+      <div class="cl-mo-tabla-pie"><p class="cl-mo-cuenta">Clasificación de iNaturalist: reino, filo, clase, orden, familia y género. Toca un grupo para cerrarlo o abrirlo.</p>
+        <span class="cl-tabs"><button class="cl-btn" type="button" data-abrir="todo">Abrir todo</button><button class="cl-btn" type="button" data-abrir="familias">Solo familias</button></span></div>
+      <div class="cl-mo-scroll cl-mo-arbol-v" tabindex="0" role="region" aria-label="Árbol taxonómico"><p class="cl-arb-raiz"></p><div class="cl-arb"></div></div>
+    </div>
+    <div class="cl-mo-tabla" hidden>
+      <div class="cl-mo-tabla-pie"><p class="cl-mo-cuenta" aria-live="polite"></p><button class="cl-btn" type="button" data-csv>Descargar CSV</button></div>
+      <div class="cl-mo-scroll" tabindex="0" role="region" aria-label="Tabla de especies"><table><thead></thead><tbody></tbody></table></div>
+    </div>
     <p class="cl-aviso-editor" hidden></p>
   </div>
 </section>

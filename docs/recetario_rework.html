@@ -163,17 +163,16 @@ th { color: var(--ink2); font-size: .88rem; }
                   <li><span class="n">Suculentas <small>/suculentas</small></span></li>
                   <li><span class="n">Flores silvestres <small>/flores-silvestres</small></span></li>
                   <li><span class="n nue">Insectos <small>/insectos</small></span>
-                    <ul><li><span class="n pv">Ficha de especie, de todas las colecciones <small>/w/&lt;especie&gt; · una plantilla</small></span></li></ul></li>
+                    <ul><li><span class="n pv">Ficha de especie, de todas las colecciones <small>/especie?id=… · una sola página</small></span></li></ul></li>
                   <li><span class="n">Jardines <small>/jardines</small></span>
-                    <ul><li><span class="n pv">Ficha de jardín <small>/w/&lt;jardín&gt; · una plantilla</small></span></li></ul></li>
+                    <ul><li><span class="n pv">Ficha de jardín <small>/arboretum-oriente, /arboretum-sur y /jardin-suculentas</small></span></li></ul></li>
                   <li><span class="n">Agua <small>/agua</small></span></li>
                 </ul></li>
               <li><span class="n">Mapas <small>/mapas · 2D, ArcGIS y 3D</small></span></li>
               <li><span class="n nue">Huerto Universitario <small>/huerto · página propia, enlazada desde la portada</small></span></li>
               <li><span class="n">Experiencias <small>/experiencias</small></span>
                 <ul>
-                  <li><span class="n ok">Naturalista <small>/naturalista</small></span>
-                    <ul><li><span class="n pv">Edición del concurso <small>/w/naturalista-&lt;año&gt; · una plantilla</small></span></li></ul></li>
+                  <li><span class="n ok">Naturalista <small>/naturalista · con sus ediciones</small></span></li>
                   <li><span class="n">Avistamientos y recorridos <small>/avistamientos</small></span></li>
                 </ul></li>
             </ul></li>
@@ -214,12 +213,12 @@ th { color: var(--ink2); font-size: .88rem; }
   <section class="card aviso" aria-labelledby="t-antes">
     <h2 id="t-antes" style="margin:0">Antes de arrancar las colecciones</h2>
     <ul>
-      <li><b>Tarjetas nuevas:</b> <code>tarjetas-campuslab</code> ya trae Portada, Biodiversidad, Experiencias y Jardines. Falta Huerto. Cuando existan las páginas nuevas, cambia sus enlaces.</li>
-      <li><b>Cómo se guarda cada especie.</b> Hay que decidir entre Objetos y Contenidos Web con un piloto de tres especies. De eso dependen las colecciones y las tres plantillas que se repiten.</li>
+      <li><b>Sube los datos:</b> el archivo <code>especies</code> va a Documentos y Medios y sus fotos a <code>Home/especies/fotos</code>. Están en <code>Especies/</code> dentro de Archivos para Liferay, en <code>03. Sitio Web Campus Lab</code>. Sin ellos, las colecciones salen vacías. Los 7 cantos de <code>Especies/Audios</code> van a <code>Home/especies/audios</code>. Las fotos de <code>Paginas/</code> van a <code>Home/paginas</code>: cada receta dice el nombre de la suya, y ninguna hay que buscarla en otro lado.</li>
+      <li><b>Reimporta el ZIP de fragmentos:</b> Mosaico, Foto por partes, Datos, Anillos y Floración ya leen <code>especies</code>. En Pasos pega también el HTML nuevo: agrega el ancla del botón Quiero apoyar.</li>
+      <li><b>Arma primero la Ficha de especie en <code>/especie</code>:</b> es a donde llevan todas las colecciones y los mapas. El piloto de Objetos o Contenidos Web ya no detiene nada: solo decidirá si las fichas pasan después a <code>/w/&lt;especie&gt;</code> y cómo se editan.</li>
       <li><b>La dirección <code>/aves</code> ya está ocupada:</b> hoy redirige a <code>/cl_aves_iteso</code>. Hay que quitar esa redirección antes de crear la página nueva.</li>
-      <li><b>Créditos:</b> el catálogo no se regenera hasta aplicar autor y título de las fotos del concurso. Nunca se publica la versión con crédito impreso.</li>
-      <li><b>Palmas:</b> primero hay que sacarlas de la lista de árboles, conseguir sus fotos y ubicar el palmetum que menciona el sitio. La Palma del caminante no es palma en sentido botánico.</li>
-      <li><b>Huerto:</b> las formas de apoyar y el contacto se definen con quienes trabajan ahí.</li>
+      <li><b>Créditos:</b> las fotos del concurso sin autor y las que llevan crédito impreso se quedaron fuera de <code>especies</code>. Al aplicar <code>creditos_concurso.py</code> se vuelve a correr <code>generar_datos_especies.py</code> y entran solas.</li>
+      <li><b>Tarjetas:</b> <code>tarjetas-campuslab</code> ya trae el grupo Huerto. Cuando publiques las páginas nuevas, sube <code>tarjetas-campuslab-urls-nuevas</code> como nueva versión del mismo archivo: cambia los enlaces y agrega Palmas, Insectos y más jardines.</li>
     </ul>
   </section>
 </main>
@@ -404,7 +403,7 @@ th { color: var(--ink2); font-size: .88rem; }
    "t": "Biodiversidad",
    "url": "/biodiversidad",
    "tipo": "Sección",
-   "viene": "/biodiversidad-iteso y ficha 1809927, cuyo texto largo pasa a la introducción.",
+   "viene": "/biodiversidad-iteso y ficha 1809927, recortado: la lista de colecciones y espacios ya la muestran las tarjetas de abajo, y de la cita de Gilles Clément queda una frase.",
    "piezas": [
     [
      "Sección",
@@ -427,12 +426,12 @@ th { color: var(--ink2); font-size: .88rem; }
       ],
       [
        "Cuerpo",
-       "Explora la extraordinaria biodiversidad de los espacios del ITESO. Aquí encontrarás distintos recursos y herramientas que te permitirán explorar la riqueza natural de nuestro campus.\n\nEl ITESO cuenta con una amplia gama de recursos y herramientas disponibles para enriquecer la experiencia de la Comunidad ITESO en sus espacios, entre ellos bases de datos, guías y mapas digitales.\n\nAlgunos de estos recursos incluyen descripciones de nuestras Vivotecas: Árboles de casa, Aves de casa y la Colección de Orquídeas.\n\nAdemás, te proporcionamos información de los espacios e infraestructuras del ITESO, tales como el Arboretum, el Jardín de Xerófilo, Huerto Universitario ITESO, la planta de tratamiento de agua, el biorreactor, pozo de abastecimiento, predios en el Bosque La Primavera y la Casa ITESO Clavigero.\n\nTe invitamos a explorar y disfrutar de estos recursos que, esperamos te sirvan para que te adentres en la compleja relación entre el ser humano y la naturaleza. ¡Conviértete en un naturalista ITESO y descubre la asombrosa grandeza de contemplar y comprender las maravillas de la vida que nos rodea!\n\nLa noción de jardín planetario coloca a la humanidad, a cada uno de nosotros, en el papel de jardinero. Plantea nuestra responsabilidad, en tanto seres dotados de conciencia, como garantes de la biodiversidad planetaria, que existe independientemente de la acción humana pero que por la acción humana puede desaparecer. Se puede ser un buen o un mal jardinero, pero todos lo somos. Y todo lo que hacemos, incluso a nivel individual, tiene un impacto. Nos volvemos \"buenos\" jardineros cuando tomamos conciencia de lo que esto implica; por ejemplo, cuando comprendemos que el agua que bebemos ya fue bebida y digerida por muchísimas plantas, muchísimos animales y por generaciones de seres humanos; es la misma agua. Si tomamos conciencia de la finitud espacial, de la interdependencia y la fragilidad de la materia viviente, y si tomamos medidas en consecuencia, nos convertimos en buenos jardineros. No es necesario saber de jardinería para ser un buen jardinero planetario, basta con tener la preocupación de preservar la diversidad en todas sus formas, nuestro bien común. Gilles Clément, Un jardín en movimiento.",
+       "Explora la biodiversidad de los espacios del ITESO: aquí encontrarás guías, listas de especies y mapas para conocer lo que vive en el campus, en la Casa ITESO Clavigero y en los predios del bosque La Primavera, y los jardines que lo resguardan.\n\n“Se puede ser un buen o un mal jardinero, pero todos lo somos.” Gilles Clément, Un jardín en movimiento.",
        "t"
       ],
       [
        "Foto",
-       "ITESO_BIODIVERSIDAD",
+       "pagina-biodiversidad",
        "i"
       ],
       [
@@ -463,9 +462,12 @@ th { color: var(--ink2); font-size: .88rem; }
    "t": "Árboles",
    "url": "/arboles",
    "tipo": "Colección de especies",
-   "viene": "/arboles, /arboles_casa y el listado 8514082.",
-   "espera": "pilot",
+   "viene": "Texto redactado a partir del inventario por jardín publicado en iteso.mx (group_id=13064352), Cruce 718 (2018), Magis 426 y 495, Cruce (\"Guardián del bosque\" y \"Guardianes de la vida en el campus\") y la semblanza de Óscar Valencia en el Boletín Nakari (2021).",
    "piezas": [
+    [
+     "Portada de sección",
+     "foto de la colección y botón al mosaico"
+    ],
     [
      "Sección",
      "introducción"
@@ -476,20 +478,70 @@ th { color: var(--ink2); font-size: .88rem; }
      "Colección que se muestra: Árboles"
     ]
    ],
-   "ojo": "El mapa de ArcGIS se pasa a Mapas.",
+   "ojo": "El mapa de ArcGIS se pasa a Mapas. Cuando termine el inventario 2026 actualiza las cifras del texto. De 247 especies, 128 ya tienen foto; las demás salen como Sin foto hasta completar partes.",
    "zonas": [
+    [
+     "Portada de sección",
+     [
+      [
+       "Antetítulo",
+       "Itesodex · Campus Lab ITESO",
+       "t"
+      ],
+      [
+       "Título",
+       "Árboles del campus",
+       "t"
+      ],
+      [
+       "Subtítulo",
+       "Cerca de 4 mil árboles de alrededor de 280 especies, y cada uno con su historia.",
+       "t"
+      ],
+      [
+       "Botón 1, texto",
+       "Ver las especies",
+       "t"
+      ],
+      [
+       "Botón 1, enlace",
+       "#especies",
+       "t"
+      ],
+      [
+       "Foto",
+       "portada-arboles",
+       "i"
+      ],
+      [
+       "Texto alternativo de la foto",
+       "Araucarias y otros árboles del campus bajo un cielo despejado",
+       "t"
+      ],
+      [
+       "Crédito",
+       "Foto: Luis Ponciano · Araucaria brasileña",
+       "t"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar el segundo botón",
+       "c"
+      ]
+     ]
+    ],
     [
      "Sección",
      [
       [
        "Título",
-       "Árboles",
+       "Un bosque con historia",
        "t"
       ],
       [
        "Cuerpo",
-       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
-       "n"
+       "Hace poco más de sesenta años este campus se parecía más a un baldío que a un bosque (eran tierras de siembra), y lo que hoy caminamos entre una clase y otra es el resultado de décadas de reforestación, de donaciones y de un oficio de jardinería que rara vez aparece en los créditos. Hoy se cuentan cerca de 4 mil árboles de alrededor de 280 especies, de las cuales el inventario forestal de 2018 identificó 175 como nativas y 111 como exóticas. Los fresnos, las jacarandas y las casuarinas son los más abundantes, el más alto es un eucalipto de 36 metros y los más antiguos son mezquites y guamúchiles, pero aquí también viven especies en peligro de extinción, como el pino azul y la magnolia zapopana, que el ITESO procura proteger y reproducir.\n\nMuchos de estos árboles tienen una historia con nombre y apellido. Don Rodolfo Chávez dedicó 50 años a cuidar estos jardines y guardó en la memoria cómo llegó cada árbol; Óscar Valencia, egresado del ITESO, donó más de 600 a partir de 1995, entre ellos el colorín que creció de una rama que trajo en su equipaje desde La Habana. Hoy, 21 jardineros se hacen cargo de 22 hectáreas de jardines. Creemos que conocer a los árboles por su nombre es una manera de corresponder a esa compañía cotidiana (y a todo ese trabajo), así que aquí puedes buscar cualquier especie por su nombre común, su nombre científico, su familia o su jardín, y entrar a su ficha para ver sus partes y sus rasgos.",
+       "t"
       ],
       [
        "Configuración",
@@ -519,8 +571,7 @@ th { color: var(--ink2); font-size: .88rem; }
    "t": "Palmas",
    "url": "/palmas",
    "tipo": "Colección de especies",
-   "viene": "Nueva. Sus 10 filas salen de la lista de árboles.",
-   "espera": "pilot",
+   "viene": "Texto redactado a partir del inventario por jardín publicado en iteso.mx (group_id=13064352) y la semblanza de Óscar Valencia (Boletín Nakari, 2021). La explicación botánica es general: que la revise Juan Gabriel.",
    "piezas": [
     [
      "Sección",
@@ -532,7 +583,7 @@ th { color: var(--ink2); font-size: .88rem; }
      "Colección que se muestra: Palmas"
     ]
    ],
-   "ojo": "Hoy no hay fotos con esos nombres: necesita recorrido.",
+   "ojo": "En el catálogo no hay ninguna foto de palma: si la publicas hoy salen 10 recuadros Sin foto. Falta el recorrido; empieza por el Arboretum Sur, que tiene nueve de las diez especies. Confirma con Juan Gabriel que el palmetum es esa zona: lo indican el inventario y el plano de Nombres de espacios.docx.",
    "zonas": [
     [
      "Sección",
@@ -544,8 +595,8 @@ th { color: var(--ink2); font-size: .88rem; }
       ],
       [
        "Cuerpo",
-       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página. Debe explicar qué distingue a una palma de un árbol.",
-       "n"
+       "Una palma no es un árbol, aunque en el campus (y en casi cualquier camellón de Guadalajara) las pongamos en la misma categoría. Las palmas pertenecen a la familia Arecaceae, que está más emparentada con los pastos y las orquídeas que con un fresno o un encino: su tallo, llamado estípite, casi no engrosa con los años porque no forma madera ni anillos de crecimiento, todo su crecimiento depende de una sola yema en la punta (por eso, si esa yema muere, casi siempre muere la palma entera) y, en lugar de una raíz principal que se ramifica, tienen muchas raíces delgadas que salen de la base.\n\nLa colección del ITESO le debe mucho a Óscar Valencia, quien un día de abril de 2005, mientras el humo de un incendio en el bosque La Primavera oscurecía el cielo de Guadalajara, coordinaba la plantación de 175 palmas de 63 especies distintas. El inventario que hoy publica la universidad registra 112 palmas de nueve especies: la más numerosa es la palma reina, una especie bajo protección especial de la que hay 50 ejemplares (29 de ellos junto a los edificios A, B y C), seguida de la palma coco plumoso y la palma abanico, y la mayor variedad se concentra en el Arboretum Sur, donde crecen las dos palmas bismarckia del campus. Y conviene mirarlas con calma, porque la palma del caminante, que aparece en nuestros listados, ni siquiera es una palma: es pariente de las aves del paraíso.",
+       "t"
       ],
       [
        "Configuración",
@@ -569,15 +620,19 @@ th { color: var(--ink2); font-size: .88rem; }
       ]
      ]
     ]
-   ]
+   ],
+   "espera": "Faltan las fotos del recorrido"
   },
   {
    "t": "Aves",
    "url": "/aves",
    "tipo": "Colección de especies",
-   "viene": "/aves-iteso, /cl_aves_iteso y la ficha 8456891.",
-   "espera": "pilot",
+   "viene": "Texto redactado a partir de Cruce (\"ITESO lleva las aves del campus a la FIL\"), Magis 487 y 510, y el capítulo de migración del libro Aves de casa. La última frase conserva la de la página actual.",
    "piezas": [
+    [
+     "Portada de sección",
+     "foto de la colección y botón al mosaico"
+    ],
     [
      "Sección",
      "introducción"
@@ -592,24 +647,74 @@ th { color: var(--ink2); font-size: .88rem; }
      "guía de avistamiento"
     ]
    ],
-   "ojo": "Quitar antes la redirección actual de /aves.",
+   "ojo": "Quitar antes la redirección actual de /aves. De 99 especies, 86 tienen foto; 9 de ellas reutilizan la que ya publica la página actual.",
    "zonas": [
+    [
+     "Portada de sección",
+     [
+      [
+       "Antetítulo",
+       "Itesodex · Campus Lab ITESO",
+       "t"
+      ],
+      [
+       "Título",
+       "Aves de casa",
+       "t"
+      ],
+      [
+       "Subtítulo",
+       "103 especies que viven en el campus o que solo están de paso.",
+       "t"
+      ],
+      [
+       "Botón 1, texto",
+       "Ver las especies",
+       "t"
+      ],
+      [
+       "Botón 1, enlace",
+       "#especies",
+       "t"
+      ],
+      [
+       "Foto",
+       "portada-aves",
+       "i"
+      ],
+      [
+       "Texto alternativo de la foto",
+       "Una calandria anaranjada entre ramas con flores rosas",
+       "t"
+      ],
+      [
+       "Crédito",
+       "Foto: Jorge Luis Hernández Preciado · Calandria dorso negro menor",
+       "t"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar el segundo botón",
+       "c"
+      ]
+     ]
+    ],
     [
      "Sección 1",
      [
       [
        "Título",
-       "Aves",
+       "Quiénes cantan en el campus",
        "t"
       ],
       [
        "Cuerpo",
-       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
-       "n"
+       "Al entrar al campus, lo primero que se escucha (si el Periférico lo permite) es a las aves. Hasta ahora se han registrado 103 especies en el ITESO, una cifra nada menor si se considera que en toda la Zona Metropolitana de Guadalajara se calculan entre 150 y 170, y esto se explica en buena parte por el lugar que ocupamos: estamos a 4 kilómetros del bosque La Primavera, frente al cerro del Tesoro y cerca de colonias arboladas, lo que convierte a la universidad en refugio temporal o permanente de especies residentes y migratorias. Alrededor de 30 de ellas llegan con el invierno, como el chipe corona negra y el chipe rabadilla amarilla.\n\nEste registro empezó hace más de una década con el trabajo de los biólogos Juan Gabriel Morales y Enrique Sánchez, lo actualizó César Vera y, a finales de 2025, se volvió el libro Aves de casa. Una invitación a la contemplación, el conocimiento y la responsabilidad desde el ITESO, escrito por Juan Gabriel Morales y Maya Viesca con la colaboración de Luis Sánchez-Ramos y Juan Escobar-Ibáñez. Esta página es una invitación y un apoyo para reconocer, identificar y acompañar a estos alados habitantes de nuestra vida cotidiana en la universidad: busca cualquier especie por su nombre y entra a su ficha para saber si vive aquí todo el año o si solo está de paso.",
+       "t"
       ],
       [
        "Foto",
-       "ITESO_PORTADA_AVES.jpg",
+       "portada-guia-aves",
        "i"
       ],
       [
@@ -679,7 +784,7 @@ th { color: var(--ink2); font-size: .88rem; }
       ],
       [
        "Foto",
-       "ITESO_IMAGEN_PEQUENA_GUIA_AVES.jpg",
+       "pagina-aves-guia",
        "i"
       ],
       [
@@ -695,9 +800,12 @@ th { color: var(--ink2); font-size: .88rem; }
    "t": "Orquídeas",
    "url": "/orquideas",
    "tipo": "Colección de especies",
-   "viene": "/orquideas-de-casa.",
-   "espera": "pilot",
+   "viene": "Texto redactado a partir de la invitación Orquídeas de casa (2021, publicada en Cruce), Info, momentos y espacios bio en iteso.xlsx, el listado de la página actual y la entrevista con la Mtra. Luz Pérez Lozano.",
    "piezas": [
+    [
+     "Portada de sección",
+     "foto de la colección y botón al mosaico"
+    ],
     [
      "Sección",
      "introducción"
@@ -710,17 +818,67 @@ th { color: var(--ink2); font-size: .88rem; }
    ],
    "zonas": [
     [
+     "Portada de sección",
+     [
+      [
+       "Antetítulo",
+       "Itesodex · Campus Lab ITESO",
+       "t"
+      ],
+      [
+       "Título",
+       "Orquídeas de casa",
+       "t"
+      ],
+      [
+       "Subtítulo",
+       "Epífitas, nativas y endémicas, entre el Epifitario y el bosque La Primavera.",
+       "t"
+      ],
+      [
+       "Botón 1, texto",
+       "Ver las especies",
+       "t"
+      ],
+      [
+       "Botón 1, enlace",
+       "#especies",
+       "t"
+      ],
+      [
+       "Foto",
+       "portada-orquideas",
+       "i"
+      ],
+      [
+       "Texto alternativo de la foto",
+       "Flor de orquídea de pétalos color vino y labelo blanco con rayas moradas",
+       "t"
+      ],
+      [
+       "Crédito",
+       "Foto: Hugo de Alba Martínez · Encyclia meliosma",
+       "t"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar el segundo botón",
+       "c"
+      ]
+     ]
+    ],
+    [
      "Sección",
      [
       [
        "Título",
-       "Orquídeas",
+       "Flores sobre los árboles",
        "t"
       ],
       [
        "Cuerpo",
-       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
-       "n"
+       "Las orquídeas tienen fama de exóticas y, sin embargo, su enorme diversidad (alrededor de 25 mil especies, a las que se suelen agregar más de 60 mil híbridos) las hace presentes en muchos de los ecosistemas que tenemos más cerca. Buena parte de las que se conservan en el ITESO son epífitas, es decir, plantas que viven sobre los árboles sin parasitarlos, y se concentran en el Epifitario, a un costado de Rectoría, sobre la calzada Scheifler. Nuestros listados reúnen más de 50 especies entre el campus y el bosque La Primavera, muchas de ellas nativas o endémicas de México y algunas sujetas a protección en la NOM-059, como la orquídea chorritos (Cuitlauzina pendula).\n\nHay dos temporadas de floración al año. La segunda, en noviembre, es la de las Laelia: de las doce especies de ese género que hay en México, cinco están en el ITESO. Y si quieres ver una Stanhopea hay que estar atentos en agosto, porque la belleza y el aroma de su flor duran apenas un día. Este trabajo de conservación sigue en marcha: con Hugo de Alba, Bosque Escuela micropropaga orquídeas del bosque, que hoy crecen en el Huerto Agroecológico Universitario. Aquí puedes buscar cada especie por su nombre y consultar su ficha; a las que todavía no tienen foto, creemos que vale la pena salir a buscarlas al campus.",
+       "t"
       ],
       [
        "Configuración",
@@ -744,15 +902,19 @@ th { color: var(--ink2); font-size: .88rem; }
       ]
      ]
     ]
-   ]
+   ],
+   "ojo": "De 57 especies, 16 tienen foto. Las demás siguen en revisión con especialistas y salen como Sin foto."
   },
   {
    "t": "Suculentas",
    "url": "/suculentas",
    "tipo": "Colección de especies",
-   "viene": "Las tarjetas de especies de /jardinsuculentas.",
-   "espera": "pilot",
+   "viene": "Texto redactado a partir del folleto y el tríptico del Jardín de suculentas y de Informacion de todos los espacios.docx, en 04/Fichas de espacios del campus.",
    "piezas": [
+    [
+     "Portada de sección",
+     "foto de la colección y botón al mosaico"
+    ],
     [
      "Sección",
      "introducción"
@@ -763,20 +925,70 @@ th { color: var(--ink2); font-size: .88rem; }
      "Colección que se muestra: Suculentas"
     ]
    ],
-   "ojo": "La historia del jardín va en su Ficha de jardín.",
+   "ojo": "La historia del jardín va en su Ficha de jardín. De 49 especies, 4 tienen foto confirmada; las demás siguen en revisión.",
    "zonas": [
     [
-     "Sección",
+     "Portada de sección",
      [
+      [
+       "Antetítulo",
+       "Itesodex · Campus Lab ITESO",
+       "t"
+      ],
       [
        "Título",
        "Suculentas",
        "t"
       ],
       [
+       "Subtítulo",
+       "Más de 100 especies que guardan agua para cuando no llueve.",
+       "t"
+      ],
+      [
+       "Botón 1, texto",
+       "Ver las especies",
+       "t"
+      ],
+      [
+       "Botón 1, enlace",
+       "#especies",
+       "t"
+      ],
+      [
+       "Foto",
+       "portada-suculentas",
+       "i"
+      ],
+      [
+       "Texto alternativo de la foto",
+       "Un agave valenciana en el Jardín de Suculentas, rodeado de otras plantas",
+       "t"
+      ],
+      [
+       "Crédito",
+       "Foto: Elia Natalia Fuentes González · Agave valenciana",
+       "t"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar el segundo botón",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "Sección",
+     [
+      [
+       "Título",
+       "Plantas que guardan agua",
+       "t"
+      ],
+      [
        "Cuerpo",
-       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
-       "n"
+       "Suculentus quiere decir jugoso, y el nombre no es casualidad: estas plantas, conocidas científicamente como xerófitas, evolucionaron para guardar agua en sus estructuras y sobrevivir donde casi no llueve. México es el país más diverso del mundo en cactáceas, con cerca de 700 especies de las cuales alrededor de 520 son endémicas (es decir, no viven en ningún otro lugar), y de las 200 especies conocidas de agaves, unas 150 están en nuestro territorio.\n\nEl Jardín de Suculentas del ITESO, a un costado del Auditorio Pedro Arrupe, reúne más de 100 especies, entre ellas alrededor de 40 cactáceas, 25 crasuláceas y 35 agaves, además de la colección completa de los agaves de Jalisco. Y creemos que vale la pena mirarlo también como una lección de riego: mientras un metro cuadrado de pasto pide de 5 a 6 litros de agua al día, a varias de estas especies les basta prácticamente con el agua de temporal. Entre sus ejemplares más relevantes está la Mammillaria jaliscana, una cactácea endémica de Jalisco, Michoacán y Zacatecas que crece en el bosque La Primavera y que la Lista Roja considera vulnerable.",
+       "t"
       ],
       [
        "Configuración",
@@ -807,7 +1019,6 @@ th { color: var(--ink2); font-size: .88rem; }
    "url": "/flores-silvestres",
    "tipo": "Colección de especies",
    "viene": "Ficha 1811074.",
-   "espera": "pilot",
    "piezas": [
     [
      "Sección",
@@ -835,7 +1046,7 @@ th { color: var(--ink2); font-size: .88rem; }
       ],
       [
        "Foto",
-       "Imagen guia aves silvestres (1).jpg",
+       "pagina-flores-silvestres",
        "i"
       ],
       [
@@ -860,15 +1071,19 @@ th { color: var(--ink2); font-size: .88rem; }
       ]
      ]
     ]
-   ]
+   ],
+   "ojo": "De 22 especies, 3 tienen foto confirmada; las demás salen como Sin foto."
   },
   {
    "t": "Insectos",
    "url": "/insectos",
    "tipo": "Colección de especies",
-   "viene": "Nueva. Hay 1,065 fotos, 599 confirmadas.",
-   "espera": "pilot",
+   "viene": "Texto redactado a partir de las cifras del proyecto Naturalista ITESO (consultadas el 4-nov-2026), Cruce (\"El poder vivificante de los bichos\") y la entrevista con la Mtra. Luz Pérez Lozano.",
    "piezas": [
+    [
+     "Portada de sección",
+     "foto de la colección y botón al mosaico"
+    ],
     [
      "Sección",
      "introducción"
@@ -879,20 +1094,70 @@ th { color: var(--ink2); font-size: .88rem; }
      "Colección que se muestra: Insectos"
     ]
    ],
-   "ojo": "Se arma aunque falten especies y crece sola. Su ficha usa fotos sin partes ni anillos.",
+   "ojo": "Se arma aunque falten especies y crece sola. Su ficha usa una sola foto, sin partes ni anillos. Hoy son 32 especies confirmadas.",
    "zonas": [
     [
-     "Sección",
+     "Portada de sección",
      [
+      [
+       "Antetítulo",
+       "Itesodex · Campus Lab ITESO",
+       "t"
+      ],
       [
        "Título",
        "Insectos",
        "t"
       ],
       [
+       "Subtítulo",
+       "Polinizan, descomponen y alimentan a las aves: conócelos de cerca.",
+       "t"
+      ],
+      [
+       "Botón 1, texto",
+       "Ver las especies",
+       "t"
+      ],
+      [
+       "Botón 1, enlace",
+       "#especies",
+       "t"
+      ],
+      [
+       "Foto",
+       "portada-insectos",
+       "i"
+      ],
+      [
+       "Texto alternativo de la foto",
+       "Un membrácido negro con manchas amarillas sobre un tallo",
+       "t"
+      ],
+      [
+       "Crédito",
+       "Foto: Gerardo Elizondo · Membrácido mexicano",
+       "t"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar el segundo botón",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "Sección",
+     [
+      [
+       "Título",
+       "Los que menos miramos",
+       "t"
+      ],
+      [
        "Cuerpo",
-       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
-       "n"
+       "Si contamos especies, los insectos son con mucha ventaja los animales más diversos del planeta (se conocen cerca de un millón y se calcula que faltan otros 9 millones por descubrir) y también los que menos miramos, o a los que miramos nada más para espantarlos. En los espacios del ITESO ya se han registrado en Naturalista más de 200 especies en más de 570 observaciones, es decir, casi una de cada cuatro especies que la comunidad ha documentado: mariposas y polillas, abejas y avispas, escarabajos, chinches, moscas y libélulas, desde la abeja europea y la mariposa monarca, que son las que más veces se han fotografiado, hasta las hormigas chicatanas.\n\nSu trabajo sostiene buena parte de todo lo demás, porque polinizan, descomponen y alimentan a las aves que vemos todos los días. Por eso el campus cuenta con jardines de polinizadores y por eso el Huerto Agroecológico Universitario siembra flores que no hay en los jardines centrales, al punto de que en ciertos momentos del año se alcanza a oír el zumbido. Esta colección apenas empieza y creemos que está bien que se note: aquí aparecen las especies que ya confirmamos en nuestras fotos y la lista seguirá creciendo, así que si te encuentras un insecto en el campus, tómale una foto y súbela a Naturalista ITESO.",
+       "t"
       ],
       [
        "Configuración",
@@ -922,7 +1187,7 @@ th { color: var(--ink2); font-size: .88rem; }
    "t": "Jardines",
    "url": "/jardines",
    "tipo": "Sección",
-   "viene": "/arboretum, que hoy nadie enlaza.",
+   "viene": "Texto redactado a partir de Cruce (\"Guardianes de la vida en el campus\" y \"Y el sitio favorito es…\"), Nombres de espacios.docx y las cédulas del Día del ITESO 2023.",
    "piezas": [
     [
      "Sección",
@@ -934,7 +1199,7 @@ th { color: var(--ink2); font-size: .88rem; }
      "Grupo de tarjetas: Jardines"
     ]
    ],
-   "ojo": "Incluye al Jardín Contemplativo; falta confirmar si es el que el equipo llama meditativo.",
+   "ojo": "La página /jardines ya existe con el texto de ejemplo: pega ahí este contenido. En SharePoint, el jardín meditativo es el Sendero de Meditación El Zopilote, un proyecto sin construir, así que no lleva tarjeta. El Jardín Contemplativo del inventario no tiene texto en ninguna fuente.",
    "zonas": [
     [
      "Sección",
@@ -946,12 +1211,12 @@ th { color: var(--ink2); font-size: .88rem; }
       ],
       [
        "Cuerpo",
-       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
-       "n"
+       "Los jardines del ITESO ocupan 22 hectáreas y de ellos se encargan 21 jardineros, pero no son un solo paisaje, porque cada uno responde a una historia y a una intención distintas. Hay arboretums plantados con un interés más científico que paisajístico, un jardín de suculentas que casi no pide riego, un epifitario para orquídeas y bromelias a un costado de Rectoría, jardines de polinizadores, un palmetum y una colección de helechos que se despliega detrás de la capilla, bajo el dosel de los árboles.\n\nCuando en 2023 le preguntamos a la comunidad por su lugar favorito, el primer sitio fue para el Arboretum Oriente, seguido del Arboretum Sur, el Jardín de los Olivos, la calzada Scheifler y el Jardín Central (cuya hondonada, por cierto, no está ahí por casualidad: tiene que ver con el agua). Aquí puedes conocer los jardines que ya tienen ficha, con su historia y sus especies, y creemos que vale la pena recorrerlos con calma, porque la mayoría de nosotros los atravesamos todos los días sin detenernos.",
+       "t"
       ],
       [
        "Foto",
-       "3382-2.jpg",
+       "pagina-jardines",
        "i"
       ],
       [
@@ -1005,7 +1270,7 @@ th { color: var(--ink2); font-size: .88rem; }
       ],
       [
        "Foto",
-       "Foto humedal 1.jpg",
+       "pagina-agua-humedal",
        "i"
       ],
       [
@@ -1035,7 +1300,7 @@ th { color: var(--ink2); font-size: .88rem; }
       ],
       [
        "Foto",
-       "ITESO_CICLO_AGUA.jpg",
+       "pagina-agua-ciclo",
        "i"
       ],
       [
@@ -1065,7 +1330,7 @@ th { color: var(--ink2); font-size: .88rem; }
       ],
       [
        "Foto",
-       "Grafico+pasto+1.png",
+       "pagina-agua-pasto",
        "i"
       ],
       [
@@ -1095,7 +1360,7 @@ th { color: var(--ink2); font-size: .88rem; }
       ],
       [
        "Foto",
-       "Grafico+pozo+de+absorción.png",
+       "pagina-agua-pozo",
        "i"
       ],
       [
@@ -1174,7 +1439,7 @@ th { color: var(--ink2); font-size: .88rem; }
    "t": "Huerto Universitario",
    "url": "/huerto",
    "tipo": "Diseño propio",
-   "viene": "Nueva. Entrevista a la Mtra. Luz en 04/Fichas de espacios del campus/Huerto Universitario y notas de Aranza en Pendientes becarios.",
+   "viene": "Borrador redactado a partir de la entrevista con la Mtra. Luz Pérez Lozano, Huerto Universitario.docx (Eric Alvarado y Aranza), la ficha oficial del ITESO (group_id=7111938) y Cruce (\"Conectando con la vida a través de la agroecología\" y \"Lo que viene para 2024\").",
    "piezas": [
     [
      "Portada de sección",
@@ -1186,17 +1451,12 @@ th { color: var(--ink2); font-size: .88rem; }
     ],
     [
      "Rejilla de tarjetas",
-     "quiénes trabajan aquí",
+     "quiénes participan",
      "Grupo de tarjetas: Huerto"
     ],
     [
      "Pasos",
      "cómo apoyar"
-    ],
-    [
-     "Línea de tiempo",
-     "talleres y actividades, con su propio CSV",
-     "URL del CSV: /documents/d/campuslab/fechas-huerto"
     ],
     [
      "Preguntas",
@@ -1212,7 +1472,7 @@ th { color: var(--ink2); font-size: .88rem; }
      "A dónde lleva: https://campuslab.iteso.mx/huerto"
     ]
    ],
-   "ojo": "No es un jardín más: aquí trabajan personas que siempre necesitan apoyo. Sus textos se definen con ellas.",
+   "ojo": "No es un jardín más: aquí trabajan personas que siempre necesitan apoyo, así que el texto se publica cuando lo lean la Mtra. Luz y el CHAU. Las tarjetas hablan de grupos y no de personas para no necesitar permisos. La Línea de tiempo se agrega cuando haya fechas de talleres: crea fechas-huerto con las columnas de fechas-naturalista. El correo de contacto es campus.lab@iteso.mx; luzperez@iteso.mx se publica solo si ella lo autoriza.",
    "zonas": [
     [
      "Portada de sección",
@@ -1224,8 +1484,8 @@ th { color: var(--ink2); font-size: .88rem; }
       ],
       [
        "Subtítulo",
-       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
-       "n"
+       "Un laboratorio vivo que nació de las ganas de un grupo de estudiantes y que sigue creciendo gracias a quienes se animan a meter las manos en la tierra.",
+       "t"
       ],
       [
        "Botón 1, texto",
@@ -1239,13 +1499,23 @@ th { color: var(--ink2); font-size: .88rem; }
       ],
       [
        "Foto",
-       "Una foto del Huerto, con permiso de quienes aparezcan",
-       "n"
+       "huerto-portada",
+       "i"
       ],
       [
        "Crédito",
-       "Nombre de quien tomó la foto",
+       "Las fotos del 6 de marzo de 2026 no traen autor en la base de datos: pregúntale a Maya quién las tomó y escríbelo aquí",
        "n"
+      ],
+      [
+       "Antetítulo",
+       "Campus Lab ITESO · laboratorio vivo",
+       "t"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar el segundo botón",
+       "c"
       ]
      ]
     ],
@@ -1254,8 +1524,23 @@ th { color: var(--ink2); font-size: .88rem; }
      [
       [
        "Cuerpo",
-       "Base: Entrevista Mtra Luz Huerto.xlsx, en 04/Fichas de espacios del campus/Huerto Universitario. El texto final lo aprueban quienes trabajan ahí",
-       "n"
+       "Hace unos 16 años, un colectivo de entre 15 y 20 estudiantes pidió un espacio en el campus para aprender a producir alimentos de manera ecológica, de forma autónoma y desde la práctica (porque hay cosas que no se aprenden leyéndolas), y con el apoyo de Lydia Hernández, entonces coordinadora de Ingeniería Ambiental, de Jaime Morales, del Cifovis, y del equipo de jardinería de la universidad nació lo que hoy conocemos como el Huerto Agroecológico Universitario. Durante años lo sostuvo ese mismo grupo, el Colectivo del Huerto Agroecológico Universitario (CHAU), hasta que en 2022 el ITESO lo asumió como parte activa de su vida académica, conservando el nombre que ya tenía y la autonomía del colectivo. Desde entonces lo coordina la Mtra. Luz Pérez Lozano y, tras mudarse de un terreno de 400 metros cuadrados a otro de 4,000, detrás de las canchas de futbol de la zona sur del campus, el huerto sigue en plena rehabilitación.\n\nAquí se cultivan hortalizas, plantas medicinales y aromáticas, maíz y otros granos, sin insumos químicos y con semillas de polinización abierta; también se producen abonos orgánicos y se mantiene un banco de semillas que sirve para la siembra del propio huerto y para apoyar otros huertos urbanos de la ciudad. Todo parte del cuidado del suelo y del agua: el suelo, que durante más de un siglo hemos tratado como algo sucio y desechable, es en realidad un espacio vivo del que todos dependemos, y cuidarlo significa cuidar a los microorganismos, a las plantas y, con ellas, a los insectos y las aves que vienen a buscar aquí las flores y los frutos que no encuentran en el campus central.\n\nCerca de 30 grupos de distintas áreas usan hoy este espacio, desde materias de Nutrición, Arquitectura y Biotecnología hasta Proyectos de Aplicación Profesional y fondos de investigación, y el huerto forma parte de redes como la de Huertos Universitarios Jesuitas y la Red Mexicana de Huertos de Instituciones de Educación Superior. Creemos que su cosecha más valiosa sigue siendo el aprendizaje (tanto lo técnico como lo que implica trabajar la tierra en colectivo), y la Mtra. Luz lo dice mejor que nosotros: “Yo lo veo como la biblioteca”, un espacio donde cualquier persona pueda entrar a aprender, explorar e investigar desde su propia disciplina.",
+       "t"
+      ],
+      [
+       "Título",
+       "Qué es",
+       "t"
+      ],
+      [
+       "Foto",
+       "huerto-tomates",
+       "i"
+      ],
+      [
+       "Configuración",
+       "Desactiva Mostrar botón",
+       "c"
       ]
      ]
     ],
@@ -1264,13 +1549,18 @@ th { color: var(--ink2); font-size: .88rem; }
      [
       [
        "Título",
-       "Quiénes trabajan aquí",
+       "Quiénes participan",
        "t"
       ],
       [
        "Tarjetas",
-       "Agrega filas con Grupo = Huerto en tarjetas-campuslab, con el permiso de cada persona",
+       "Ya están en tarjetas-campuslab con Grupo = Huerto",
        "n"
+      ],
+      [
+       "Antetítulo",
+       "Un espacio compartido",
+       "t"
       ]
      ]
     ],
@@ -1283,9 +1573,39 @@ th { color: var(--ink2); font-size: .88rem; }
        "t"
       ],
       [
-       "Pasos 1, 2 y 3",
-       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
-       "n"
+       "Antetítulo",
+       "Hay lugar para más manos",
+       "t"
+      ],
+      [
+       "Paso 1, título",
+       "Ven a conocerlo",
+       "t"
+      ],
+      [
+       "Paso 1, texto",
+       "Escríbenos a campus.lab@iteso.mx y te decimos cuándo puedes visitarlo. En los recorridos se prueba lo que se va encontrando, porque casi todo lo que hay se puede comer, aunque no lo reconozcamos.",
+       "t"
+      ],
+      [
+       "Paso 2, título",
+       "Súmate al trabajo",
+       "t"
+      ],
+      [
+       "Paso 2, texto",
+       "Cualquier persona del ITESO puede unirse como voluntaria al Colectivo del Huerto o cursar Producción sostenible y saludable de alimentos, abierta a todas las carreras. Siempre hacen falta manos para picar suelo duro, sembrar y cuidar.",
+       "t"
+      ],
+      [
+       "Paso 3, título",
+       "Trae un proyecto",
+       "t"
+      ],
+      [
+       "Paso 3, texto",
+       "Todo lo que se hace en el huerto va de la mano de un grupo de estudiantes: una materia, un PAP, un FAI o un proyecto final. Cuéntanos tu idea y vemos cómo aterrizarla.",
+       "t"
       ]
      ]
     ],
@@ -1293,13 +1613,49 @@ th { color: var(--ink2); font-size: .88rem; }
      "Preguntas y contacto",
      [
       [
-       "Texto",
-       "Por escribir: pídelo al equipo. Mientras no esté, no publiques la página.",
+       "Antetítulo",
+       "Antes de venir",
+       "t"
+      ],
+      [
+       "Título",
+       "Preguntas frecuentes",
+       "t"
+      ],
+      [
+       "Frase de ayuda",
+       "¿Te quedó una duda? Escríbenos a campus.lab@iteso.mx",
+       "t"
+      ],
+      [
+       "Preguntas",
+       "¿Dónde está?\nDetrás de las canchas de futbol de la zona sur del campus. El huerto se mudó a este terreno de 4,000 metros cuadrados y sigue en rehabilitación, así que algunas zonas pueden estar en obra.\n\n¿Quién puede participar?\nCualquier persona de la comunidad ITESO. La mayoría son estudiantes de distintas carreras, pero también participan docentes y personal.\n\n¿Necesito saber de agricultura?\nNo. El huerto existe precisamente para aprender haciendo, de manera compartida y junto a quienes ya llevan tiempo aquí.\n\n¿Puedo traer a mi grupo o hacer aquí un proyecto?\nSí. Ya trabajan aquí materias, PAP y FAI de muchas áreas, y todo proyecto debe involucrar a un grupo de estudiantes. Escríbenos antes para acordar el espacio y el acompañamiento.\n\n¿Por qué se llama agroecológico?\nPorque aquí se producen alimentos cuidando el suelo, el agua y la biodiversidad, sin insumos químicos y con semillas de polinización abierta. La agroecología también es una forma de recuperar saberes tradicionales y de decidir qué sembramos y qué comemos.\n\n¿Qué llevo?\nTu propia botella o recipiente. El huerto busca no generar residuos de un solo uso: si traes un desechable, regrésalo contigo al campus central.",
+       "t"
+      ],
+      [
+       "Cómo pegarlas",
+       "Después de pegar, marca cada pregunta como Encabezado 3",
        "n"
+      ],
+      [
+       "Sección de contacto, título",
+       "Escríbenos",
+       "t"
+      ],
+      [
+       "Sección de contacto, cuerpo",
+       "Si quieres visitar el huerto, sumarte o proponer un proyecto, escribe a campus.lab@iteso.mx y te ponemos en contacto con quienes lo coordinan.",
+       "t"
+      ],
+      [
+       "Sección de contacto, Configuración",
+       "Desactiva Mostrar foto y Mostrar botón",
+       "c"
       ]
      ]
     ]
-   ]
+   ],
+   "espera": "Falta el visto de la Mtra. Luz y el CHAU"
   },
   {
    "t": "Experiencias en el campus",
@@ -1463,10 +1819,9 @@ th { color: var(--ink2); font-size: .88rem; }
   },
   {
    "t": "Ficha de especie",
-   "url": "/w/<especie>",
-   "tipo": "Plantilla de visualización, una sola para todas",
+   "url": "/especie",
+   "tipo": "Página de contenido, una sola para todas las especies",
    "viene": "Reemplaza 309 fichas y da ficha propia a las aves.",
-   "espera": "pilot",
    "piezas": [
     [
      "Foto por partes",
@@ -1482,14 +1837,14 @@ th { color: var(--ink2); font-size: .88rem; }
     ],
     [
      "Mapa chico",
-     "dónde está"
+     "dónde está; solo árboles"
     ],
     [
      "Floración por mes",
      ""
     ]
    ],
-   "ojo": "Foto por partes y Anillos pueden ir juntos en una Cuadrícula de dos columnas. Agregar una especie será llenar un formulario, sin armar la página.",
+   "ojo": "Se ve agregando ?id= a la dirección, por ejemplo /especie?id=tabebuia-rosea; en el editor se ve la especie de muestra. Foto por partes y Anillos pueden ir juntos en una Cuadrícula de dos columnas. Anillos, Floración y Mapa chico se ocultan solos cuando no aplican. Es una solución temporal que no estorba al piloto: si gana Objetos o Contenidos Web, las fichas pasan a /w/<especie> sin cambiar los fragmentos.",
    "zonas": [
     [
      "Todas las piezas",
@@ -1505,10 +1860,9 @@ th { color: var(--ink2); font-size: .88rem; }
   },
   {
    "t": "Ficha de jardín",
-   "url": "/w/<jardín>",
-   "tipo": "Plantilla de visualización",
+   "url": "/arboretum-oriente, /arboretum-sur y /jardin-suculentas",
+   "tipo": "Página informativa, una por jardín",
    "viene": "Arboretum Oriente (22626706, 22626853), Sur (22691141, 22691122) y Suculentas (2945336, 2945262).",
-   "espera": "pilot",
    "piezas": [
     [
      "Sección",
@@ -1517,11 +1871,7 @@ th { color: var(--ink2); font-size: .88rem; }
     [
      "Mosaico de especies",
      "las del jardín",
-     "Colección que se muestra: la del jardín"
-    ],
-    [
-     "Mapa chico",
-     ""
+     "ver el bloque de cada jardín"
     ]
    ],
    "zonas": [
@@ -1537,6 +1887,11 @@ th { color: var(--ink2); font-size: .88rem; }
        "Cuerpo",
        "El Arboretum Oriente del ITESO es un tesoro botánico dentro de la Zona Metropolitana de Guadalajara. Con más de 400 árboles de más de 45 familias botánicas distintas, su importancia radica en la presencia de especies endémicas de Jalisco, árboles que desempeñan un papel fundamental en la conservación de la biodiversidad local, contribuyen a la protección de otras especies nativas (como aves e insectos) y resultan esenciales para la preservación de la identidad ecológica de la región. Cuenta además con algunas especies introducidas de otras partes que coexisten en armonía con el entorno.\n\nSe ubica entre el edificio W y las canchas deportivas del campus.\n\nEste Arboretum se comenzó a desarrollar en 1995 a partir de donaciones de Óscar Valencia, egresado del ITESO y gran conocedor de la vegetación de Jalisco, comprometido con la conservación y comprensión de la biodiversidad local. Su acomodo responde a un interés científico más que paisajístico, y como la mayor parte de los espacios arbolados del ITESO, ha sido desarrollado por Rodolfo Chávez con el apoyo de Juan Gabriel Morales y sus compañeros jardineros.",
        "t"
+      ],
+      [
+       "Mosaico, Configuración",
+       "Solo las de este jardín: Arboretum II",
+       "c"
       ]
      ]
     ],
@@ -1552,6 +1907,11 @@ th { color: var(--ink2); font-size: .88rem; }
        "Cuerpo",
        "El Arboretum Sur del ITESO, conocido también como el Jardín del Q, es el segundo arboreto del campus y una extensión del Arboretum Oriente. Se ubica en el área central entre los edificios Q5, Q, la Biblioteca y el S.\n\nAlberga 305 árboles de 80 especies distintas.\n\nSe comenzó a desarrollar en 2005, una década después que el Arboretum Oriente, a partir de donaciones de Óscar Valencia, egresado del ITESO y gran conocedor de la vegetación de Jalisco, comprometido con la conservación y comprensión de la biodiversidad local. Su acomodo responde a un interés científico más que paisajístico, y como la mayor parte de los espacios arbolados del ITESO, ha sido desarrollado por Rodolfo Chávez con el apoyo de Juan Gabriel Morales y sus compañeros jardineros.",
        "t"
+      ],
+      [
+       "Mosaico, Configuración",
+       "Solo las de este jardín: Arboretum Bonsai",
+       "c"
       ]
      ]
     ],
@@ -1567,43 +1927,25 @@ th { color: var(--ink2); font-size: .88rem; }
        "Cuerpo",
        "El Jardín de suculentas del ITESO es fruto del compromiso con la conservación y el desarrollo ecológico del ITESO y el trabajo colaborativo de expertos y la comunidad. A partir de viajes de exploración y recolección para la preservación de agaves en Jalisco, Juan Gabriel Morales, empleado del ITESO y Miguel Cházaro uno de los mayores conocedores de estas plantas en México, proponen en 2012 junto con el entonces encargado de jardinería de la universidad Rodolfo Chávez destinar algún espacio universitario para la colección; no obstante no es hasta 2016 que es aceptado, cuando Miriam Mancha, estudiante de ingeniería ambiental y recién elegida como representante de alumnos, propone el proyecto a rectoría.\n\nDesde entonces se ha desarrollado a partir de recursos universitarios, y de alumnos, exalumnos, maestros y padres de familia, que han hecho donaciones, labrado y mantenido el espacio.\n\nSemana a semana hay un colectivo que los miércoles a las 11 se reúne para convivir, aprender y dar mantenimiento y desarrollo de este espacio.",
        "t"
+      ],
+      [
+       "Mosaico, Configuración",
+       "Colección que se muestra: Suculentas",
+       "c"
       ]
      ]
     ]
-   ]
+   ],
+   "ojo": "Son tres páginas con la misma receta. En cada una, Mosaico lleva el valor de su bloque; el inventario llama Arboretum II al Oriente y Arboretum Bonsai al Sur."
   },
   {
    "t": "Edición del concurso",
-   "url": "/w/naturalista-<año>",
-   "tipo": "Plantilla de visualización",
-   "viene": "Galerías de 2023 y 2025.",
-   "espera": "pilot",
-   "piezas": [
-    [
-     "Sección",
-     "convocatoria"
-    ],
-    [
-     "Galería",
-     "ganadores y finalistas"
-    ],
-    [
-     "Línea de tiempo",
-     "fechas"
-    ]
-   ],
-   "zonas": [
-    [
-     "Todas las piezas",
-     [
-      [
-       "Contenido",
-       "Lo definen los CSV de cada edición; se detalla cuando exista la plantilla",
-       "n"
-      ]
-     ]
-    ]
-   ]
+   "url": "/naturalista#galeria",
+   "tipo": "Ya la cubre la landing Naturalista",
+   "viene": "La Galería de /naturalista ya trae una pestaña por año (2023 y 2025) y la Línea de tiempo trae sus fechas.",
+   "piezas": [],
+   "estado": "no",
+   "ojo": "No hace falta armar una página por edición. Para 2027 basta con agregar filas a galeria-naturalista y fechas-naturalista."
   },
   {
    "t": "Explorador de especies",
@@ -1629,13 +1971,13 @@ th { color: var(--ink2); font-size: .88rem; }
   "use strict";
   var D = JSON.parse(document.getElementById("datos").textContent);
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var ETQ = { ya: "Se puede armar ya", falta: "Falta decidir cómo se guardan las especies", pub: "Ya publicada", no: "No se arma por ahora" };
+  var ETQ = { ya: "Se puede armar ya", falta: "Falta algo", pub: "Ya publicada", no: "No se arma por ahora" };
   D.recetas.forEach(function (r) {
     r.faltan = r.piezas.filter(function (p) { return !D.listas[p[0]]; }).map(function (p) { return p[0]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
     r.e = r.estado || (r.faltan.length || r.espera ? "falta" : "ya");
   });
   var tarjeta = function (r) {
-    var nota = r.e === "falta" ? (r.faltan.length === 1 ? "Falta 1 pieza" : r.faltan.length ? "Faltan " + r.faltan.length + " piezas" : "Falta el piloto") : ETQ[r.e];
+    var nota = r.e === "falta" ? (r.faltan.length === 1 ? "Falta 1 pieza" : r.faltan.length ? "Faltan " + r.faltan.length + " piezas" : r.espera) : ETQ[r.e];
     return '<details class="card" data-e="' + r.e + '"><summary><h3>' + esc(r.t) + "</h3><code>" + esc(r.url) + '</code><span class="tag ' + r.e + '">' + esc(nota) + "</span></summary>" +
       '<div class="cuerpo"><div><h4>Se arma con</h4><p>' + esc(r.tipo) + "</p></div><div><h4>De dónde sale</h4><p>" + esc(r.viene) + "</p></div>" +
       (r.piezas.length ? "<div><h4>Piezas, en orden</h4><ol>" + r.piezas.map(function (p) {
@@ -1648,7 +1990,7 @@ th { color: var(--ink2); font-size: .88rem; }
           return "<dt>" + esc(z[0]) + "</dt><dd>" + v + "</dd>";
         }).join("") + "</dl></div>";
       }).join("") + "</div>" : "") +
-      (r.espera ? '<p class="muted">Espera la decisión de cómo se guarda cada especie.</p>' : "") +
+      (r.espera ? '<p class="muted">' + esc(r.espera) + ".</p>" : "") +
       (r.ojo ? "<div><h4>Ojo</h4><p>" + esc(r.ojo) + "</p></div>" : "") + "</div></details>";
   };
   var cont = document.getElementById("recetas"), filtros = document.getElementById("filtros");

@@ -4,7 +4,7 @@
   if (!sec) return;
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var enEditor = !!fragmentElement.closest(".page-editor");
-  var urlDatos = (sec.dataset.datos || "").trim() || "/documents/d/campuslab/arboles-2";
+  var urlDatos = (sec.dataset.datos || "").trim() || "/documents/d/campuslab/especies";
   var PARTES = ["fruto", "flor", "hoja", "tronco", "arbol_completo"]; /* de la médula hacia la corteza */
   var NOM = { arbol_completo: "Árbol completo", tronco: "Tronco", hoja: "Hoja", flor: "Flor", fruto: "Fruto" };
   var foto = function (nombre, tam) { return "/documents/d/campuslab/" + encodeURIComponent(nombre) + (tam === "chica" ? "?imageThumbnail=1" : tam === "grande" ? "?imagePreview=1" : ""); };
@@ -52,7 +52,7 @@
 
   conDatos(function (D) {
     var e = especie(D), el = sec.querySelector(".cl-anillos");
-    if (!e) { el.hidden = true; return; }
+    if (!e || (e.grupo && e.grupo !== "Árboles" && e.grupo !== "Palmas")) { sec.style.display = "none"; return; }
     var sel = e.partes[e.partes.length - 1] || null;
     var elige = function (p, callado) { sel = p; anillos.mount(el, e, sel, elige); if (!callado) document.dispatchEvent(new CustomEvent("cl-parte", { detail: p })); };
     document.addEventListener("cl-parte", function (ev) { if (ev.detail !== sel && e.fotos[ev.detail]) elige(ev.detail, true); });

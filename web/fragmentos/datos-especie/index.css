@@ -7,3 +7,8 @@
 .cl-de2-c a.cl-de2-i { color: var(--cl-acc); text-underline-offset: 3px; justify-self: start; }
 .cl-f .cl-de2-d { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; margin-top: 14px; padding: 16px; max-width: 80ch; background: var(--cl-sf); border: 1px solid var(--cl-line); border-radius: var(--cl-r); }
 .cl-de2-d dt { color: var(--cl-ink2); }
+
+.cl-de2-canto { margin: 16px 0 0; display: grid; gap: 6px; }
+.cl-de2-canto figcaption { font-family: var(--cl-font-sb); font-weight: 600; }
+.cl-de2-canto audio { width: 100%; max-width: 420px; }
+.cl-de2-canto p { font-size: calc(.85 * var(--cl-u)); }

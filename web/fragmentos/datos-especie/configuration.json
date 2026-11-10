@@ -8,7 +8,7 @@
           "label": "URL de los datos de especies (Documentos y Medios)",
           "type": "text",
           "dataType": "string",
-          "defaultValue": "/documents/d/campuslab/arboles-2"
+          "defaultValue": "/documents/d/campuslab/especies"
         },
         {
           "name": "muestra",

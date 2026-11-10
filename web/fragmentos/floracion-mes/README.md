@@ -7,4 +7,4 @@ Doce barras con los meses en que más se ha observado la especie con flor. Se ac
 | Título | Clic |
 | Dónde se cuenta | Configuración > Lugar. Por omisión, México |
 
-Con menos de 3 observaciones avisa que aún no hay datos. Es una aproximación con observaciones de personas, no un registro del campus.
+En aves e insectos se oculta solo. Con menos de 3 observaciones avisa que aún no hay datos. Es una aproximación con observaciones de personas, no un registro del campus.

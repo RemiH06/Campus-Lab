@@ -3,7 +3,8 @@
   "descripcion": "Receta de la plantilla de especie. Para verla: agregar ?id=<especie> a la dirección.",
   "json": {
     "/documents/d/campuslab/arboles-2": "catalogo/salida/liferay_subir/arboles/arboles.json",
-    "/documents/d/campuslab/mapa-campus": "catalogo/salida/liferay_subir/arboles/mapa-campus.json"
+    "/documents/d/campuslab/mapa-campus": "catalogo/salida/liferay_subir/arboles/mapa-campus.json",
+    "/documents/d/campuslab/especies": "catalogo/salida/liferay_subir/especies/especies.json"
   },
   "fragmentos": [
     {
@@ -24,5 +25,6 @@
     {
       "fragmento": "mapa-chico"
     }
-  ]
+  ],
+  "documentos": "catalogo/salida/liferay_subir/especies/fotos"
 }

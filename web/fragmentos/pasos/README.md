@@ -18,4 +18,4 @@ Son siempre tres pasos. Si se necesitan más o menos, pedirlo a quien mantiene e
 
 ## Para quien mantiene el código
 
-Sin JavaScript. Necesita el Marco en la página.
+Sin JavaScript. Necesita el Marco en la página. Tiene la dirección `#apoyar`, a la que lleva el botón de la página del Huerto.

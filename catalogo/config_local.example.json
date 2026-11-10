@@ -7,5 +7,6 @@
   "ruta_sharepoint_sincronizado": "RUTA_A_LA_BIBLIOTECA_SINCRONIZADA_DE_SHAREPOINT",
   "ruta_destino_reestructura": "RUTA_DE_LA_CARPETA_NUEVA_FUERA_DE_ONEDRIVE",
   "ruta_fotos_luis_ponciano": "RUTA_A_LA_CARPETA_COMPARTIDA_DE_FOTOS_DE_LUIS_PONCIANO_EN_ONEDRIVE",
-  "ruta_fotos_recorrido": "C:\\ruta\\a\\perso\\recorrido_2026"
+  "ruta_fotos_recorrido": "C:\\ruta\\a\\perso\\recorrido_2026",
+  "xeno_canto_api_key": "la key gratuita de tu cuenta en xeno-canto.org"
 }
