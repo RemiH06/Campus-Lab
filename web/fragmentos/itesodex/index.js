@@ -77,7 +77,7 @@
         '<i data-k="con_foto" style="width:' + p("con_foto") + '"></i><i data-k="en_inaturalist" style="width:' + p("en_inaturalist") + '"></i><i data-k="se_busca" style="width:' + p("se_busca") + '"></i></span></li>';
     };
     resumen.innerHTML = '<p class="cl-dex-total"><b>' + oficial.length + "</b> especies en la lista oficial: <b>" + tot.con_foto + "</b> ya fotografiadas, <b>" + tot.en_inaturalist + "</b> solo en iNaturalist y <b>" + tot.se_busca + "</b> que se buscan." +
-      (extras ? " Además, <b>" + extras + "</b> especies registradas en iNaturalist que aún no están en la lista." : "") + "</p>" +
+      (extras ? " Además, en iNaturalist hay <b>" + extras + "</b> especies observadas en el ITESO que todavía no forman parte del registro oficial." : "") + "</p>" +
       '<ul class="cl-dex-grupos">' + Object.keys(por).map(function (k) { return barra(k, por[k], por[k].n); }).join("") + "</ul>" +
       '<p class="cl-dex-leyenda" aria-hidden="true"><span data-k="con_foto">Ya fotografiadas</span><span data-k="en_inaturalist">Solo en iNaturalist</span><span data-k="se_busca">Se buscan</span></p>';
     var fila = controles.querySelector('[data-filtro="grupo"]');

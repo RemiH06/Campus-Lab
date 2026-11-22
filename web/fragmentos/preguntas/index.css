@@ -14,4 +14,8 @@
 .cl-faq-item[open] summary::after { transform: rotate(225deg) translateY(-3px); }
 .cl-faq-resp { padding: 0 0 16px; max-width: 66ch; }
 .cl-faq-resp > * + * { margin-top: .6em; }
+.cl-faq-texto ul, .cl-faq-texto ol { margin: .4em 0 0; padding-left: 1.3em; }
+.cl-faq-texto ul { list-style: disc; }
+.cl-faq-texto ol { list-style: decimal; }
+.cl-faq-texto li + li { margin-top: .35em; }
 @media (max-width: 860px) { .cl-faq-caja { grid-template-columns: minmax(0, 1fr); } }

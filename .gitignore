@@ -32,3 +32,6 @@ web/contenidos/JardinSuculentas/*
 
 __pycache__/
 node_modules/
+
+# Documentos de trabajo de Naturalista (convocatorias, borradores): no van a git
+web/contenidos/naturalista/*.docx

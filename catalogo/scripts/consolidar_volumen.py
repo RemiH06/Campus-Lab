@@ -137,8 +137,19 @@ def plan_sueltos(con, cache):
 
     alta = p.accion == "ALTA"
     rutas_alta = [str(GALERIA / a) for a in p.archivo[alta]]
+    cache_d = SALIDA / "f3" / "dhash_sueltos.json"  # para no releer ~10 GB por la red en cada corrida
+    previos = json.loads(cache_d.read_text(encoding="utf-8")) if cache_d.exists() else {}
+    # Una lectura fallida (red caída a media corrida) no se queda guardada: se vuelve a intentar
+    previos = {r: h for r, h in previos.items() if h is not None}
+    faltan = [r for r in rutas_alta if r not in previos]
+    print(f"dHash: {len(faltan):,} por leer", flush=True)
     with ThreadPoolExecutor(6) as hilos:
-        hashes = list(hilos.map(dhash_archivo, rutas_alta))
+        for n, (r, h) in enumerate(zip(faltan, hilos.map(dhash_archivo, faltan)), 1):
+            previos[r] = h
+            if n % 50 == 0 or n == len(faltan):
+                cache_d.write_text(json.dumps(previos), encoding="utf-8")
+                print(f"  {n:,}/{len(faltan):,}", flush=True)
+    hashes = [previos[r] for r in rutas_alta]
     con_hash = [i for i, h in enumerate(hashes) if h is not None]
     if con_hash and hashes_vol:
         dist = distancias_hash([hashes[i] for i in con_hash], hashes_vol)
@@ -147,6 +158,10 @@ def plan_sueltos(con, cache):
             if dist[k, j] <= 3:
                 idx = p.index[alta][i]
                 p.loc[idx, ["accion", "igual_a", "distancia"]] = ["PARECIDA", rutas_vol[j], int(dist[k, j])]
+    # Decisión de Remi (19-nov): el RAW es el original de verdad aunque su JPG ya esté en el catálogo; entra también
+    # y se marca en archivos_no_procesables para que las herramientas sigan usando el JPG
+    raw = (p.accion == "PARECIDA") & p.archivo.str.lower().str.endswith(RAW)
+    p.loc[raw, "accion"] = "ALTA"
 
     def destino(a):
         partes = PureWindowsPath(a).parts
@@ -156,8 +171,20 @@ def plan_sueltos(con, cache):
         ruta_original = "Y:\\Galería\\" + a.replace("/", "\\")
         return nombre_nuevo(rama, ruta_original, ext), AUTOR_CARPETA.get(carpeta), ruta_original
 
+    # No son fotos originales: se quedan donde están hasta que Remi decida
     alta = p.accion == "ALTA"
-    p.loc[alta, ["nombre_volumen", "autor_id", "ruta_original"]] = [destino(a) for a in p.archivo[alta]]
+    p.loc[alta & p.archivo.str.contains("Ilustraciones Birds of the World"), "accion"] = \
+        "NO ALTA (ilustraciones de terceros)"
+    p.loc[alta & p.archivo.str.contains("WEB ESCALADAS"), "accion"] = "VERSION WEB (revisar)"
+
+    # Foto del catálogo de la que es copia: su ruta suelta se guarda en fotos_rutas_previas antes de la cuarentena
+    ids = dict(con.execute("SELECT ruta_actual, id FROM fotos"))
+    p["foto_id"] = p.get("igual_a", pd.Series(index=p.index, dtype=object)).map(ids)
+
+    alta = p.accion == "ALTA"
+    datos = pd.DataFrame([destino(a) for a in p.archivo[alta]], index=p.index[alta],
+                         columns=["nombre_volumen", "autor_id", "ruta_original"], dtype=object)
+    p = p.join(datos)
     return p, cache
 
 
@@ -193,13 +220,20 @@ def main():
     cache = leer_cache()
     sueltos, cache = plan_sueltos(con, cache)
     repetidas, cache = plan_repetidas(con, cache)
+    # Regla de Maya: copias del concurso cuyo original en el catálogo aún no tiene crédito; el título y el seudónimo
+    # solo vienen en el nombre de la copia suelta
+    con_credito = {i for (i,) in con.execute("SELECT foto_id FROM fotos_concurso")}
+    sin_credito = sueltos[(sueltos.accion == "REPETIDA") & sueltos.archivo.str.contains("Concurso")
+                          & ~sueltos.foto_id.isin(con_credito)]
     with pd.ExcelWriter(PLAN) as xl:
         sueltos.groupby("accion").tamano.agg(archivos="size", GB=lambda s: round(s.sum() / 1e9, 2)).to_excel(
             xl, sheet_name="Resumen")
         sueltos.drop(columns=["sha1"]).sort_values(["accion", "archivo"]).to_excel(xl, sheet_name="Sueltos",
                                                                                     index=False)
         repetidas.to_excel(xl, sheet_name="Repetidas en catalogo", index=False)
+        sin_credito[["foto_id", "archivo", "igual_a"]].to_excel(xl, sheet_name="Concurso sin credito", index=False)
     print(sueltos.groupby("accion").tamano.agg(["size", "sum"]).to_string())
+    print(f"Concurso sin crédito en la BD (título en el nombre suelto): {len(sin_credito)}")
     n_grupos = repetidas.grupo.nunique() if len(repetidas) else 0
     print(f"Repetidas en el catálogo: {n_grupos} grupos, {len(repetidas) - n_grupos} filas de más")
     print(f"Plan: {PLAN}")
@@ -210,11 +244,18 @@ def main():
     resp = RUTA_BD.with_name(f"campuslab_volumen_respaldo_{date.today():%Y%m%d}_antes_consolidar.db")
     if not resp.exists():
         shutil.copy2(RUTA_BD, resp)
+    con.execute("""CREATE TABLE IF NOT EXISTS fotos_rutas_previas (foto_id INTEGER NOT NULL, ruta TEXT NOT NULL,
+                   motivo TEXT, registrada TEXT, UNIQUE (foto_id, ruta))""")
+    con.commit()
     for f in sueltos.itertuples():
         origen = GALERIA / f.archivo
         if not origen.exists():
             continue  # ya se movió en una corrida anterior
         if f.accion.startswith(("REPETIDA", "CUARENTENA")):
+            if not pd.isna(f.foto_id):  # la carpeta y el nombre de la copia (seudónimo, título) no se pierden
+                con.execute("INSERT OR IGNORE INTO fotos_rutas_previas VALUES (?, ?, 'copia idéntica suelta', ?)",
+                            (int(f.foto_id), "Y:\\Galería\\" + f.archivo.replace("/", "\\"), str(date.today())))
+                con.commit()
             destino = CUARENTENA / f.archivo
             destino.parent.mkdir(parents=True, exist_ok=True)
             os.replace(origen, destino)
@@ -227,6 +268,12 @@ def main():
                            tamano_bytes, origen) VALUES (?, ?, ?, 1, 'pendiente', ?, ?)""",
                         (str(destino).replace("/", "\\"), f.ruta_original,
                          None if pd.isna(f.autor_id) else int(f.autor_id), f.tamano, FUENTE))
+            ext = destino.suffix.lower()
+            if ext in RAW:
+                foto_id = con.execute("SELECT id FROM fotos WHERE ruta_actual = ?",
+                                      (str(destino).replace("/", "\\"),)).fetchone()[0]
+                con.execute("INSERT OR IGNORE INTO archivos_no_procesables (foto_id, categoria, extension) "
+                            "VALUES (?, 'raw_heic', ?)", (foto_id, ext))
             con.commit()  # fila por fila: otra herramienta puede estar usando la BD
     print("Aplicado. La cuarentena está en", CUARENTENA)
 

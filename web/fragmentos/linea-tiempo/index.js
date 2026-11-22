@@ -26,7 +26,7 @@
       if (!r.edicion || !a || (r.hasta && !b)) { malas.push(r._fila); return; }
       (ed[r.edicion] = ed[r.edicion] || []).push({ a: a, b: b, etapa: r.etapa, detalle: r.detalle, fin: (b || a).fin });
     });
-    var anios = Object.keys(ed).sort();
+    var anios = Object.keys(ed).sort().reverse(); /* la edición más reciente primero */
     var hoyPuesto = false, html = anios.map(function (k) {
       var et = ed[k].sort(function (x, y) { return x.a.ini - y.a.ini; });
       var pasada = et.every(function (e) { return e.fin < hoy; }), futura = et[0].a.ini > hoy;
