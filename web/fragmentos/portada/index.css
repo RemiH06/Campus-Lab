@@ -13,6 +13,7 @@
 .cl-f .cl-por-sec { background: transparent; border-color: rgba(243, 246, 245, .7); color: #f3f6f5; }
 .cl-por-credito { grid-area: 1 / 1; align-self: start; justify-self: end; z-index: 1; margin: 12px clamp(16px, 2vw, 32px); padding: 4px 10px; border-radius: 999px;
   background: rgba(8, 18, 24, .75); color: #e3ece9; font-size: 13px; max-width: calc(100% - 32px); }
+.cl-por-credito:empty:not(.page-editor__editable) { display: none; }
 @media (hover: hover) and (pointer: fine) { .cl-f .cl-por-sec:hover { border-color: #f3f6f5; color: #f3f6f5; } }
 /* Celular: la foto arriba y el texto abajo sobre el fondo de la página, sin depender de la foto para leerse */
 @media (max-width: 720px) {

@@ -63,7 +63,7 @@
 .cl-canto-c { z-index: 2; align-self: start; justify-self: end; margin: 6px; display: flex; flex-direction: row-reverse; align-items: center; gap: 6px; }
 .cl-f .cl-canto { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 2px solid #f4f7f6; border-radius: 50%; background: var(--cl-acc); color: #f4f7f6; cursor: pointer;
   box-shadow: 0 1px 3px rgba(8, 20, 28, .45), 0 0 0 1px rgba(8, 20, 28, .25); }
-.cl-f .cl-canto[aria-pressed="true"] { background: var(--cl-ink); }
+.cl-f .cl-canto[aria-pressed="true"] { background: var(--cl-ink); color: var(--cl-bg); } /* en oscuro --cl-ink es claro: las barras toman el fondo para no perderse */
 .cl-f .cl-canto:focus-visible { outline: 2px solid var(--cl-acc); outline-offset: 2px; }
 .cl-canto-b { display: none; gap: 2px; align-items: end; height: 14px; }
 .cl-canto-b i { width: 3px; height: 100%; background: currentColor; border-radius: 1px; animation: cl-canto 900ms ease-in-out infinite; }
