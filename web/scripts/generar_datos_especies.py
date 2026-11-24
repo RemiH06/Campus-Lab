@@ -426,7 +426,11 @@ def construir(escribir):
         e["fotos"] = {p: v for p, v in e["fotos"].items() if v["f"] not in malas}
     for e in E.values():
         e["com"] = e["com"] or e["sci"]
-    especies = sorted(E.values(), key=lambda e: (e["grupo"], e["sci"]))
+    especies = list(E.values())
+    import completar_fichas  # textos de las fichas viejas que no entran por el inventario ni por las listas
+
+    completar_fichas.completar(especies, completar_fichas.taxones())
+    especies.sort(key=lambda e: (e["grupo"], e["sci"]))
     datos = {"generado": date.today().isoformat(), "fuente": "Inventario ArcGIS, fichas del sitio, listas de Campus Lab y fotos confirmadas", "especies": especies}
     (SALIDA / "especies.json").write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     with open(SALIDA / "lista_subida.csv", "w", newline="", encoding="utf-8-sig") as fh:
