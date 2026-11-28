@@ -121,3 +121,33 @@ Primera salida del recorrido (Arboretum II): 18 placas y 74 fotos, 37 ya confirm
 **Compromisos para la siguiente semana**
 
 Armar las páginas con texto listo (Qué es Campus Lab, Agua, Avistamientos, Biodiversidad, Experiencias y Mapas). Subir las fotos del carrusel y el CSV de tarjetas, y agregar capturas del editor al recetario. Seguir el recorrido del inventario. Revisar los archivos por borrar en SharePoint y aplicar la fase de imágenes desde la red del ITESO. Pasar a revisión el borrador del Huerto.
+
+## Semana 13
+
+**Tareas y aprendizajes**
+
+Se subieron a SharePoint 3,274 copias de consulta de 1024 px con su índice, y 399 fotos que solo estaban en SharePoint se copiaron al volumen y entraron al catálogo. Las 98 piezas que no son fotos (ilustraciones del libro, logos, muestras de tierra) ya tienen carpeta. En Liferay se armaron las primeras páginas nuevas con el recetario. Aprendizaje: OneDrive se apaga solo y sin él los archivos en la nube no se pueden leer; hay que revisarlo antes de copiar.
+
+**Compromisos para la siguiente semana**
+
+Consolidar el volumen y fusionar las fotos repetidas del catálogo. Terminar de armar las páginas del rework y preparar la revisión para la presentación al rector.
+
+## Semana 14
+
+**Tareas y aprendizajes**
+
+El volumen quedó consolidado: 502 fotos sueltas entraron al catálogo y 928 repetidas pasaron a cuarentena. Se fusionaron 1,862 filas repetidas del catálogo sin perder datos (de 6,989 a 5,127 fotos). Las 17 páginas nuevas ya existen en el sitio y se preparó la revisión para la presentación al rector. Se aplicaron los comentarios de Mayra a Naturalista. Aprendizaje: fusionar filas exige guardar la fila completa, no solo la ruta.
+
+**Compromisos para la siguiente semana**
+
+Subir a Liferay especies, fotos, cantos, guías y tarjetas. Publicar Naturalista con la convocatoria 2027 y crear las redirecciones de las páginas viejas.
+
+## Semana 15
+
+**Tareas y aprendizajes**
+
+Naturalista quedó con la convocatoria 2027, el formulario de Mayra y la galería 2025. Se publicaron las nuevas especies, cantos y guías, 12 redirecciones permanentes, descripciones para buscadores y las fichas de jardín. Las 353 fichas viejas ahora avisan y redirigen a su página nueva. Se prepararon 35 especies nuevas con foto y se hizo la lista de 227 especies por fotografiar. Aprendizaje: en Liferay, la papelera no oculta un contenido que otra plantilla pinta por ID.
+
+**Compromisos para la siguiente semana**
+
+Salir a fotografiar las especies sin foto, empezando por los jardines con más faltantes. Resolver con Maya el jardín meditativo, los dos espacios del mapa y la página del Café Scientifique. Mandar a Juan Gabriel las fichas repetidas.

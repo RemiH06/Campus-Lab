@@ -63,6 +63,8 @@
       var M = D.mapa, pts = M.pts, esp = D.arboles.especies, hiSet = {};
       (o.hi || []).forEach(function (id) { hiSet[id] = 1; });
       var base = "<g>" + M.bld.map(function (d) { return '<path class="cl-bld" d="' + d + '"/>'; }).join("") + "</g><g>" + M.cam.map(function (d) { return '<path class="cl-cam" d="' + d + '"/>'; }).join("") + "</g>";
+        /* espacios con nombre que aún no trae OpenStreetMap: [nombre, x, y, contorno o ""] */
+      base += "<g>" + (M.esp || []).map(function (e) { return (e[3] ? '<path class="cl-esp" d="' + e[3] + '"/>' : "") + '<text class="cl-esp-t" x="' + e[1] + '" y="' + e[2] + '">' + esc(e[0]) + "</text>"; }).join("") + "</g>";
       var dots = "", top = "";
       pts.forEach(function (p) { var on = hiSet[esp[p[3]].id], c = '<circle class="cl-pt' + (on ? " cl-hi" : "") + '" cx="' + p[1] + '" cy="' + p[2] + '" r="' + (on ? 5 : 2.1) + '"/>'; if (on) top += c; else dots += c; });
       var q = o.placa && D.placa[o.placa], yo = q ? '<circle class="cl-pt cl-hi" cx="' + q[1] + '" cy="' + q[2] + '" r="4"/><circle class="cl-yo" cx="' + q[1] + '" cy="' + q[2] + '" r="10"/>' : "";

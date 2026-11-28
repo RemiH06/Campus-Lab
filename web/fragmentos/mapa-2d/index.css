@@ -11,6 +11,8 @@
 .cl-mapa { --cl-leaf: var(--f2); position: relative; border-radius: var(--cl-r); overflow: hidden; background: var(--cl-sf); border: 1px solid var(--cl-line); touch-action: manipulation; }
 .cl-mapa svg { display: block; width: 100%; height: auto; aspect-ratio: var(--ar, 16 / 10); }
 .cl-mapa .cl-bld { fill: color-mix(in srgb, var(--cl-line) 80%, var(--cl-sf)); stroke: none; }
+.cl-mapa .cl-esp { fill: color-mix(in srgb, var(--cl-acc, currentColor) 12%, transparent); stroke: var(--cl-acc, currentColor); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.cl-mapa .cl-esp-t { font-size: 13px; fill: var(--cl-ink, currentColor); paint-order: stroke; stroke: var(--cl-sf, #fafaf7); stroke-width: 3px; pointer-events: none; }
 .cl-mapa .cl-cam { fill: none; stroke: var(--cl-line); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .cl-mapa .cl-pt { fill: color-mix(in srgb, var(--cl-leaf) 55%, var(--cl-sf)); }
 .cl-mapa.cl-foco .cl-pt { fill: color-mix(in srgb, var(--cl-ink2) 30%, var(--cl-sf)); }
