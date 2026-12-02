@@ -424,8 +424,13 @@ def construir(escribir):
     malas = {n for n, _ in errores}
     for e in E.values():
         e["fotos"] = {p: v for p, v in e["fotos"].items() if v["f"] not in malas}
+    # Stickers ya subidos a D&M (especies/stickers, `<id>-st`): la carpeta local es la fuente de la marca.
+    con_sticker = {p.stem[:-3] for p in (SALIDA / "stickers").glob("*-st.webp")}
     for e in E.values():
         e["com"] = e["com"] or e["sci"]
+        if e["id"] in con_sticker:
+            e["st"] = 1
+    print(f"Con sticker: {sum(1 for e in E.values() if e.get('st'))} de {len(con_sticker)} archivos")
     especies = list(E.values())
     import completar_fichas  # textos de las fichas viejas que no entran por el inventario ni por las listas
 

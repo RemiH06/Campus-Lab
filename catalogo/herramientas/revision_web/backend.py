@@ -294,6 +294,28 @@ def armar_cola():
         elif info["categoria"] == "codigo_especimen":
             grupos_especimen.setdefault(info["especie_token"], []).append((fila["foto_id"], fila["breadcrumb_especie"]))
 
+    # 2b. Sugerencias por carpeta de Luis Ponciano (scripts/sugerir_especie_luis_ponciano.py):
+    # la especie sale del nombre de su carpeta en OneDrive; no estan confirmadas.
+    for fila in c.execute("""
+        SELECT p.foto_id, p.nombre_cientifico, p.texto_encontrado
+        FROM pistas_nombre_archivo p JOIN fotos f ON f.id = p.foto_id
+        WHERE p.tipo = 'carpeta_luis_ponciano' AND f.especie_id IS NULL
+          AND f.estado = 'pendiente' AND f.ruta_actual NOT LIKE '%.db'
+    """).fetchall():
+        cola = [x for x in cola if x["foto_id"] != fila["foto_id"]]
+        cola.append({
+            "foto_id": fila["foto_id"],
+            "origen": "resolucion_nombres",
+            "categoria": "carpeta_luis_ponciano",
+            "sugerencias": [{
+                "especie_id": None,
+                "nombre_cientifico": fila["nombre_cientifico"],
+                "familia": None, "genero": None, "score": None,
+            }],
+            "grupo_token": None,
+            "grupo_breadcrumb": "Carpeta de Luis: " + fila["texto_encontrado"],
+        })
+
     # Grupos de especimen: solo entran a la cola visible los que tienen 2+ fotos
     # (una sola foto con codigo no da nada para propagar, y sin nombre tampoco se
     # puede sugerir nada, asi que un grupo de 1 no aporta a esta cola).

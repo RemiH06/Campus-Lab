@@ -260,9 +260,16 @@ function Item(props) {
     inaturalist_anfibio_reptil: "iNaturalist · Anfibio/Reptil",
     inaturalist_planta: "iNaturalist · Planta",
     inaturalist_planta_limbo: "iNaturalist · Planta (ya en limbo)",
+    carpeta_luis_ponciano: "Carpeta de Luis Ponciano (sin confirmar)",
   };
 
   var columnaDerecha = [];
+
+  if (item.categoria === "carpeta_luis_ponciano" && item.grupo_breadcrumb) {
+    columnaDerecha.push(h("div", { className: "grupo-aviso", key: "carpeta" }, [
+      "Sugerencia sacada del nombre de la carpeta, no de la foto: ", h("b", { key: "b" }, item.grupo_breadcrumb),
+    ]));
+  }
 
   if (item.categoria === "codigo_especimen" && item.grupo_miembros) {
     var pistaCarpeta = pistaDesdeBreadcrumb(item.grupo_breadcrumb);
