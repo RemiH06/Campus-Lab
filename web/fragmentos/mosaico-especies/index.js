@@ -175,6 +175,15 @@
   var el = sec.querySelector(".cl-mosaico"), input = sec.querySelector("input"), tabs = sec.querySelector(".cl-tabs"), tools = sec.querySelector(".cl-col-tools"), S = { q: "", filtro: "todas" }, t;
   var cfg = { ficha: (sec.dataset.ficha || "").trim() || "especie" }, grupo = (sec.dataset.grupo || "").trim(), jardin = (sec.dataset.jardin || "").trim();
   var conPartes = !grupo || grupo === "Árboles" || grupo === "Palmas", NPARTES = 5;
+  /* cl-gabinete.js (rueda y generador de láminas): un solo archivo de Documentos y Medios, que se baja la primera vez que
+     se pide y queda para toda la página. Mismo método que el Mapa 3D: el texto se vuelve módulo con un Blob */
+  var gabinete = function () {
+    if (!window.__clGabP) window.__clGabP = fetch((sec.dataset.gabinete || "").trim() || "/documents/d/campuslab/cl-gabinete", { credentials: "same-origin" })
+      .then(function (r) { if (!r.ok) throw new Error("sin cl-gabinete"); return r.text(); })
+      .then(function (codigo) { return import(URL.createObjectURL(new Blob([codigo], { type: "text/javascript" }))); })
+      .then(function (m) { window.__clGab = m; return m; }, function (err) { window.__clGabP = null; throw err; });
+    return window.__clGabP;
+  };
   conDatos(function (D) {
     var E = D.especies.filter(function (e) { return (!grupo || !e.grupo || e.grupo === grupo) && (!jardin || e.jar[jardin]); });
     E.forEach(function (e) { e.partes = PARTES.filter(function (p) { return e.fotos[p]; }); });
@@ -286,7 +295,23 @@
       return raiz;
     };
     var cuenta = function (n) { return n.e ? 1 : n.k.reduce(function (s, h) { return s + cuenta(h); }, 0); };
+    /* La rueda (gabinete del campus) vive en cl-gabinete.js, en Documentos y Medios: se baja solo al abrir el Árbol o
+       al pedir una lámina. Si no llega, queda el árbol de renglones de abajo. */
+    var hostRueda = document.createElement("div"); hostRueda.className = "cl-mo-rueda"; cajaArb.insertBefore(hostRueda, cajaArb.querySelector(".cl-mo-arbol-v"));
+    var rueda = null, ruedaCerr = null, ruedaClave = "";
+    var pintaRueda = function (L) {
+      var clave = L.map(function (e) { return e.id; }).join(",");
+      if (rueda && clave === ruedaClave) return true;
+      if (rueda) rueda.destruir();
+      ruedaClave = clave; ruedaCerr = new Set();
+      if (L.length > 120) window.__clGab.familias(window.__clGab.arbol(L)).forEach(function (k) { ruedaCerr.add(k); }); /* colecciones grandes abren por familias */
+      rueda = window.__clGab.rueda(hostRueda, L, { fichaUrl: ficha, cerrados: ruedaCerr });
+      return true;
+    };
     var pintaArbol = function (L) {
+      if (window.__clGab && L.length) { cajaArb.querySelector(".cl-mo-arbol-v").hidden = true; hostRueda.hidden = false; if (pintaRueda(L)) return; }
+      hostRueda.hidden = true; cajaArb.querySelector(".cl-mo-arbol-v").hidden = false;
+      if (!window.__clGab && L.length) gabinete().then(function () { if (S.vista === "arbol") pinta(); }, function () { /* sin módulo: se queda el árbol de renglones */ });
       if (!L.length) { arb.style.height = ""; arb.innerHTML = '<p class="cl-mos-vacio">Ninguna especie coincide.</p>'; return; }
       var raiz = armaArbol(L), filas = [], lineas = [], prof = 0, FILA = 46;
       /* recorrido: cada hoja (o grupo cerrado) es un renglón; cada grupo queda a la mitad de sus hijos */
@@ -327,6 +352,11 @@
     arb.addEventListener("click", function (ev) { var b = ev.target.closest("[data-clave]"); if (!b) return; var k = b.dataset.clave; if (S.cerrados[k]) delete S.cerrados[k]; else S.cerrados[k] = 1; pinta(); var n = arb.querySelector('[data-clave="' + k.replace(/"/g, '\\"') + '"]'); if (n) n.focus(); });
     cajaArb.querySelector("[data-abrir]").parentNode.onclick = function (ev) {
       var b = ev.target.closest("[data-abrir]"); if (!b) return;
+      if (rueda && !hostRueda.hidden) { /* la rueda guarda sus grupos cerrados aparte */
+        ruedaCerr.clear();
+        if (b.dataset.abrir === "familias") window.__clGab.familias(window.__clGab.arbol(lista())).forEach(function (k) { ruedaCerr.add(k); });
+        rueda.pinta(true); return;
+      }
       S.cerrados = {};
       if (b.dataset.abrir === "familias") lista().forEach(function (e) { if (e.lin) S.cerrados["/" + e.lin.slice(0, 5).filter(Boolean).join("/")] = 1; });
       pinta();
@@ -336,6 +366,13 @@
       cajaMos.hidden = S.vista !== "mosaico"; cajaLis.hidden = S.vista !== "lista"; cajaTab.hidden = S.vista !== "tabla"; cajaArb.hidden = S.vista !== "arbol";
       vistas.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.vista === S.vista)); });
       if (S.vista === "lista") pintaLista(L); else if (S.vista === "tabla") pintaTabla(L); else if (S.vista === "arbol") pintaArbol(L); else mosaico.mount(el, L, cfg);
+    };
+    var botonLamina = sec.querySelector("[data-lamina]");
+    if (botonLamina) botonLamina.onclick = function () {
+      botonLamina.disabled = true; botonLamina.setAttribute("aria-busy", "true");
+      gabinete().then(function (G) { G.lamina({ lista: E, nombreGrupo: grupo || (sec.querySelector(".cl-h2") || {}).textContent || "Campus Lab" }); },
+        function () { sec.querySelector(".cl-aviso-editor").hidden = false; sec.querySelector(".cl-aviso-editor").textContent = "No se pudo abrir el generador de láminas. Intenta de nuevo en un momento."; })
+        .then(function () { botonLamina.disabled = false; botonLamina.removeAttribute("aria-busy"); });
     };
     vistas.onclick = function (ev) { var b = ev.target.closest("[data-vista]"); if (!b) return; S.vista = b.dataset.vista; try { localStorage.setItem("cl-mo-vista", S.vista); } catch (x) { /* no pasa nada */ } pinta(); };
     letras.onclick = function (ev) {
