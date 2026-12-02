@@ -540,6 +540,8 @@ export function lamina(op) {
 }
 
 const CSS = `
+/* el tema ITESO-4 trae "svg:hover path { fill: azul }": pintaría las ramas y los anillos al pasar el mouse */
+.g-caja .g-svg path,.g-hoja-l svg path{fill:none}
 .g-caja{position:relative;background:var(--cl-sf);border:1px solid var(--cl-line);border-radius:14px;overflow:hidden;height:min(84vh,900px);touch-action:none;cursor:grab;--deco:var(--cl-leaf)}
 .g-caja.g-arrastra{cursor:grabbing}
 .g-svg{position:absolute;inset:0;width:100%;height:100%;display:block}

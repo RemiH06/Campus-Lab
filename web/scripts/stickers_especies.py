@@ -23,7 +23,9 @@ ESPECIES = REPO / "catalogo" / "salida" / "liferay_subir" / "especies"
 SALIDA = REPO / "catalogo" / "salida" / "prototipos" / "stickers"
 PARTES = ["flor", "fruto", "hoja", "general", "arbol_completo", "tronco"]  # flor o fruto primero: un árbol completo no se recorta bien
 # revisados a ojo (2-dic): el recorte no sirve (se lleva una viga, ramas secas, una mano, una hoja suelta)
-RECHAZADOS = {"amazona-albifrons", "coragyps-atratus", "euphorbia-tirucalli", "bessera-elegans", "artocarpus-heterophyllus", "eucalyptus-citriodora", "celtis-australis"}
+RECHAZADOS = {"amazona-albifrons", "coragyps-atratus", "euphorbia-tirucalli", "bessera-elegans", "artocarpus-heterophyllus", "eucalyptus-citriodora", "celtis-australis",
+              # revisión de Remi, 2-dic (hoja de contactos de --todas)
+              "pitangus-sulphuratus", "tyrannus-crassirostris", "tyrannus-verticalis", "zenaida-macroura", "dianthera-secunda", "megacopta-punctatissima", "habenaria-jaliscana", "agave-vilmoriniana", "echinocactus-grusonii", "bauhinia-variegata", "beilschmiedia-pendula", "byrsonima-crassifolia", "cassia-hintonii", "ceiba-speciosa", "cupaniopsis-anacardioides", "delonix-regia", "eriobotrya-japonica", "ficus-benjamina", "ficus-pertusa", "inga-jinicuil", "oreopanax-peltatus", "pinus-douglasiana", "pinus-maximartinezii", "pseudobombax-ellipticum", "roseodendron-donnell-smithii", "salix-babylonica", "salix-humboldtiana", "stemmadenia-palmeri", "tabebuia-chrysantha", "tecoma-stans", "thevetia-thevetioides"}
 POR_COLECCION, LADO, BORDE = 6, 420, 9
 
 

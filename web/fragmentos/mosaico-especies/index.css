@@ -87,7 +87,7 @@
 .cl-mo-arbol-v { padding: 8px 0; }
 .cl-arb { position: relative; }
 .cl-arb-l { position: absolute; left: 0; top: 0; overflow: visible; }
-.cl-arb-l path { fill: none; stroke: var(--cl-ink2); stroke-width: 1.25; opacity: .55; }
+.cl-mo .cl-arb-l path { fill: none; /* más peso que "svg:hover path" del tema */ stroke: var(--cl-ink2); stroke-width: 1.25; opacity: .55; }
 .cl-f .cl-arb-g { position: absolute; transform: translate(-100%, -100%); margin: 0; padding: 0 6px 2px; border: 0; background: none; color: var(--cl-ink); font-size: calc(.8 * var(--cl-u)); line-height: 1.2; white-space: nowrap; cursor: pointer; text-align: right; }
 .cl-f .cl-arb-g::after { content: ""; position: absolute; right: -4px; bottom: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--cl-acc); box-shadow: 0 0 0 2px var(--cl-sf); }
 .cl-f .cl-arb-g.cl-arb-cerrado { transform: translate(8px, -50%); text-align: left; padding: 4px 10px; border: 1.5px dashed var(--cl-ink2); border-radius: var(--cl-r); background: var(--cl-sf); }
