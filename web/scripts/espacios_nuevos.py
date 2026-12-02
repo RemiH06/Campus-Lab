@@ -26,7 +26,7 @@ SALIDA = SUBIR / "mapas_borrador"
 INVENTARIO = REPO / "catalogo" / "salida" / "inventario_arboles" / "arcgis_2014_2018_export.csv"
 # nombre provisional -> CSV de fotos de SW Maps (columnas Latitude, Longitude)
 ESPACIOS = {
-    "Jardín Contemplativo (nombre por confirmar)": REPO / "perso" / "jardin_contemplativo" / "extraido" / "Project 1_PHOTOS.csv",
+    "Jardín Contemplativo": REPO / "perso" / "jardin_contemplativo" / "extraido" / "Project 1_PHOTOS.csv",
 }
 CONTORNO = {}  # nombre -> [(lat, lon), ...] del límite real, cuando se conozca
 

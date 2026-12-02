@@ -49,6 +49,29 @@ NUEVAS = {
                 "Albizia julibrissin", "Celtis australis", "Leucaena leucocephala", "Acacia mearnsii"],
     "Suculentas": ["Agave americana", "Agave parryi", "Echeveria elegans", "Euphorbia tirucalli"],
     "Palmas": ["Chamaedorea pochutlensis"],
+    # 1-dic (Remi y Maya): colección nueva para lo que no cabe en las demás. Fuera a propósito: árboles por confirmar con
+    # Juan Gabriel (Erythrina, Fraxinus americana, Ficus retusa, Cordia gerascanthus, Bauhinia tomentosa, Karwinskia),
+    # Hura crepitans (la foto es de capulín), Trichilia americana (conflicto con el Cedro rojo de Luis), orquídeas y
+    # suculentas con especialistas, Cucumis y Tropaeolum (revisión de nivel 2), géneros "sp." y sinónimos ya publicados.
+    "Biodiversidad general": [
+        # plantas de jardín, ornato y huerto
+        "Acanthus mollis", "Acmella repens", "Allamanda cathartica", "Amorpha fruticosa", "Argemone ochroleuca",
+        "Asclepias curassavica", "Bidens alba", "Bidens pilosa", "Bougainvillea glabra", "Brassica oleracea",
+        "Brunfelsia pauciflora", "Calliandra californica", "Cosmos sulphureus", "Cucurbita pepo", "Dahlia coccinea",
+        "Dahlia pinnata", "Dianthera secunda", "Euphorbia leucocephala", "Helianthus annuus", "Hibiscus mutabilis",
+        "Ipomoea intrapilosa", "Ipomoea purpurea", "Jasminum laurifolium", "Jatropha cuneata", "Lactuca sativa",
+        "Lantana camara", "Lavandula dentata", "Mimosa pudica", "Phytolacca icosandra", "Pseudognaphalium californicum",
+        "Salvia leucantha", "Stevia viscida", "Tabernaemontana divaricata", "Tagetes lucida", "Taraxacum campylodes",
+        "Thunbergia grandiflora", "Trifolium repens", "Zinnia elegans", "Zinnia peruviana", "Ananas comosus",
+        "Canna hybrida", "Strelitzia reginae", "Tradescantia sillamontana", "Tradescantia zebrina", "Pteris quadriaurita",
+        # mamíferos, arañas, reptiles, anfibios y crustáceos
+        "Artibeus jamaicensis", "Didelphis virginiana", "Felis catus", "Otospermophilus variegatus", "Sciurus aureogaster",
+        "Tadarida brasiliensis", "Argiope argentata", "Argiope blanda", "Micrathena gracilis", "Misumenops iners",
+        "Neoscona oaxacensis", "Physocyclus globosus", "Anolis nebulosus", "Crotalus basiliscus", "Sceloporus albiventris",
+        "Craugastor occidentalis", "Lithobates psilonota", "Armadillidium vulgare",
+        # hongos
+        "Conocybe apala", "Coprinellus disseminatus", "Coprinus comatus", "Heliocybe sulcata", "Lactarius indigo",
+    ],
 }
 
 
@@ -119,9 +142,10 @@ def main(real):
             if not fs:
                 print(f"SIN FOTO PUBLICABLE, no se agrega: {sci}")
                 continue
+            if G.slug(sci) in por_id:  # agregada en una corrida anterior
+                continue
             e = {"id": G.slug(sci), "sci": sci, "inat": None, "com": next((f["comun"] for f in fs if f["comun"]), ""), "fam": "", "ori": "",
                  "ras": {}, "n": 0, "jar": {}, "fotos": {}, "grupo": grupo, "_nueva": True}
-            assert e["id"] not in por_id, f"ya existe {e['id']}"
             E[sci.lower()] = e
     G.completar_desde_inat(E)  # id de iNaturalist, nombre común, familia, linaje; saca de Insectos lo que no es insecto
     for b, e in E.items():

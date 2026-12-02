@@ -151,3 +151,14 @@ Naturalista quedó con la convocatoria 2027, el formulario de Mayra y la galerí
 **Compromisos para la siguiente semana**
 
 Salir a fotografiar las especies sin foto, empezando por los jardines con más faltantes. Resolver con Maya el jardín meditativo, los dos espacios del mapa y la página del Café Scientifique. Mandar a Juan Gabriel las fichas repetidas.
+
+
+## Semana 16
+
+**Tareas y aprendizajes**
+
+Se acomodaron las 5,008 fotos del volumen en una fototeca por especie, con índice consultable por id y la taxonomía de cada especie. Mapas quedó dentro de Jardines y bosque.iteso.mx ya redirige a Campus Lab. Se hizo la presentación al rector sobre fauna silvestre y una guía del sitio con capturas reales. El Jardín Contemplativo ya aparece en los mapas. Aprendizaje: copiar la sesión a un navegador sin ventana permite capturar el editor sin estorbar.
+
+**Compromisos para la siguiente semana**
+
+Revisar las fotos de iNaturalist para 49 especies y avisar a sus autores. Crear las páginas del Jardín Contemplativo y de biodiversidad general. Decidir los 122 grupos dudosos de la fusión. Salir a fotografiar las especies sin foto.
