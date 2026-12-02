@@ -24,9 +24,10 @@ REPO = Path(__file__).resolve().parents[2]
 SUBIR = REPO / "catalogo" / "salida" / "liferay_subir"
 SALIDA = SUBIR / "mapas_borrador"
 INVENTARIO = REPO / "catalogo" / "salida" / "inventario_arboles" / "arcgis_2014_2018_export.csv"
-# nombre provisional -> CSV de fotos de SW Maps (columnas Latitude, Longitude)
+# nombre -> CSV de fotos de SW Maps (columnas Latitude, Longitude) o un punto (lat, lon)
 ESPACIOS = {
     "Jardín Contemplativo": REPO / "perso" / "jardin_contemplativo" / "extraido" / "Project 1_PHOTOS.csv",
+    "Jardín Communitas": (20.607964, -103.419030),  # atrás de la Prepa ITESO; punto que dio Remi (2-dic)
 }
 CONTORNO = {}  # nombre -> [(lat, lon), ...] del límite real, cuando se conozca
 
@@ -63,8 +64,11 @@ def main():
     print(f"Ajuste del 2D contra el inventario: error máximo {err:.2f} unidades del lienzo")
     m2.setdefault("esp", [])
     for nombre, ruta in ESPACIOS.items():
-        with open(ruta, encoding="utf-8-sig") as fh:
-            gps = [(float(f["Latitude"]), float(f["Longitude"])) for f in csv.DictReader(fh)]
+        if isinstance(ruta, tuple):
+            gps = [ruta]
+        else:
+            with open(ruta, encoding="utf-8-sig") as fh:
+                gps = [(float(f["Latitude"]), float(f["Longitude"])) for f in csv.DictReader(fh)]
         mlat, mlon = statistics.median(g[0] for g in gps), statistics.median(g[1] for g in gps)
         cx, cz = a3(mlat, mlon)
         a2 = lambda lat, lon: (round(ax[0] * lon + ax[1], 1), round(ay[0] * lat + ay[1], 1))  # noqa: E731

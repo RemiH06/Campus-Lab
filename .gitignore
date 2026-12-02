@@ -35,3 +35,6 @@ node_modules/
 
 # Documentos de trabajo de Naturalista (convocatorias, borradores): no van a git
 web/contenidos/naturalista/*.docx
+
+# permisos locales de Claude Code
+.claude/settings.local.json

@@ -85,11 +85,12 @@ def datos(con, ids):
     return fotos, extra
 
 
-def construir():
+def construir(omitir=()):
+    """omitir: grupos ya decididos (por ejemplo, los automáticos de decisiones_fusion_auto.json): no se muestran."""
     con = sqlite3.connect(RUTA_BD)
     espejo = Path(json.loads(CONFIG.read_text(encoding="utf-8"))["ruta_espejo_local_fotos"])
     (DESTINO / "img").mkdir(parents=True, exist_ok=True)
-    plan = grupos_del_plan()
+    plan = {h: g for h, g in grupos_del_plan().items() if h not in omitir}
     todos = sorted({i for g in plan.values() for i in g["ids"]})
     fotos, extra = datos(con, todos)
     # miembros de cada grupo de espécimen que aparece, para comparar ejemplares
@@ -229,5 +230,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--aplicar", metavar="decisiones_fusion.json")
     ap.add_argument("--real", action="store_true")
+    ap.add_argument("--omitir", metavar="decisiones.json", help="no mostrar los grupos ya decididos en ese archivo")
     a = ap.parse_args()
-    aplicar(a.aplicar, a.real) if a.aplicar else construir()
+    aplicar(a.aplicar, a.real) if a.aplicar else construir(json.loads(Path(a.omitir).read_text(encoding="utf-8")) if a.omitir else ())
