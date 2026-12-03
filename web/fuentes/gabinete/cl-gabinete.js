@@ -539,6 +539,131 @@ export function lamina(op) {
   return dlg;
 }
 
+/* ═══ Constructor de datos: CSV o JSON por especie (o por relación entre especies), armado en el navegador ═══
+   Solo datos por especie: nada por ejemplar (placas ni coordenadas, son datos privados del inventario).
+   Las fotos van como liga y crédito, nunca la foto. LICENCIA: propuesta, por confirmar con Maya antes de publicar. */
+const LICENCIA = {nombre: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/deed.es"};
+const REL = {eats: "se alimenta de", pollinates: "poliniza a", visitsFlowersOf: "visita las flores de", dispersesSeedsOf: "dispersa las semillas de",
+  parasiteOf: "parasita a", pathogenOf: "enferma a", vectorOf: "transmite", hasHost: "vive sobre", epiphyteOf: "crece sobre",
+  mycorrhizaOf: "forma micorrizas con", mutualistOf: "se asocia con", symbiontOf: "se asocia con"};
+/* un carroñero (zopilotes, Cathartidae) se alimenta de un animal, no lo depreda */
+const relacion = (t, s, o) => t === "eats" && (s.lin || [])[0] === "Animalia" && (o.lin || [])[0] === "Animalia" && (s.lin || [])[4] !== "Cathartidae" ? "depreda a" : REL[t] || t;
+const absoluta = u => u ? new URL(u, location.href).href : "";
+/* columnas por bloque: [clave, encabezado, valor(e, ctx)] */
+const BLOQUES = [
+  ["nombres", "Nombres", true, [["nombre_cientifico", e => e.sci], ["nombre_comun", e => e.com && e.com !== e.sci ? e.com : ""]]],
+  ["clasif", "Clasificación", true, RANGOS.map((r, i) => [r === "género" ? "genero" : r, e => i === 4 ? (e.lin || [])[4] || e.fam || "" : (e.lin || [])[i] || ""])],
+  ["campus", "En el campus", true, [["coleccion", e => e.grupo || ""], ["ejemplares", e => e.n || ""],
+    ["jardines", e => Object.keys(e.jar || {}).map(j => j + ": " + e.jar[j]).join("; ")]]],
+  ["ficha", "Datos de la ficha", false, [["origen", e => e.ori || ""], ["rasgos", e => Object.keys(e.ras || {}).map(k => k + ": " + e.ras[k]).join(" | ")]]],
+  ["fotos", "Fotos (liga y crédito)", false, [["foto", e => absoluta(foto(e, ""))], ["foto_credito", e => { const p = parte(e); return p ? e.fotos[p].a || "" : ""; }]]],
+  ["ligas", "Ligas", true, [["ficha", (e, c) => c.ficha(e)], ["inaturalist", e => "https://www.inaturalist.org/taxa/" + (e.inat || "search?q=" + encodeURIComponent(e.sci))]]],
+  ["rels", "Relaciones con otras especies", false, [["relaciones", (e, c) => (c.rel.get(e.id) || []).join("; ")]]],
+];
+const celdaCSV = v => { v = String(v ?? ""); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+
+/* op: {lista: las de la vista, todas: todas las especies, nombreGrupo, interacciones: URL, ficha: e => URL} */
+export function datos(op) {
+  estilos();
+  let dlg = document.getElementById("cl-gab-datos");
+  if (dlg) dlg.remove();
+  dlg = document.createElement("dialog");
+  dlg.id = "cl-gab-datos"; dlg.className = "g-dlg"; dlg.setAttribute("aria-label", "Descargar datos");
+  const base = op.lista, todas = op.todas || base, porId = new Map(todas.map(e => [e.id, e]));
+  const grupos = new Map(); base.forEach(e => (e.lin || []).forEach((n, i) => { if (n && i >= 2 && i <= 4) { const k = i + "|" + n; grupos.set(k, (grupos.get(k) || 0) + 1); } }));
+  const opGrupos = [...grupos.entries()].filter(([, v]) => v >= 2 && v < base.length).sort((a, b) => a[0].localeCompare(b[0], "es"));
+  const origenes = [...new Set(base.map(e => (e.ori || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+  const o = {modo: "especies", formato: "csv", bloques: new Set(BLOQUES.filter(b => b[2]).map(b => b[0]))};
+  const radios = (nombre, opciones, val) => `<div class="g-seg" role="radiogroup" aria-label="${esc(nombre)}">${opciones.map(([v, t]) => `<label><input type="radio" name="g-${esc(nombre)}" value="${esc(v)}" ${v === val ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div>`;
+  const cita = `Campus Lab ITESO (${new Date().getFullYear()}). Especies del campus del ITESO [conjunto de datos]. ${location.origin}${location.pathname}. Licencia ${LICENCIA.nombre}.`;
+  dlg.innerHTML = `<form method="dialog" class="g-dlg-in">
+    <header><h2>Descargar datos</h2><button type="button" class="g-x" data-cerrar aria-label="Cerrar">×</button></header>
+    <div class="g-dlg-cuerpo">
+      <div class="g-ops">
+        <fieldset><legend>Una fila por</legend>${radios("modo", [["especies", "Especie"], ["relaciones", "Relación entre especies"]], o.modo)}</fieldset>
+        <fieldset><legend>De qué especies</legend>
+          <select class="cl-field" name="grupo" aria-label="Grupo"><option value="">Toda la colección (${base.length})</option>${opGrupos.map(([k, v]) => { const [i, n] = k.split("|"); return `<option value="${esc(k)}">${esc(RANGOS[i][0].toUpperCase() + RANGOS[i].slice(1))}: ${esc(n)} (${v})</option>`; }).join("")}</select>
+          ${origenes.length > 1 ? `<select class="cl-field" name="origen" aria-label="Origen"><option value="">Cualquier origen</option>${origenes.map(x => `<option>${esc(x)}</option>`).join("")}</select>` : ""}
+          <input type="search" class="cl-field" name="busca" placeholder="Buscar por nombre (opcional)" aria-label="Buscar por nombre">
+          <label class="g-chk"><input type="checkbox" name="confoto"> Solo con foto</label>
+        </fieldset>
+        <fieldset class="g-solo-especies"><legend>Qué columnas</legend>${BLOQUES.map(([k, t, , cols]) => `<label class="g-chk"><input type="checkbox" name="bloque" value="${k}" ${o.bloques.has(k) ? "checked" : ""} ${k === "nombres" ? "disabled" : ""}> ${esc(t)} <small>(${cols.length})</small></label>`).join("")}</fieldset>
+        <fieldset><legend>Formato</legend>${radios("formato", [["csv", "CSV (Excel)"], ["json", "JSON"]], o.formato)}</fieldset>
+        <fieldset><legend>Cómo citar</legend><p class="g-cita">${esc(cita)}</p><button type="button" class="cl-btn" data-copiar>Copiar la cita</button></fieldset>
+      </div>
+      <div class="g-vista g-vista-datos"><p class="g-aviso" aria-live="polite"></p><div class="g-tabla" tabindex="0" role="region" aria-label="Vista previa de los datos"></div></div>
+    </div>
+    <footer><span class="g-estado" role="status"></span><button type="button" class="cl-btn cl-btn-p" data-bajar>Descargar</button></footer></form>`;
+  document.body.appendChild(dlg);
+  const q = s => dlg.querySelector(s), estado = q(".g-estado"), aviso = q(".g-aviso"), tabla = q(".g-tabla");
+  let pares = null, cargando = null;
+  const relaciones = () => pares ? Promise.resolve(pares) : cargando || (cargando = (window.clJSON ? window.clJSON(op.interacciones) : fetch(op.interacciones, {credentials: "same-origin"}).then(r => { if (!r.ok) throw new Error("no se pudieron leer las relaciones"); return r.json(); }))
+    .then(d => (pares = d.pares || []), err => { cargando = null; throw err; }));
+  const lista = () => {
+    const g = q("[name=grupo]").value, ori = (q("[name=origen]") || {}).value || "", b = q("[name=busca]").value.trim().toLowerCase(), cf = q("[name=confoto]").checked;
+    return base.filter(e => (!g || (e.lin || [])[+g.split("|")[0]] === g.split("|")[1]) && (!ori || (e.ori || "").trim() === ori) && (!cf || parte(e))
+      && (!b || e.sci.toLowerCase().includes(b) || (e.com || "").toLowerCase().includes(b)));
+  };
+  const tablaDe = async () => {
+    const L = lista();
+    if (o.modo === "relaciones") {
+      const P = await relaciones(), ids = new Set(L.map(e => e.id));
+      const filas = P.filter(p => ids.has(p[0]) || ids.has(p[1])).map(p => { const s = porId.get(p[0]), t = porId.get(p[1]); return s && t ? [s.sci, s.com && s.com !== s.sci ? s.com : "", relacion(p[2][0], s, t), t.sci, t.com && t.com !== t.sci ? t.com : "", p[2].join(" "), p[3]] : null; }).filter(Boolean);
+      return {cab: ["especie", "nombre_comun", "relacion", "otra_especie", "otra_nombre_comun", "tipos_globi", "referencias"], filas, n: L.length};
+    }
+    const ctx = {ficha: e => absoluta(op.ficha(e)), rel: new Map()};
+    if (o.bloques.has("rels")) {
+      (await relaciones()).forEach(p => { const s = porId.get(p[0]), t = porId.get(p[1]); if (!s || !t) return;
+        [[s, relacion(p[2][0], s, t) + " " + t.sci], [t, "(" + relacion(p[2][0], s, t) + ") " + s.sci]].forEach(([x, txt]) => { if (!ctx.rel.has(x.id)) ctx.rel.set(x.id, []); ctx.rel.get(x.id).push(txt); }); });
+    }
+    const cols = BLOQUES.filter(b => o.bloques.has(b[0])).flatMap(b => b[3]);
+    return {cab: cols.map(c => c[0]), filas: L.map(e => cols.map(c => c[1](e, ctx))), n: L.length};
+  };
+  let t = 0, actual = null;
+  const pinta = () => {
+    clearTimeout(t);
+    t = setTimeout(async () => {
+      dlg.classList.toggle("g-es-rel", o.modo === "relaciones");
+      try {
+        actual = await tablaDe();
+        const {cab, filas} = actual, muestra = filas.slice(0, 12);
+        aviso.textContent = `${filas.length} ${filas.length === 1 ? "fila" : "filas"} y ${cab.length} columnas${o.modo === "relaciones" ? `, de ${actual.n} especies` : ""}. Aquí se ven las primeras ${muestra.length}.` +
+          (o.modo === "relaciones" ? " Son relaciones registradas en cualquier parte del mundo (GloBI) entre especies que viven en el campus; no todas se han visto aquí." : "");
+        tabla.innerHTML = `<table><thead><tr>${cab.map(c => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${muestra.map(f => `<tr>${f.map(v => `<td>${esc(corta(String(v ?? ""), 420))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      } catch (err) { aviso.textContent = "No se pudieron armar los datos: " + err.message; tabla.innerHTML = ""; }
+    }, 120);
+  };
+  dlg.addEventListener("change", ev => {
+    const el = ev.target;
+    if (el.type === "radio") o[el.name.slice(2)] = el.value;
+    else if (el.name === "bloque") el.checked ? o.bloques.add(el.value) : o.bloques.delete(el.value);
+    pinta();
+  });
+  dlg.addEventListener("input", ev => { if (ev.target.name === "busca") pinta(); });
+  q("[data-cerrar]").onclick = () => dlg.close();
+  dlg.addEventListener("click", ev => { if (ev.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", () => dlg.remove());
+  q("[data-copiar]").onclick = () => navigator.clipboard.writeText(cita).then(() => estado.textContent = "Cita copiada.", () => estado.textContent = "No se pudo copiar; selecciónala a mano.");
+  q("[data-bajar]").onclick = async () => {
+    try {
+      const {cab, filas} = actual || await tablaDe(), nombreA = slug("campus-lab-" + (op.nombreGrupo || "especies") + (o.modo === "relaciones" ? "-relaciones" : ""));
+      if (o.formato === "json") {
+        const doc = {titulo: "Especies del campus del ITESO", fuente: "Campus Lab ITESO", cita, licencia: LICENCIA, generado: new Date().toISOString().slice(0, 10),
+          nota: o.modo === "relaciones" ? "Relaciones de GloBI (CC0) entre especies que viven en el campus, reunidas con LinNeo." : "Datos por especie. Las fotos se citan con su autor y no se incluyen.",
+          filas: filas.map(f => Object.fromEntries(cab.map((c, i) => [c, f[i]])))};
+        bajar(new Blob([JSON.stringify(doc, null, 1)], {type: "application/json"}), nombreA + ".json");
+      } else {
+        /* con BOM para que Excel lea los acentos */
+        bajar(new Blob(["﻿" + [cab, ...filas].map(f => f.map(celdaCSV).join(",")).join("\r\n")], {type: "text/csv;charset=utf-8"}), nombreA + ".csv");
+      }
+      estado.textContent = `Listo: ${filas.length} filas. Si los usas, cita a Campus Lab ITESO (${LICENCIA.nombre}).`;
+    } catch (err) { estado.textContent = "No se pudo descargar: " + err.message; }
+  };
+  dlg.showModal();
+  pinta();
+  return dlg;
+}
+
 const CSS = `
 /* el tema ITESO-4 trae "svg:hover path { fill: azul }": pintaría las ramas y los anillos al pasar el mouse */
 .g-caja .g-svg path,.g-hoja-l svg path{fill:none}
@@ -612,5 +737,15 @@ const CSS = `
 .g-hoja-l svg{display:block;width:100%;height:auto}
 .g-aviso{font-size:14px;color:var(--cl-ink2);max-width:640px;margin:0}.g-aviso:empty{display:none}
 .g-estado{flex:1;font-size:14px;color:var(--cl-ink2)}
+.g-chk{display:flex;align-items:center;gap:8px;min-height:32px;font-size:14px;cursor:pointer}.g-chk input{width:18px;height:18px;accent-color:var(--cl-fill)}.g-chk small{color:var(--cl-ink2)}
+.g-chk input:focus-visible{outline:2px solid var(--cl-acc);outline-offset:2px}
+.g-cita{margin:0;font-size:13px;line-height:1.45;color:var(--cl-ink2);overflow-wrap:anywhere}
+.g-es-rel .g-solo-especies{display:none}
+.g-vista-datos{justify-items:stretch}
+.g-tabla{overflow:auto;max-height:calc(94vh - 220px);border:1px solid var(--cl-line);border-radius:8px;background:var(--cl-sf)}
+.g-tabla:focus-visible{outline:2px solid var(--cl-acc);outline-offset:2px}
+.g-tabla table{border-collapse:collapse;font-size:13px;min-width:100%}
+.g-tabla th,.g-tabla td{padding:6px 10px;border-bottom:1px solid var(--cl-line);text-align:left;vertical-align:top;max-width:28ch}
+.g-tabla th{position:sticky;top:0;background:var(--cl-wash);font-family:var(--cl-font-sb);font-weight:600;white-space:nowrap}
 @media (max-width:760px){.g-dlg-cuerpo{grid-template-columns:minmax(0,1fr);overflow:auto}.g-ops{border-right:0;border-bottom:1px solid var(--cl-line);overflow:visible}.g-vista{overflow:visible}}
 `;

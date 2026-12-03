@@ -374,6 +374,14 @@
         function () { sec.querySelector(".cl-aviso-editor").hidden = false; sec.querySelector(".cl-aviso-editor").textContent = "No se pudo abrir el generador de láminas. Intenta de nuevo en un momento."; })
         .then(function () { botonLamina.disabled = false; botonLamina.removeAttribute("aria-busy"); });
     };
+    var botonDatos = sec.querySelector("[data-armar-datos]");
+    if (botonDatos) botonDatos.onclick = function () {
+      botonDatos.disabled = true; botonDatos.setAttribute("aria-busy", "true");
+      gabinete().then(function (G) { G.datos({ lista: E, todas: D.especies, nombreGrupo: grupo || (sec.querySelector(".cl-h2") || {}).textContent || "Campus Lab", ficha: ficha,
+          interacciones: (sec.dataset.interacciones || "").trim() || "/documents/d/campuslab/interacciones" }); },
+        function () { sec.querySelector(".cl-aviso-editor").hidden = false; sec.querySelector(".cl-aviso-editor").textContent = "No se pudo abrir el constructor de datos. Intenta de nuevo en un momento."; })
+        .then(function () { botonDatos.disabled = false; botonDatos.removeAttribute("aria-busy"); });
+    };
     vistas.onclick = function (ev) { var b = ev.target.closest("[data-vista]"); if (!b) return; S.vista = b.dataset.vista; try { localStorage.setItem("cl-mo-vista", S.vista); } catch (x) { /* no pasa nada */ } pinta(); };
     letras.onclick = function (ev) {
       var b = ev.target.closest("[data-letra]"); if (!b || b.disabled) return;

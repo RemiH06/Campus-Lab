@@ -4,7 +4,8 @@
   "json": {
     "/documents/d/campuslab/arboles-2": "catalogo/salida/liferay_subir/arboles/arboles.json",
     "/documents/d/campuslab/mapa-campus": "catalogo/salida/liferay_subir/arboles/mapa-campus.json",
-    "/documents/d/campuslab/especies": "catalogo/salida/liferay_subir/especies/especies.json"
+    "/documents/d/campuslab/especies": "catalogo/salida/liferay_subir/especies/especies.json",
+    "/documents/d/campuslab/interacciones": "catalogo/salida/liferay_subir/especies/interacciones.json"
   },
   "fragmentos": [
     {
@@ -24,6 +25,9 @@
     },
     {
       "fragmento": "mapa-chico"
+    },
+    {
+      "fragmento": "interacciones-especie"
     }
   ],
   "documentos": "catalogo/salida/liferay_subir/especies/fotos"

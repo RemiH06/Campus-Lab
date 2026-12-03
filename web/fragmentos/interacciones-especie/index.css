@@ -1,0 +1,38 @@
+/* Relaciones en el campus: un grupo por frase, filete de color por familia de relación (alimento, flores y
+   semillas, dependencia, asociación) y tarjetas que llevan a la otra ficha. El color nunca es la única pista:
+   la frase del grupo dice qué relación es. */
+.cl-ie { background: var(--cl-bg); }
+.cl-ie[hidden] { display: none; }
+.cl-ie .cl-envoltura { padding-block: 24px 32px; display: grid; gap: 6px; }
+.cl-f .cl-ie h2 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.2rem); margin: 0; }
+.cl-ie-c { display: grid; gap: 22px; margin-top: 14px; }
+
+.cl-ie-g { --tono: var(--cl-line); padding-left: 14px; border-left: 3px solid var(--tono); }
+.cl-ie-g[data-tono="a"] { --tono: var(--cl-acc); }
+.cl-ie-g[data-tono="f"] { --tono: var(--f2); }
+.cl-ie-g[data-tono="d"] { --tono: var(--cl-ink2); }
+.cl-f .cl-ie-g h3 { margin: 0 0 10px; font-family: var(--cl-font-sb); font-size: calc(1.1 * var(--cl-u)); display: flex; align-items: baseline; gap: 8px; }
+.cl-ie-cuenta { font-family: var(--cl-font); font-size: calc(.8 * var(--cl-u)); color: var(--cl-ink2); }
+
+.cl-f .cl-ie-l { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 10px; }
+.cl-ie-l li[hidden] { display: none; }
+.cl-f a.cl-ie-t { display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; min-height: 64px; border: 1px solid var(--cl-line); border-radius: var(--cl-r);
+  background: var(--cl-sf); color: var(--cl-ink); text-decoration: none; transition: border-color 160ms var(--cl-ease), transform 160ms var(--cl-ease); }
+.cl-ie-t img, .cl-ie-sin { flex: none; width: 56px; height: 56px; border-radius: 6px; object-fit: cover; background: var(--cl-wash); }
+.cl-ie-t img.cl-ie-st { object-fit: contain; }
+.cl-ie-sin { display: grid; place-items: center; font-family: var(--cl-font-b); font-size: 1.4rem; color: var(--cl-ink2); }
+.cl-ie-n { display: grid; gap: 1px; min-width: 0; }
+.cl-ie-com { font-family: var(--cl-font-sb); line-height: 1.2; }
+.cl-ie-sci { color: var(--cl-ink2); font-size: calc(.9 * var(--cl-u)); overflow-wrap: anywhere; }
+.cl-ie-r { color: var(--cl-ink2); font-size: calc(.78 * var(--cl-u)); }
+.cl-f a.cl-ie-t:hover { border-color: var(--tono); }
+.cl-f a.cl-ie-t:active { transform: scale(.98); }
+.cl-f a.cl-ie-t:focus-visible, .cl-f .cl-ie-mas:focus-visible { outline: 2px solid var(--cl-acc); outline-offset: 2px; }
+
+.cl-f .cl-ie-mas { margin-top: 10px; min-height: 36px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--cl-line); background: var(--cl-sf);
+  color: var(--cl-ink); font: inherit; cursor: pointer; }
+.cl-f .cl-ie-mas:hover { border-color: var(--tono); }
+.cl-f .cl-ie-nota { margin-top: 18px; max-width: 75ch; color: var(--cl-ink2); font-size: calc(.85 * var(--cl-u)); }
+.cl-f .cl-ie-nota a { color: var(--cl-acc); text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) { .cl-f a.cl-ie-t { transition: none; } .cl-f a.cl-ie-t:active { transform: none; } }

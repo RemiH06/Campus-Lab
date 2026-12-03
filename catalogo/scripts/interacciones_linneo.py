@@ -66,6 +66,19 @@ def remoto():
         FROM read_json_auto('{REMOTO_WSL}/nombres.json')""")
     load_index(con)
     match_taxon(con, "q")
+    # Segundo intento para lo que no casó: el género vigente según iNaturalist (`lin`) con el mismo
+    # epíteto (Bucida buceras -> Terminalia buceras). Solo si ese nombre casa sin ambigüedad.
+    con.execute("CREATE TEMP TABLE casadas1 AS SELECT * FROM matched")
+    con.execute("CREATE TEMP TABLE sin1 AS SELECT * FROM unmatched")
+    con.execute(f"""CREATE TEMP TABLE q2 AS
+        SELECT id AS qkey, NULL::BIGINT AS gbif, alt AS name, nullif(reino, '') AS kingdom
+        FROM read_json_auto('{REMOTO_WSL}/nombres.json')
+        WHERE alt IS NOT NULL AND id IN (SELECT qkey FROM sin1)""")
+    match_taxon(con, "q2")
+    con.execute("""CREATE OR REPLACE TEMP TABLE matched AS
+        SELECT * FROM casadas1 UNION ALL SELECT qkey, taxonID, 'inat_genus_' || method FROM matched""")
+    con.execute("""CREATE OR REPLACE TEMP TABLE unmatched AS
+        SELECT * FROM sin1 WHERE qkey NOT IN (SELECT qkey FROM matched)""")
     con.execute(f"COPY (SELECT * FROM unmatched) TO '{REMOTO_WSL}/sin_casar.csv' (HEADER)")
     # Especies del campus por taxonID, y sus géneros (padre en el árbol de LinNeo).
     con.execute(f"""CREATE TEMP TABLE campus AS
@@ -125,8 +138,13 @@ def local(bajar=True):
     out.mkdir(exist_ok=True)
 
     if bajar:
-        nombres = [{"id": e["id"], "sci": e["sci"], "reino": (e.get("lin") or [""])[0]}
-                   for e in esp]
+        def alterno(e):
+            partes, lin = e["sci"].split(), e.get("lin") or []
+            if len(partes) == 2 and len(lin) == 6 and lin[5] != partes[0]:
+                return f"{lin[5]} {partes[1]}"
+            return None
+        nombres = [{"id": e["id"], "sci": e["sci"].replace("× ", ""), "alt": alterno(e),
+                    "reino": (e.get("lin") or [""])[0]} for e in esp]
         (out / "nombres.json").write_text(json.dumps(nombres, ensure_ascii=False), encoding="utf-8")
         ssh(f"New-Item -ItemType Directory -Force {REMOTO_DIR} | Out-Null")
         subprocess.run(["scp", "-q", str(out / "nombres.json"), __file__,
@@ -194,6 +212,15 @@ def local(bajar=True):
     }
     (out / "interacciones.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1),
                                            encoding="utf-8")
+
+    # Versión para el sitio (fragmento interacciones-especie): solo nivel especie, compacta.
+    sitio = {
+        "generado": doc["generado"], "fuente": doc["fuente"],
+        "pares": [[s, o, p["t"], p["refs"]] for p in pares if p["nivel"] == "especie"
+                  for s in p["s"] for o in p["o"] if s != o],
+    }
+    (SALIDA / "liferay_subir" / "especies" / "interacciones.json").write_text(
+        json.dumps(sitio, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     cuenta = Counter(p["nivel"] for p in pares)
     tipos = Counter((p["nivel"], p["t"][0]) for p in pares)

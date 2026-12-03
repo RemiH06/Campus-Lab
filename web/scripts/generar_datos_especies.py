@@ -11,6 +11,9 @@ Uso (desde la raíz del repo):
   python web/scripts/generar_datos_especies.py           plan en seco: cuenta y reporta, no escribe fotos
   python web/scripts/generar_datos_especies.py --fotos   escribe especies.json y las fotos (resumible)
 
+Se puede volver a correr sin perder nada: lo publicado es la base y lo regenerado solo agrega especies nuevas, llena
+huecos y actualiza los conteos del inventario (fusion_especies.py). Antes de escribir deja especies_antes_generar_<fecha>.json.
+
 Salida (gitignorada): catalogo/salida/liferay_subir/especies/
 
 No toca arboles.json ni mapa-campus.json: esos dos los usan Mapa 2D y Mapa chico, que unen cada punto del mapa con
@@ -26,6 +29,7 @@ import csv
 import html
 import json
 import re
+import shutil
 import sqlite3
 import sys
 import time
@@ -43,6 +47,7 @@ sys.path.insert(0, str(REPO / "catalogo" / "scripts"))
 sys.path.insert(0, str(REPO / "catalogo"))
 import guia  # noqa: E402
 from inaturalist_iteso import nuestros_nombres  # noqa: E402
+from fusion_especies import fusionar, resumen  # noqa: E402
 
 SALIDA = REPO / "catalogo" / "salida" / "liferay_subir" / "especies"
 ARBOLES = REPO / "catalogo" / "salida" / "liferay_subir" / "arboles" / "arboles.json"
@@ -215,6 +220,27 @@ def foto_publicable(ruta_original, autor):
     if "concurso naturalista" in r and not autor:
         return False, "concurso sin autor"
     return True, ""
+
+
+def especies_publicadas():
+    """El especies.json actual (lo publicado o lo último preparado): la base de la fusión."""
+    ruta = SALIDA / "especies.json"
+    return json.loads(ruta.read_text(encoding="utf-8"))["especies"] if ruta.exists() else []
+
+
+def armar(especies):
+    """Lo regenerado, con los mismos retoques que lo publicado: nombre común, stickers, textos de fichas viejas y erratas."""
+    import completar_fichas  # textos de las fichas viejas que no entran por el inventario ni por las listas
+    import corregir_nombres_especies  # erratas de nombre (2-dic): los id no cambian
+
+    con_sticker = {p.stem[:-3] for p in (SALIDA / "stickers").glob("*-st.webp")}  # stickers ya subidos: `<id>-st`
+    for e in especies:
+        e["com"] = e["com"] or e["sci"]
+        if e["id"] in con_sticker:
+            e["st"] = 1
+    completar_fichas.completar(especies, completar_fichas.taxones())
+    corregir_nombres_especies.aplicar(especies, log=lambda *_: None)
+    return especies
 
 
 def construir(escribir):
@@ -395,6 +421,8 @@ def construir(escribir):
     sin_autor = sum(1 for s in sub if not s[2])
     print(f"Total: {len(E)} especies, {len(sub)} fotos ({sin_autor} sin autor en la BD). Fuera por la regla de Maya: {dict(fuera)}")
     if not escribir:
+        _, rep = fusionar(especies_publicadas(), armar([dict(e) for e in E.values()]))
+        print(resumen(rep))
         print("Plan en seco: no se escribió nada. Con --fotos se escriben especies.json y las fotos.")
         return
 
@@ -424,20 +452,15 @@ def construir(escribir):
     malas = {n for n, _ in errores}
     for e in E.values():
         e["fotos"] = {p: v for p, v in e["fotos"].items() if v["f"] not in malas}
-    # Stickers ya subidos a D&M (especies/stickers, `<id>-st`): la carpeta local es la fuente de la marca.
-    con_sticker = {p.stem[:-3] for p in (SALIDA / "stickers").glob("*-st.webp")}
-    for e in E.values():
-        e["com"] = e["com"] or e["sci"]
-        if e["id"] in con_sticker:
-            e["st"] = 1
-    print(f"Con sticker: {sum(1 for e in E.values() if e.get('st'))} de {len(con_sticker)} archivos")
-    especies = list(E.values())
-    import completar_fichas  # textos de las fichas viejas que no entran por el inventario ni por las listas
-
-    completar_fichas.completar(especies, completar_fichas.taxones())
+    # Lo publicado es la base: la fusión solo agrega y llena huecos (fusion_especies.py). Respaldo antes de escribir.
+    especies, rep = fusionar(especies_publicadas(), armar(list(E.values())))
+    print(resumen(rep))
+    ruta = SALIDA / "especies.json"
+    if ruta.exists():
+        shutil.copy2(ruta, ruta.with_name(f"especies_antes_generar_{date.today():%Y%m%d}.json"))
     especies.sort(key=lambda e: (e["grupo"], e["sci"]))
     datos = {"generado": date.today().isoformat(), "fuente": "Inventario ArcGIS, fichas del sitio, listas de Campus Lab y fotos confirmadas", "especies": especies}
-    (SALIDA / "especies.json").write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    ruta.write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     with open(SALIDA / "lista_subida.csv", "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.writer(fh)
         w.writerow(["archivo", "foto_id", "autor", "especie", "coleccion", "lectura"])

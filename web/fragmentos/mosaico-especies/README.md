@@ -18,3 +18,7 @@ Lee el archivo `especies` de Documentos y Medios, que trae todas las colecciones
 - **Tabla:** sin fotos, con nombre científico, común, familia, ejemplares y partes con foto; se ordena tocando el encabezado. El botón Descargar CSV baja lo que se ve (con el filtro y la búsqueda aplicados), y se arma en el navegador: no hace falta nada del servidor.
 - **Árbol:** la clasificación de iNaturalist (reino, filo, clase, orden, familia, género) con las especies alineadas a la derecha y su foto en círculo. Es un árbol taxonómico, no una filogenia con distancias: los grupos son los vigentes, pero el largo de las ramas no significa nada. Cada grupo se cierra o se abre al tocarlo; "Solo familias" cierra todo hasta familia.
 - **Cantos:** en las aves con canto, un botón en la pieza (y en la lista) lo reproduce; un solo canto suena a la vez.
+
+## Descargar datos
+
+El botón "Descargar datos" abre un constructor (en `cl-gabinete.js`, se baja solo al pulsarlo): una fila por especie o por relación entre especies, filtros (grupo, origen, nombre, solo con foto), columnas por bloque (nombres, clasificación, en el campus, ficha, fotos como liga y crédito, ligas, relaciones) y formato CSV para Excel o JSON. Todo se arma en el navegador. Solo datos por especie: nada por ejemplar (placas ni coordenadas, que son privadas). La licencia está en la constante `LICENCIA` del módulo (propuesta CC BY 4.0, por confirmar con Maya). Las relaciones salen de `interacciones` en Documentos y Medios (atributo `data-interacciones` de la sección).

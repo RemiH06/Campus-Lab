@@ -157,8 +157,8 @@ Salir a fotografiar las especies sin foto, empezando por los jardines con más f
 
 **Tareas y aprendizajes**
 
-Se acomodaron las 5,008 fotos del volumen en una fototeca por especie, con índice consultable por id y la taxonomía de cada especie. Mapas quedó dentro de Jardines y bosque.iteso.mx ya redirige a Campus Lab. Se hizo la presentación al rector sobre fauna silvestre y una guía del sitio con capturas reales. El Jardín Contemplativo ya aparece en los mapas. Aprendizaje: copiar la sesión a un navegador sin ventana permite capturar el editor sin estorbar.
+Se acomodaron las 5,008 fotos en una fototeca por especie y terminó la fusión de repetidas. Se publicaron 49 fotos de iNaturalist, 68 especies de biodiversidad general, el Jardín Contemplativo y Communitas en los mapas, y un gabinete con stickers y láminas. Con LinNeo se hallaron 1,037 relaciones entre especies del campus y se completaron los créditos del concurso. Aprendizaje: regenerar un archivo corregido a mano debe fusionar, no reemplazar.
 
 **Compromisos para la siguiente semana**
 
-Revisar las fotos de iNaturalist para 49 especies y avisar a sus autores. Crear las páginas del Jardín Contemplativo y de biodiversidad general. Decidir los 122 grupos dudosos de la fusión. Salir a fotografiar las especies sin foto.
+Revisar con Maya y publicar las relaciones entre especies, el constructor de datos y los nombres corregidos. Completar la presentación al rector con las personas atendidas. Dejar el inventario de árboles como tarea documentada en su Excel para el próximo becario, porque ya no habrá recorridos en persona.
